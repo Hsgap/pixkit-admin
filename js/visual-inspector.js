@@ -390,6 +390,116 @@
           </div>
         `;
       }
+    },
+    drawShapes: {
+      title: 'Draw & Shapes',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>✎ Draw mode: Drag on canvas to draw</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearAllBtn" data-label="Clear All Drawings">Clear All</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art vi-inspectable" data-subflag="canvasDraw" data-label="Canvas Drawing & Shapes"><span>Draw &amp; Shape Canvas</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>0 shapes on canvas</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Tools &amp; Shapes</h4>
+              <p class="vi-sub">Freehand pen, geometric shapes &amp; move tool.</p>
+
+              <div class="vi-field-label"><span>Mode / Tool</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:8px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="modePen" data-label="Pen Tool"><strong>✎ Pen</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="modeMove" data-label="Move / Select Tool"><strong>✋ Move / Select</strong></div>
+              </div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="shapeRect" data-label="Rectangle Shape"><strong>Rectangle</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="shapeCircle" data-label="Circle Shape"><strong>Circle</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="shapeArrow" data-label="Arrow Shape"><strong>Arrow</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="strokeWidthSlider" data-label="Stroke Width Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:10px;"><span>Stroke Width</span><span>5px</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="shapeColorPicker" data-label="Shape Color Selector" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Shape Color</span><span>PixKit Lime (#D7F36A)</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Save & Download Button">Save &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Commit Drawings Button">Commit Drawings</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    blur: {
+      title: 'Blur & Focus',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>◎ Drag guide on canvas to reposition focus</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art vi-inspectable" data-subflag="canvasBlurDrag" data-label="Canvas Focus Guide & Brush"><span>Focus / Blur Canvas</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Drag guide or paint to blur</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Focus &amp; Depth</h4>
+              <p class="vi-sub">Bokeh lens, tilt-shift, brush &amp; full blur.</p>
+
+              <div class="vi-field-label"><span>Blur Mode</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="modeRadial" data-label="Bokeh Lens Mode"><strong>◎ Bokeh Lens</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="modeTiltShift" data-label="Tilt-Shift Mode"><strong>⌸ Tilt-Shift</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="modeBrush" data-label="Blur Brush Mode"><strong>🖌 Blur Brush</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="modeFull" data-label="Full Blur Mode"><strong>▦ Full Blur</strong></div>
+              </div>
+
+              <div class="vi-field-label"><span>Blur Style &amp; Effect</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="typeGaussian" data-label="Simple Gaussian Blur"><strong>Simple</strong><small>Gaussian</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typePixelate" data-label="Pixelated Mosaic"><strong>Pixelated</strong><small>Mosaic</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeMotion" data-label="Motion Streak Blur"><strong>Motion</strong><small>Streak</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeZoom" data-label="Zoom Radial Spin"><strong>Zoom</strong><small>Radial Spin</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeFrosted" data-label="Frosted Glass Prism"><strong>Frosted</strong><small>Glass Prism</small></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="blurRadiusSlider" data-label="Blur Intensity Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Blur Intensity</span><span>18px</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="focusAreaSlider" data-label="Sharp Focus Area Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Sharp Focus Area</span><span>35%</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="guidesToggle" data-label="Show Focus Boundary Guidelines" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Boundary Guidelines</span><span>On</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Save & Download Button">Save &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Apply Blur Button">Apply Blur</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
