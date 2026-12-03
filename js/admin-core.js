@@ -821,10 +821,10 @@
       if (tag) {
         if (isDown) {
           tag.className = 'platform-status-tag status-down';
-          tag.textContent = 'Maintenance';
+          tag.textContent = 'Not Live';
         } else {
           tag.className = 'platform-status-tag status-live';
-          tag.textContent = 'Live & Healthy';
+          tag.textContent = 'Live';
         }
       }
     });
