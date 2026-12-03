@@ -78,32 +78,32 @@
       <div class="sidebar-brand">
         <div class="brand-mark">✳</div>
         <div class="brand-titles">
-          <h1>PixKit Admin</h1>
+          <h1 style="font-size:17px;font-weight:800;letter-spacing:-0.03em;">pixkit <span style="font-weight:500;opacity:0.65;font-size:12.5px;">admin</span></h1>
           <span class="brand-domain">admin.pixkit.site</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <span class="nav-section-title">Fleet Control</span>
+        <span class="nav-section-title">Controls</span>
         <button type="button" class="nav-link active" onclick="switchTab('fleet', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span>Fleet &amp; Kill Switches</span>
+          <span>Status &amp; Maintenance</span>
         </button>
 
         <button type="button" class="nav-link" onclick="switchTab('flags', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          <span>Feature Flags</span>
+          <span>Tool Controls</span>
         </button>
 
-        <span class="nav-section-title">Operations &amp; Community</span>
+        <span class="nav-section-title">Community</span>
         <button type="button" class="nav-link" onclick="switchTab('leaderboard', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"/><path d="M14 14.66V17c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-2.34"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          <span>Supporters &amp; Finance</span>
+          <span>Supporters</span>
         </button>
 
         <button type="button" class="nav-link" onclick="switchTab('broadcast', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-          <span>Broadcast Alerts</span>
+          <span>Announcements</span>
         </button>
 
         <button type="button" class="nav-link" onclick="switchTab('versions', this)">
@@ -114,13 +114,13 @@
         <span class="nav-section-title">System</span>
         <button type="button" class="nav-link" onclick="switchTab('settings', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>SDK &amp; Security</span>
+          <span>Settings &amp; Security</span>
         </button>
 
-        <span class="nav-section-title">Live Testing</span>
+        <span class="nav-section-title">Preview</span>
         <button type="button" class="nav-link" onclick="switchTab('mobile-sim', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>Mobile App Preview</span>
+          <span>Mobile Preview</span>
         </button>
       </nav>
 
@@ -140,9 +140,9 @@
         <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
           <button type="button" class="sidebar-collapse-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" title="Toggle Sidebar Rail">☰</button>
           <div class="fleet-status-pill operational" id="fleetStatusPill">
-            <span class="pulse-dot"></span> ALL FLEET OPERATIONAL
+            <span class="pulse-dot"></span> ALL SYSTEMS ONLINE
           </div>
-          <span style="font-size: 12.5px; color: var(--admin-muted);">Controlling <strong>2 Ready Client Builds</strong> (Web Studio &amp; Mobile App)</span>
+          <span style="font-size: 12.5px; color: var(--admin-muted);">Managing <strong>Web Studio &amp; Mobile App</strong></span>
         </div>
 
         <div class="topbar-right">
@@ -153,7 +153,7 @@
 
           <button type="button" class="save-sync-btn" onclick="saveEcosystemState()">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span>Sync Live Changes</span>
+            <span>Save Changes</span>
           </button>
         </div>
       </header>
@@ -166,49 +166,49 @@
         <!-- ================================================================= -->
         <section class="tab-view active" id="tab-fleet">
           <div class="view-header">
-            <h2>Fleet Kill Switch &amp; Emergency Mode</h2>
-            <p>Instantly shut down or restore live access across all PixKit clients without touching code.</p>
+            <h2>Status &amp; Maintenance</h2>
+            <p>Manage online status and maintenance mode across Web Studio and Mobile App.</p>
           </div>
 
-          <!-- Live Fleet Bento KPI Strip -->
+          <!-- Summary Strip -->
           <div class="admin-bento-grid">
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Web Studio Tools</span><span>🌐</span></div>
+              <div class="bento-label"><span>Web Tools</span><span>🌐</span></div>
               <div class="bento-value" id="bentoWebToolsCount">—</div>
               <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoWebToolsBar" style="width:100%;"></div></div>
-              <div class="bento-sub">pixkit.site · Feature Flags</div>
+              <div class="bento-sub">pixkit.site</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Mobile App Tools</span><span>📱</span></div>
+              <div class="bento-label"><span>Mobile Tools</span><span>📱</span></div>
               <div class="bento-value" id="bentoMobileToolsCount">—</div>
               <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoMobileToolsBar" style="width:100%;"></div></div>
               <div class="bento-sub">com.pixkit.studio · v1.0.6</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Realtime Sync</span><span class="bento-pulse-dot"></span></div>
-              <div class="bento-value" style="font-size:18px;" id="bentoSyncStatus">Firebase RTDB</div>
+              <div class="bento-label"><span>Cloud Sync</span><span class="bento-pulse-dot"></span></div>
+              <div class="bento-value" style="font-size:18px;" id="bentoSyncStatus">Connected</div>
               <div class="bento-sub" id="bentoLastUpdated">Last synced: —</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Quick Fleet Presets</span><span>⚡</span></div>
+              <div class="bento-label"><span>Quick Actions</span><span>⚡</span></div>
               <div class="quick-preset-pills">
-                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('all_live')">All Live</button>
+                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('all_live')">All Online</button>
                 <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('pause_beta')">Pause Beta</button>
-                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('maint_drill')">Maint. Mode</button>
+                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('maint_drill')">Maintenance</button>
               </div>
-              <div class="bento-sub">1-click instant fleet presets</div>
+              <div class="bento-sub">One-click status presets</div>
             </div>
           </div>
 
-          <!-- Hero Master Kill Switch -->
+          <!-- Global Maintenance Switch -->
           <div class="hero-kill-card" id="heroKillCard">
             <div class="kill-left">
               <div class="kill-icon-wrap">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
               </div>
               <div class="kill-text">
-                <h3>Global Fleet Kill Switch (Emergency Shutdown)</h3>
-                <p>When toggled ON, every client app immediately enters maintenance mode. A polite maintenance overlay replaces the UI with your custom message.</p>
+                <h3>Global Maintenance Mode</h3>
+                <p>When turned ON, Web Studio and Mobile App show your maintenance message to users.</p>
               </div>
             </div>
             <div>
@@ -219,8 +219,8 @@
             </div>
           </div>
 
-          <!-- Per-Platform Selective Toggles -->
-          <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 16px;">Active Ready Platforms</h3>
+          <!-- Per-Platform Toggles -->
+          <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 16px;">Platforms</h3>
           <div class="platform-cards-grid">
             
             <!-- Web Studio -->
