@@ -80,6 +80,75 @@
           </div>
         `;
       }
+    },
+    crop: {
+      title: 'Crop Image',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Crop Framing</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art vi-inspectable" data-subflag="cropBoxOverlay" data-label="Interactive Crop Frame" style="border:2px dashed #fff;">
+                  <span>Crop Selection Box</span>
+                </div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta">
+                  <strong>sample-photo.png</strong>
+                  <small>1600 × 1200 px</small>
+                </div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Crop Framing</h4>
+              <p class="vi-sub">Freely draw with mouse or pick an aspect ratio preset.</p>
+
+              <div class="vi-preset-grid">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="presetFreeform" data-label="Freeform Crop">
+                  <strong>Freeform</strong>
+                  <small>Mouse drag / draw</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetSquare" data-label="Square (1:1) Preset">
+                  <strong>Square (1:1)</strong>
+                  <small>Avatar / Post</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetPortrait" data-label="Portrait (4:5) Preset">
+                  <strong>Portrait (4:5)</strong>
+                  <small>Instagram Feed</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetLandscape" data-label="Landscape (16:9) Preset">
+                  <strong>Landscape (16:9)</strong>
+                  <small>Banner / Video</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetClassic" data-label="Classic (3:2) Preset">
+                  <strong>Classic (3:2)</strong>
+                  <small>Standard Photo</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetStory" data-label="Story (9:16) Preset">
+                  <strong>Story (9:16)</strong>
+                  <small>Reel / Mobile</small>
+                </div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Crop & Download Button">Crop &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Apply Crop Button">Apply Crop</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
