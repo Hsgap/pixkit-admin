@@ -771,6 +771,196 @@
           </div>
         `;
       }
+    },
+    imageToIco: {
+      title: 'Image to ICO Favicon',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Multi-Resolution Windows .ICO Favicon Simulation</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">Multi-Layer Binary</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Master Icon &amp; Browser Mockups</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>favicon.ico</strong><small>16px, 32px, 48px</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Image to ICO Generator</h4>
+              <p class="vi-sub">Resolutions, bundle presets, fit mode &amp; HTML tag.</p>
+
+              <div class="vi-field-label"><span>Bundled ICO Resolutions</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="size16" data-label="16 × 16 Browser Tab"><strong>16 × 16</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="size32" data-label="32 × 32 Retina Tab"><strong>32 × 32</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="size48" data-label="48 × 48 Desktop Icon"><strong>48 × 48</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="size64" data-label="64 × 64 Windows HD"><strong>64 × 64</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="size128" data-label="128 × 128 App Icon"><strong>128 × 128</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="size256" data-label="256 × 256 Full HD Icon"><strong>256 × 256</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="bundlePresets" data-label="Bundle Presets (Standard / All / Single)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Bundle Presets</span><span>Standard / All / Single</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="fitMode" data-label="Fit Mode (Cover / Contain / Stretch)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Fit Mode (1:1)</span><span>Center Crop</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="copyHtmlBtn" data-label="Copy HTML Embed Tag Button" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>HTML Embed Tag</span><span>Copy Code</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Generate & Download favicon.ico">Generate &amp; Download favicon.ico</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Open in PixKit Studio Button">Open in PixKit Studio</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    imageToBase64: {
+      title: 'Image to Base64',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Base64 Data URI &amp; Code Snippet Studio</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="wrapLinesBtn" data-label="Wrap Lines Toggle">↩ Wrap</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="copyTopBtn" data-label="Copy Snippet (Topbar)">📋 Copy</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="downloadTxtTopBtn" data-label="Download .txt (Topbar)">⬇ .txt</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>data:image/png;base64,...</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Base64 encoder</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Image to Base64</h4>
+              <p class="vi-sub">Snippet format, MIME type &amp; scale.</p>
+
+              <div class="vi-field-label"><span>Code Snippet Format</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="typeDataUri" data-label="Data URI Format"><strong>Data URI</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeHtmlImg" data-label="HTML <img> Format"><strong>HTML &lt;img&gt;</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeCssBg" data-label="CSS Background Format"><strong>CSS Background</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeRaw" data-label="Raw Base64 Format"><strong>Raw Base64</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeMarkdown" data-label="Markdown Format"><strong>Markdown</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="typeJson" data-label="JSON Object Format"><strong>JSON Object</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="mimeTypes" data-label="MIME / Image Type (PNG / JPEG / WEBP)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>MIME Type</span><span>PNG / JPEG / WEBP</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="qualitySlider" data-label="Encoding Quality Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Encoding Quality</span><span>85%</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="resolutionScale" data-label="Resolution Scale Chips" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Resolution Scale</span><span>Original / 800 / 400 / 200</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="copyBtn" data-label="Copy Base64 Snippet Button">📋 Copy Base64 Snippet</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="downloadTxtBtn" data-label="Download Snippet as .txt">⬇ Download Snippet as .txt</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    imageToPdf: {
+      title: 'Images to PDF',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>PDF Document &amp; Print Sheet Simulation</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">ISO 32000 PDF</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Sheet Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>A4 Portrait · 1 Page</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Image to PDF Document</h4>
+              <p class="vi-sub">Page size, orientation, margins, fit &amp; quality.</p>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="pageSize" data-label="Page Size (A4 / Letter / Legal / Auto)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Page Size</span><span>A4 / Letter / Legal / Auto</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="pageOrientation" data-label="Page Orientation (Auto / Portrait / Landscape)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Page Orientation</span><span>Auto / Portrait / Landscape</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="pageMargins" data-label="Page Margins (None / Small / Standard)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Page Margins</span><span>Small (10 mm)</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="imagePlacement" data-label="Image Placement (Contain / Cover / Original)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Image Placement</span><span>Fit to Page</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="pdfQuality" data-label="Image Quality in PDF (92% / 75%)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Image Quality</span><span>High Quality (92%)</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Generate & Download PDF Button">Generate &amp; Download PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview PDF in New Tab Button">Preview PDF in New Tab</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    batchConvert: {
+      title: 'Batch Format Converter',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Viewing 1 of 5</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="compareBtn" data-label="Compare Original / Converted">⇄ Compare</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="saveSingleBtn" data-label="Save Active File">↓ Save</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearQueueBtn" data-label="Clear Queue">✕</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Batch Convert Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>Batch Convert Queue</strong><small>Images, SVGs, HEIC &amp; ZIP</small></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="loadSampleBtn" data-label="Load 5 Sample Files">⚡ Sample</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="addFilesBtn" data-label="Add Files or ZIP">+ Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <h4 style="margin:0;">Batch Conversions</h4>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetAllBtn" data-label="Reset All Conversions">↺ Reset</button>
+              </div>
+              <p class="vi-sub">Configure conversion pipelines for all files.</p>
+
+              <div class="vi-actions-col" style="gap:8px;margin-bottom:14px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="configFormat" data-label="Target Format & Quality Pipeline" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⇄ Target Format &amp; Quality</span><span>Active ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configSvg" data-label="SVG Vector Rasterizer Pipeline" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⬡ SVG Vector Rasterizer</span><span>Active ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configPdf" data-label="Images to PDF Document Pipeline" style="justify-content:space-between;display:flex;padding:0 12px;"><span>📄 Images to PDF Document</span><span>Off ›</span></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="processAllBtn" data-label="Process & Download All (ZIP)">Process &amp; Download All (ZIP)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
