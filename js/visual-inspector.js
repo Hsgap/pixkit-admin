@@ -622,6 +622,155 @@
           </div>
         `;
       }
+    },
+    formatConverter: {
+      title: 'Format Converter',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Preview</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Format Preview Canvas</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Raster Format Converter</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Format Converter</h4>
+              <p class="vi-sub">Target format, quality &amp; background fill.</p>
+
+              <div class="vi-field-label"><span>Target Format</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="fmtJpeg" data-label="JPG Format"><strong>JPG</strong><small>Universal</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtPng" data-label="PNG Format"><strong>PNG</strong><small>Lossless / Alpha</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtWebp" data-label="WEBP Format"><strong>WEBP</strong><small>Modern Web</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtAvif" data-label="AVIF Format"><strong>AVIF</strong><small>Next-Gen</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtHeic" data-label="HEIC Format"><strong>HEIC</strong><small>Apple Photos</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtSvg" data-label="SVG Format"><strong>SVG</strong><small>Vector XML</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtIco" data-label="ICO Format"><strong>ICO</strong><small>Favicon</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtBmp" data-label="BMP Format"><strong>BMP</strong><small>Bitmap RAW</small></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="qualitySlider" data-label="Compression Quality Slider & Chips" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Compression Quality</span><span>90%</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="bgColorPicker" data-label="Background Color Fill" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Background Fill</span><span>White / Black</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Convert & Download Button">Convert &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Apply in Workspace Button">Apply in Workspace</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    heicToJpg: {
+      title: 'HEIC to JPG Converter',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Preview</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>HEIC Decoder Canvas</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>IMG_001.heic</strong><small>Apple HEIC/HEIF</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>HEIC to JPG Converter</h4>
+              <p class="vi-sub">Output format &amp; JPG quality.</p>
+
+              <div class="vi-field-label"><span>Output Format</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="fmtJpg" data-label="JPG Output Format"><strong>JPG</strong><small>Universal &amp; Compact</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtPng" data-label="PNG Output Format"><strong>PNG</strong><small>Lossless Quality</small></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="qualitySlider" data-label="JPG Output Quality Slider & Chips" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>JPG Output Quality</span><span>92%</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Convert & Download JPG Button">Convert &amp; Download JPG</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Open in PixKit Studio Button">Open in PixKit Studio</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    svgToPng: {
+      title: 'SVG to PNG Rasterizer',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Preview</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Vector SVG Canvas</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>vector-logo.svg</strong><small>Scalable Vector</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>SVG to PNG Rasterizer</h4>
+              <p class="vi-sub">Scale, custom size, fill &amp; format.</p>
+
+              <div class="vi-field-label" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Resolution Scale</span>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="demoSvgBtn" data-label="Use Demo SVG Button">Use Demo SVG</button>
+              </div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale1x" data-label="1× Standard Scale"><strong>1×</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="scale2x" data-label="2× Retina HD Scale"><strong>2×</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale3x" data-label="3× Ultra HD Scale"><strong>3×</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale4x" data-label="4× 4K Print Scale"><strong>4×</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="customSizeInputs" data-label="Custom Output Size (W × H)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Custom Output Size</span><span>1024 × 1024 px</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="bgFillOptions" data-label="Background Fill Options" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:10px;"><span>Background Fill</span><span>Transparent</span></div>
+
+              <div class="vi-field-label"><span>Output Target Format</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="fmtPng" data-label="PNG Output Format"><strong>PNG</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtWebp" data-label="WEBP Output Format"><strong>WEBP</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtJpg" data-label="JPG Output Format"><strong>JPG</strong></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Rasterize & Download Button">Rasterize &amp; Download PNG</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Open in PixKit Studio Button">Open in PixKit Studio</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
