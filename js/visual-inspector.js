@@ -249,6 +249,147 @@
           </div>
         `;
       }
+    },
+    adjust: {
+      title: 'Adjust Light & Tones',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Live Tone Adjustments</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Tone Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Real-time Tone Sliders</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Lighting Controls</h4>
+              <p class="vi-sub">Fine-tune brightness, contrast, saturation &amp; warmth.</p>
+
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="brightnessSlider" data-label="Brightness Slider" style="justify-content:space-between;display:flex;padding:0 12px;"><span>Brightness</span><span>100%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="contrastSlider" data-label="Contrast Slider" style="justify-content:space-between;display:flex;padding:0 12px;"><span>Contrast</span><span>100%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="saturationSlider" data-label="Saturation Slider" style="justify-content:space-between;display:flex;padding:0 12px;"><span>Saturation</span><span>100%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="warmthSlider" data-label="Warmth Slider" style="justify-content:space-between;display:flex;padding:0 12px;"><span>Warmth</span><span>0</span></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Apply & Download Button">Apply &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Commit Adjustments Button">Commit Adjustments</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    filters: {
+      title: 'Preset Filters',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Filter Look</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Filter Look Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Preset Looks</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Preset Styles</h4>
+              <p class="vi-sub">Curated color aesthetics.</p>
+
+              <div class="vi-preset-grid">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="filterNatural" data-label="Natural Filter"><strong>Natural</strong><small>Original</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="filterBW" data-label="B&W Classic Filter"><strong>B&amp;W Classic</strong><small>Monochrome</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="filterVintage" data-label="Vintage Filter"><strong>Vintage</strong><small>Sepia &amp; Soft</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="filterWarm" data-label="Warm Film Filter"><strong>Warm Film</strong><small>Golden tone</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="filterCool" data-label="Cool Ocean Filter"><strong>Cool Ocean</strong><small>Clean blue</small></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="filterCrisp" data-label="Crisp Pop Filter"><strong>Crisp Pop</strong><small>Vibrant punch</small></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Apply & Download Button">Apply &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Commit Look Button">Commit Look</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    addText: {
+      title: 'Add Text',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Drag Text on Canvas</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art vi-inspectable" data-subflag="canvasTextDrag" data-label="Canvas Text Dragging"><span>PixKit Studio</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Typography Overlay</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Text Settings</h4>
+              <p class="vi-sub">Customize text, position, size &amp; color.</p>
+
+              <div class="vi-field-label"><span>Text Content</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="textContentInput" data-label="Text Content Input" style="margin-bottom:12px;">PixKit Studio</div>
+
+              <div class="vi-field-label"><span>Quick Align Preset</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:12px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="alignCenter" data-label="Center Align"><strong>Center</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="alignBottomRight" data-label="Bottom Right Align"><strong>Bottom Right</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="alignTopLeft" data-label="Top Left Align"><strong>Top Left</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="alignTopRight" data-label="Top Right Align"><strong>Top Right</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="fontSizeSlider" data-label="Font Size Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:10px;"><span>Font Size</span><span>52px</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="textColorPicker" data-label="Text Color Selector" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Color</span><span>White (#FFF)</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Apply & Download Button">Apply &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Commit Text Button">Commit Text</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
