@@ -344,6 +344,8 @@
     if (!ecosystemState) return;
 
     try {
+      ecosystemState.system = ecosystemState.system || {};
+      ecosystemState.system.lastUpdated = new Date().toISOString();
       // 1. Save locally in browser
       localStorage.setItem('pixkit_admin_state_cache', JSON.stringify(ecosystemState));
       localStorage.setItem('pixkit_ecosystem_cache', JSON.stringify(ecosystemState));
@@ -407,7 +409,8 @@
         { id: 'blur', name: 'Focus & Depth (Blur)', desc: 'Selective Gaussian blur, depth of field and radial vignette' },
         { id: 'canvas', name: 'Canvas & Framing', desc: 'Expand canvas boundaries, solid color framing & custom padding' },
         { id: 'watermark', name: 'Watermark Overlay', desc: 'Custom text/logo watermarking with opacity and tiled presets' },
-        { id: 'batchEdit', name: 'Batch Image Processor', desc: 'Process multiple images concurrently with saved editing presets' }
+        { id: 'batchEdit', name: 'Batch Image Processor', desc: 'Process multiple images concurrently with saved editing presets' },
+        { id: 'upscale', name: 'AI Image Upscaler', desc: '2×, 3× & 4× offline AI super-resolution (WebGPU / NCNN Vulkan)' }
       ]
     },
     {
@@ -524,8 +527,62 @@
       if (badge) {
         badge.textContent = `${activeCount}/${totalCount} Active`;
       }
+
+      const capPlat = plat === 'web' ? 'Web' : 'Mobile';
+      const bentoCount = document.getElementById(`bento${capPlat}ToolsCount`);
+      const bentoBar = document.getElementById(`bento${capPlat}ToolsBar`);
+      if (bentoCount) bentoCount.textContent = `${activeCount} / ${totalCount}`;
+      if (bentoBar) bentoBar.style.width = `${totalCount > 0 ? Math.round((activeCount / totalCount) * 100) : 100}%`;
     });
+
+    const updatedEl = document.getElementById('bentoLastUpdated');
+    if (updatedEl && ecosystemState.system && ecosystemState.system.lastUpdated) {
+      try {
+        const dt = new Date(ecosystemState.system.lastUpdated);
+        updatedEl.textContent = 'Synced: ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      } catch (_) {}
+    }
+    if (window.updateMaintLivePreview) window.updateMaintLivePreview();
   }
+
+  window.updateMaintLivePreview = function () {
+    const h = document.getElementById('maintHeadlineInput');
+    const b = document.getElementById('maintBodyInput');
+    const u = document.getElementById('maintUptimeInput');
+    const ph = document.getElementById('maintPreviewHeadline');
+    const pb = document.getElementById('maintPreviewBody');
+    const pe = document.getElementById('maintPreviewEta');
+    if (ph && h) ph.textContent = h.value || 'PixKit is undergoing scheduled maintenance';
+    if (pb && b) pb.textContent = b.value || 'Our studio is currently undergoing a quick upgrade.';
+    if (pe && u) pe.textContent = 'Est. return: ' + (u.value || '15 minutes');
+  };
+
+  window.applyAdminPreset = function (preset) {
+    if (!ecosystemState) return;
+    ensureFeatureFlagsStructure();
+    if (preset === 'all_live') {
+      ecosystemState.maintenance.global = false;
+      ecosystemState.maintenance.platforms.web = false;
+      ecosystemState.maintenance.platforms.mobile = false;
+      ['web', 'mobile'].forEach(p => {
+        ALL_TOOLS_SCHEMA.forEach(cat => {
+          cat.tools.forEach(t => {
+            ecosystemState.featureFlags[p][cat.categoryKey][t.id] = true;
+          });
+        });
+      });
+    } else if (preset === 'pause_beta') {
+      ['web', 'mobile'].forEach(p => {
+        ecosystemState.featureFlags[p].editTools.upscale = false;
+        ecosystemState.featureFlags[p].editTools.batchEdit = false;
+        ecosystemState.featureFlags[p].convertTools.batchConvert = false;
+        ecosystemState.featureFlags[p].pdfTools.batchPdf = false;
+      });
+    } else if (preset === 'maint_drill') {
+      ecosystemState.maintenance.global = true;
+    }
+    saveEcosystemState();
+  };
 
   function renderFeatureFlagsUI(searchQuery = '') {
     const container = document.getElementById('featureFlagsCategoriesContainer');
@@ -1256,10 +1313,52 @@
     if (!Array.isArray(ecosystemState.versionRegistry.mobile)) {
       ecosystemState.versionRegistry.mobile = [
         {
+          versionName: '1.0.6',
+          versionCode: 9,
+          releaseDate: '2026-11-29',
+          status: 'latest',
+          disabled: false,
+          disabledMessage: 'This version is no longer supported.',
+          updatePrompt: {
+            enabled: false,
+            type: 'optional',
+            allowSkip: true,
+            title: 'PixKit Studio is Up to Date',
+            notes: [
+              '1px Crop Edge Controls & Pixel Lock',
+              'Batch Image Processor, Batch Convert & Batch PDF',
+              'Performance & stability improvements'
+            ],
+            targetVersion: '1.0.6',
+            updateUrl: 'https://play.google.com/store/apps/details?id=com.pixkit.studio'
+          },
+          customMessage: { enabled: false, text: '' },
+          featureOverrides: {}
+        },
+        {
+          versionName: '1.0.5',
+          versionCode: 8,
+          releaseDate: '2026-11-21',
+          status: 'active',
+          disabled: false,
+          disabledMessage: 'This version is no longer supported.',
+          updatePrompt: {
+            enabled: false,
+            type: 'optional',
+            allowSkip: true,
+            title: 'PixKit 1.0.6 is Available',
+            notes: ['Bug fixes and crop precision improvements'],
+            targetVersion: '1.0.6',
+            updateUrl: 'https://play.google.com/store/apps/details?id=com.pixkit.studio'
+          },
+          customMessage: { enabled: false, text: '' },
+          featureOverrides: {}
+        },
+        {
           versionName: '1.0.4',
           versionCode: 7,
           releaseDate: '2026-11-16',
-          status: 'latest',
+          status: 'active',
           disabled: false,
           disabledMessage: 'This version is no longer supported.',
           updatePrompt: {

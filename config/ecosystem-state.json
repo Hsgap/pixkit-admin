@@ -31,7 +31,8 @@
         "blur": true,
         "canvas": true,
         "watermark": true,
-        "batchEdit": true
+        "batchEdit": true,
+        "upscale": true
       },
       "convertTools": {
         "formatConverter": true,
@@ -72,7 +73,8 @@
         "blur": true,
         "canvas": true,
         "watermark": true,
-        "batchEdit": true
+        "batchEdit": true,
+        "upscale": true
       },
       "convertTools": {
         "formatConverter": true,

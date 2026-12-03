@@ -31,6 +31,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=2.3">
+  <link rel="stylesheet" href="css/admin-polish.css?v=1.0">
 </head>
 <body>
 
@@ -136,7 +137,8 @@
       
       <!-- Topbar Header -->
       <header class="admin-topbar">
-        <div class="topbar-left">
+        <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="sidebar-collapse-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" title="Toggle Sidebar Rail">☰</button>
           <div class="fleet-status-pill operational" id="fleetStatusPill">
             <span class="pulse-dot"></span> ALL FLEET OPERATIONAL
           </div>
@@ -166,6 +168,36 @@
           <div class="view-header">
             <h2>Fleet Kill Switch &amp; Emergency Mode</h2>
             <p>Instantly shut down or restore live access across all PixKit clients without touching code.</p>
+          </div>
+
+          <!-- Live Fleet Bento KPI Strip -->
+          <div class="admin-bento-grid">
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Web Studio Tools</span><span>🌐</span></div>
+              <div class="bento-value" id="bentoWebToolsCount">—</div>
+              <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoWebToolsBar" style="width:100%;"></div></div>
+              <div class="bento-sub">pixkit.site · Feature Flags</div>
+            </div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Mobile App Tools</span><span>📱</span></div>
+              <div class="bento-value" id="bentoMobileToolsCount">—</div>
+              <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoMobileToolsBar" style="width:100%;"></div></div>
+              <div class="bento-sub">com.pixkit.studio · v1.0.6</div>
+            </div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Realtime Sync</span><span class="bento-pulse-dot"></span></div>
+              <div class="bento-value" style="font-size:18px;" id="bentoSyncStatus">Firebase RTDB</div>
+              <div class="bento-sub" id="bentoLastUpdated">Last synced: —</div>
+            </div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Quick Fleet Presets</span><span>⚡</span></div>
+              <div class="quick-preset-pills">
+                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('all_live')">All Live</button>
+                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('pause_beta')">Pause Beta</button>
+                <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('maint_drill')">Maint. Mode</button>
+              </div>
+              <div class="bento-sub">1-click instant fleet presets</div>
+            </div>
           </div>
 
           <!-- Hero Master Kill Switch -->
@@ -235,21 +267,29 @@
 
           </div>
 
-          <!-- Maintenance Message Composer -->
+          <!-- Maintenance Message Composer + Live Preview -->
           <div class="flags-category-box">
             <h3>&#9998; Maintenance Message Customizer (What Users See)</h3>
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-              <div>
-                <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Headline</label>
-                <input type="text" id="maintHeadlineInput" class="table-search-input" style="width: 100%;" onchange="updateMaintenanceMessage()">
+            <div class="maint-split-grid">
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Headline</label>
+                  <input type="text" id="maintHeadlineInput" class="table-search-input" style="width: 100%;" oninput="updateMaintLivePreview()" onchange="updateMaintenanceMessage()">
+                </div>
+                <div>
+                  <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Explanation Body Message</label>
+                  <textarea id="maintBodyInput" class="table-search-input" style="width: 100%; height: 80px; resize: vertical;" oninput="updateMaintLivePreview()" onchange="updateMaintenanceMessage()"></textarea>
+                </div>
+                <div>
+                  <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Estimated Uptime / Return</label>
+                  <input type="text" id="maintUptimeInput" class="table-search-input" style="width: 280px;" oninput="updateMaintLivePreview()" onchange="updateMaintenanceMessage()">
+                </div>
               </div>
-              <div>
-                <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Explanation Body Message</label>
-                <textarea id="maintBodyInput" class="table-search-input" style="width: 100%; height: 80px; resize: vertical;" onchange="updateMaintenanceMessage()"></textarea>
-              </div>
-              <div>
-                <label style="font-size: 12px; font-weight: 700; color: var(--admin-muted); display: block; margin-bottom: 6px;">Estimated Uptime / Return</label>
-                <input type="text" id="maintUptimeInput" class="table-search-input" style="width: 280px;" onchange="updateMaintenanceMessage()">
+              <div class="maint-live-preview">
+                <span class="maint-preview-badge">Live User Overlay Preview</span>
+                <strong id="maintPreviewHeadline" style="font-size:15px;font-weight:800;color:var(--admin-ink);">PixKit is undergoing scheduled maintenance</strong>
+                <p id="maintPreviewBody" style="margin:0;font-size:12px;line-height:1.5;color:var(--admin-muted);max-width:300px;">Our studio is currently undergoing a quick cloud &amp; engine upgrade.</p>
+                <span class="maint-preview-eta" id="maintPreviewEta">Est. return: 15 minutes</span>
               </div>
             </div>
           </div>

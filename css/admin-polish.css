@@ -1,0 +1,339 @@
+/* PixKit Admin — Modern PixKit Studio Aesthetic Overhaul */
+:root {
+  --admin-bg: #fafaf6;
+  --admin-surface: #ffffff;
+  --admin-card: #ffffff;
+  --admin-card-hover: #f3f4ed;
+  --admin-border: #e4e5dc;
+  --admin-border-focus: #88ad1e;
+  --admin-ink: #1d1f18;
+  --admin-muted: #75786e;
+  --admin-stage: #f1f2ea;
+  --admin-topbar-bg: rgba(250, 250, 246, 0.86);
+}
+
+[data-theme="dark"] {
+  --admin-bg: #121310;
+  --admin-surface: #181a14;
+  --admin-card: #1a1c16;
+  --admin-card-hover: #23261e;
+  --admin-border: #2a2d24;
+  --admin-border-focus: #d7f36a;
+  --admin-ink: #f2f3ec;
+  --admin-muted: #9fa197;
+  --admin-stage: #151712;
+  --admin-topbar-bg: rgba(18, 19, 16, 0.86);
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4, .brand-title, .view-header h2 {
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* Google Play Console-Inspired Collapsible Pill Sidebar + PixKit Tokens */
+.admin-sidebar {
+  background: var(--admin-surface) !important;
+  border-right: 1px solid var(--admin-border) !important;
+  padding: 16px 12px !important;
+  width: 260px !important;
+  transition: width 0.26s cubic-bezier(0.16, 1, 0.3, 1), padding 0.26s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  overflow-x: hidden;
+}
+
+body.sidebar-collapsed .admin-sidebar {
+  width: 74px !important;
+  padding: 16px 10px !important;
+}
+
+body.sidebar-collapsed .admin-sidebar .brand-text,
+body.sidebar-collapsed .admin-sidebar .nav-group-label,
+body.sidebar-collapsed .admin-sidebar .nav-label,
+body.sidebar-collapsed .admin-sidebar .lock-label {
+  display: none !important;
+}
+
+body.sidebar-collapsed .admin-sidebar .nav-item {
+  justify-content: center !important;
+  padding: 10px !important;
+}
+
+.sidebar-collapse-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-stage);
+  color: var(--admin-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  color: var(--admin-ink);
+  border-color: var(--admin-border-focus);
+}
+
+.nav-group-label {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--admin-muted) !important;
+  padding: 14px 12px 6px !important;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  margin-bottom: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: var(--admin-muted) !important;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.nav-item:hover {
+  background: var(--admin-stage) !important;
+  color: var(--admin-ink) !important;
+}
+
+.nav-item.active {
+  background: #edf6cf !important;
+  color: #2f4204 !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1px #c7dc7c !important;
+}
+
+[data-theme="dark"] .nav-item.active {
+  background: rgba(215, 243, 106, 0.16) !important;
+  color: #d7f36a !important;
+  box-shadow: inset 0 0 0 1px rgba(215, 243, 106, 0.35) !important;
+}
+
+.admin-topbar {
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  padding: 12px 28px !important;
+}
+
+.admin-content {
+  padding: 26px 30px 60px !important;
+  max-width: 1360px !important;
+}
+
+.tab-view.active {
+  animation: adminFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes adminFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bento KPI Strip */
+.admin-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1120px) {
+  .admin-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .admin-bento-grid { grid-template-columns: 1fr; }
+}
+
+.admin-bento-card {
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--admin-border-focus);
+  box-shadow: var(--shadow-card);
+}
+
+.bento-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--admin-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bento-value {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--admin-ink);
+  line-height: 1.15;
+}
+
+.bento-sub {
+  font-size: 12px;
+  color: var(--admin-muted);
+}
+
+.bento-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--admin-stage);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.bento-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98bf27, #d7f36a);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.quick-preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.quick-preset-btn {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-stage);
+  color: var(--admin-ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.quick-preset-btn:hover {
+  background: var(--admin-lime);
+  color: #16180d;
+  border-color: var(--admin-lime-border);
+}
+
+/* Polished Cards & Split Maintenance Preview */
+.hero-kill-card, .platform-card, .flags-category-box {
+  border-radius: 18px !important;
+  border: 1px solid var(--admin-border) !important;
+  box-shadow: var(--shadow-subtle) !important;
+}
+
+.maint-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .maint-split-grid { grid-template-columns: 1fr; }
+}
+
+.maint-live-preview {
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.maint-preview-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--admin-lime-dim);
+  color: var(--admin-ink);
+  border: 1px solid var(--admin-lime-border);
+}
+
+.maint-preview-eta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+}
+
+/* Sleek Topbar Quick Jump Pill */
+.admin-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-card);
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.admin-cmd-btn:hover {
+  border-color: var(--admin-border-focus);
+  color: var(--admin-ink);
+}
+
+.admin-cmd-btn kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+}
