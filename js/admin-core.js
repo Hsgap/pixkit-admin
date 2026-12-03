@@ -632,20 +632,24 @@
         const blockedCount = canInspect && window.getBlockedSubFlagCount ? window.getBlockedSubFlagCount(plat, tool.id) : 0;
         return `
           <div class="flag-row ${canInspect ? 'flag-row-inspectable' : ''}" ${canInspect ? `onclick="openVisualInspector('${tool.id}')"` : ''}>
-            <div class="flag-label-col">
-              <h5>
-                ${escapeHtml(tool.name)}
-                ${canInspect ? `<span class="vi-inspect-pill ${blockedCount > 0 ? 'has-blocked' : ''}">${blockedCount > 0 ? `🚫 ${blockedCount} Blocked` : 'Inspect UI'}</span>` : ''}
-              </h5>
-              <p>${escapeHtml(tool.desc)}</p>
+            <div class="flag-row-top">
+              <div class="flag-label-col">
+                <h5>${escapeHtml(tool.name)}</h5>
+                <p>${escapeHtml(tool.desc)}</p>
+              </div>
+              <label class="switch-box mini-switch" onclick="event.stopPropagation()">
+                <input type="checkbox"
+                       id="flag-${plat}-${cat.categoryKey}-${tool.id}"
+                       ${isEnabled ? 'checked' : ''}
+                       onchange="togglePlatformFeatureFlag('${plat}', '${cat.categoryKey}', '${tool.id}', this.checked)">
+                <span class="slider-round"></span>
+              </label>
             </div>
-            <label class="switch-box mini-switch" onclick="event.stopPropagation()">
-              <input type="checkbox"
-                     id="flag-${plat}-${cat.categoryKey}-${tool.id}"
-                     ${isEnabled ? 'checked' : ''}
-                     onchange="togglePlatformFeatureFlag('${plat}', '${cat.categoryKey}', '${tool.id}', this.checked)">
-              <span class="slider-round"></span>
-            </label>
+            ${canInspect ? `
+              <div class="flag-row-footer">
+                <span class="vi-inspect-pill ${blockedCount > 0 ? 'has-blocked' : ''}">${blockedCount > 0 ? `🚫 ${blockedCount} Blocked` : 'Inspect UI'}</span>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');

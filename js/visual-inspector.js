@@ -1308,6 +1308,7 @@
   }
 
   window.hasVisualInspector = function (toolId) {
+    if (toolId === 'convertPdf') return !!VISUAL_LAYOUTS.imageToPdf;
     return !!VISUAL_LAYOUTS[toolId];
   };
 
@@ -1320,9 +1321,10 @@
   };
 
   window.openVisualInspector = function (toolId) {
-    const layout = VISUAL_LAYOUTS[toolId];
+    const resolvedId = toolId === 'convertPdf' ? 'imageToPdf' : toolId;
+    const layout = VISUAL_LAYOUTS[resolvedId];
     if (!layout) return;
-    activeToolId = toolId;
+    activeToolId = resolvedId;
     activePlatform = window.currentFlagsPlatform || 'web';
     selectedSubFlag = null;
 

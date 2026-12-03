@@ -374,10 +374,33 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 /* Interactive Visual UI Feature-Flag Inspector */
+.flag-row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flag-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flag-row-top .mini-switch {
+  flex-shrink: 0;
+}
+.flag-row-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  border-top: 1px dashed var(--admin-border);
+  margin-top: auto;
+}
 .flag-row-inspectable { cursor: pointer; }
 .vi-inspect-pill {
-  display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 8px;
-  border-radius: 999px; font-size: 10px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 0; padding: 3px 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700;
   background: var(--admin-lime-dim); color: var(--admin-ink); border: 1px solid var(--admin-lime-border);
 }
 .vi-inspect-pill.has-blocked {
