@@ -1183,6 +1183,101 @@
           </div>
         `;
       }
+    },
+    deletePdfPages: {
+      title: 'Delete PDF Pages',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Click any page thumbnail or card button to mark for removal</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">Lossless Stream</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Page Removal Grid</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>Select pages to remove</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Change PDF Menu">Change PDF ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Delete Settings</h4>
+              <p class="vi-sub">Pages to delete, quick helpers &amp; filename.</p>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="pagesInput" data-label="Pages to Delete Input (e.g. 2, 4-6)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:10px;"><span>Pages to Delete</span><span>e.g. 2, 4-6</span></div>
+
+              <div class="vi-field-label"><span>Quick Delete Helpers</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="delFirst" data-label="Delete First Page"><strong>Delete First Page</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="delLast" data-label="Delete Last Page"><strong>Delete Last Page</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="delOdd" data-label="Delete Odd Pages"><strong>Delete Odd Pages</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="delEven" data-label="Delete Even Pages"><strong>Delete Even Pages</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="outputNameInput" data-label="Output PDF Filename Input" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Output Filename</span><span>edited_document.pdf</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Remove Pages & Download PDF" style="background:#b91c1c;color:#fff;">Remove Pages &amp; Download PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview Remaining Pages in New Tab">Preview Remaining Pages in New Tab</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    batchPdf: {
+      title: 'Batch PDF Processor',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Viewing 1 of 3</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="saveSingleBtn" data-label="Save Active PDF">↓ Save</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearQueueBtn" data-label="Clear PDF Queue">✕</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Batch PDF Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>3 PDFs</strong><small>Compress, export or watermark</small></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="loadSampleBtn" data-label="Load Sample PDFs">⚡ Sample</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="addPdfsBtn" data-label="+ Add PDFs or ZIP">+ Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <h4 style="margin:0;">Batch PDF Operations</h4>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetAllBtn" data-label="Reset PDF Operations">↺ Reset</button>
+              </div>
+              <p class="vi-sub">Actions apply across all queued PDF documents.</p>
+
+              <div class="vi-actions-col" style="gap:8px;margin-bottom:14px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="configCompress" data-label="Compress PDFs Operation" style="justify-content:space-between;display:flex;padding:0 12px;"><span>◉ Compress PDFs</span><span>Active ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configToImages" data-label="PDFs to Images Operation" style="justify-content:space-between;display:flex;padding:0 12px;"><span>🖼 PDFs to Images</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configWatermark" data-label="Add Watermark Operation" style="justify-content:space-between;display:flex;padding:0 12px;"><span>◈ Add Watermark</span><span>Off ›</span></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="processAllBtn" data-label="Process All & Download ZIP">⚡ Process All &amp; Download ZIP</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
