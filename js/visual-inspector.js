@@ -500,6 +500,128 @@
           </div>
         `;
       }
+    },
+    batchEdit: {
+      title: 'Batch Image Processor',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Viewing 1 of 5</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="compareBtn" data-label="Compare Original / Edited">⇄ Compare</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="saveSingleBtn" data-label="Save Active Photo">↓ Save</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearQueueBtn" data-label="Clear Batch Queue">✕</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Batch Preview (1 / 5)</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>5 Photos · 0.2 MB Total</strong><small>Queue Grid &amp; Dropzone</small></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="loadSampleBtn" data-label="Load 5 Sample Photos">⚡ Sample</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="addPhotosBtn" data-label="Add Photos / ZIP">+ Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Batch Configurations</h4>
+              <p class="vi-sub">Scope, pipeline steps &amp; ZIP export.</p>
+
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="scopeAll" data-label="All Images Scope Tab"><strong>All Images (5)</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="scopeSingle" data-label="This Image (#1) Scope Tab"><strong>This Image (#1)</strong></div>
+              </div>
+
+              <div class="vi-actions-col" style="gap:6px;margin-bottom:12px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="configCompress" data-label="Compress Image Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>◉ Compress Image</span><span>Active ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configResize" data-label="Resize Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>↗ Resize</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configCrop" data-label="Crop & Aspect Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⌗ Crop &amp; Aspect</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configRotate" data-label="Rotate & Mirror Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>↻ Rotate &amp; Mirror</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configAdjust" data-label="Lighting & Tone Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>☼ Lighting &amp; Tone</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configFilters" data-label="Preset Styles Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>✧ Preset Styles</span><span>Off ›</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="configBlur" data-label="Focus & Depth Step" style="justify-content:space-between;display:flex;padding:0 12px;"><span>◎ Focus &amp; Depth</span><span>Off ›</span></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="processAllBtn" data-label="Process All & Download ZIP" style="background:var(--accent,#d7f36a);color:#15170d;">⚡ Process All &amp; Download ZIP</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    upscale: {
+      title: 'AI Image Upscaler',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>1254 × 1254 px</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="saveSingleBtn" data-label="Download Upscaled Photo">↓ Save</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearQueueBtn" data-label="Close & Clear Images">✕</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Original / Upscaled Split</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>AI Upscale Queue</strong><small>Before / After Comparison</small></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Photo(s)">Replace</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="addPhotosBtn" data-label="+ Add Photos to Queue">+ Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Upscale Factor</h4>
+              <p class="vi-sub">Factor, AI model, backend &amp; format.</p>
+
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale2x" data-label="2× Sharp Factor"><strong>2× Sharp</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale3x" data-label="3× Balanced Factor"><strong>3× Balanced</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="scale4x" data-label="4× Ultra Factor"><strong>4× Ultra</strong></div>
+              </div>
+
+              <div class="vi-field-label" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>AI Model</span>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearCacheBtn" data-label="Clear Model Cache">Clear cache</button>
+              </div>
+              <div class="vi-actions-col" style="gap:6px;margin-bottom:10px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="modelFast" data-label="RealESRGAN Fast Model" style="justify-content:space-between;display:flex;padding:0 12px;"><span>RealESRGAN Fast</span><span>~4.9 MB</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="modelPhotoPro" data-label="RealESRGAN Photo Pro Model" style="justify-content:space-between;display:flex;padding:0 12px;"><span>RealESRGAN Photo Pro</span><span>~67 MB</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="modelAnime" data-label="RealESR-Anime v3 Model" style="justify-content:space-between;display:flex;padding:0 12px;"><span>RealESR-Anime v3</span><span>~2.5 MB</span></div>
+              </div>
+
+              <div class="vi-field-label"><span>Processing Mode</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="backendGpu" data-label="Fast GPU (WebGPU)"><strong>⚡ Fast GPU</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="backendCpu" data-label="Safe CPU (WASM)"><strong>⚙ Safe CPU</strong></div>
+              </div>
+
+              <div class="vi-field-label"><span>Output Format</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="formatPng" data-label="PNG Output Format"><strong>PNG</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="formatJpeg" data-label="JPEG Output Format"><strong>JPEG</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="formatWebp" data-label="WebP Output Format"><strong>WebP</strong></div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="upscaleRunBtn" data-label="Upscale Image Button">✦ Upscale Image</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
