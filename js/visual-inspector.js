@@ -149,6 +149,106 @@
           </div>
         `;
       }
+    },
+    rotateFlip: {
+      title: 'Rotate & Flip',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Orientation</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Orientation Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>Angle: 0°</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Rotate &amp; Mirror</h4>
+              <p class="vi-sub">Step rotation and horizontal/vertical mirror.</p>
+
+              <div class="vi-field-label"><span>Step Rotation</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:12px;">
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="rotateLeft" data-label="90° Left Rotation">↺ 90° Left</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="rotateRight" data-label="90° Right Rotation">↻ 90° Right</button>
+              </div>
+
+              <div class="vi-field-label"><span>Mirror / Flip</span></div>
+              <div class="vi-preset-grid">
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="flipHoriz" data-label="Flip Horizontal">⇄ Flip Horiz</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="flipVert" data-label="Flip Vertical">⇅ Flip Vert</button>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Apply & Download Button">Apply &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Commit Orientation Button">Commit Orientation</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    compress: {
+      title: 'Compress Image',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Compressed Live Preview</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="compareBtn" data-label="Hold to View Original">⇄ Compare</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>Compressed Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>sample-photo.png</strong><small>198 KB · 94% Savings</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Compression Mode</h4>
+              <p class="vi-sub">Choose how you want to optimize your image.</p>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="modeTarget" data-label="Target Size Mode">🎯 Target Size</button>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="modePixels" data-label="Pixel Size Mode">▦ Pixel Size</button>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="modeManual" data-label="Manual Quality Mode">☷ Manual</button>
+              </div>
+
+              <div class="vi-field-label"><span>Target File Size</span><span>KB / MB</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="targetSizeInput" data-label="Target Size Input & Presets" style="margin-bottom:12px;">200 KB · Quick Presets</div>
+
+              <div class="vi-field-label"><span>Export Format</span></div>
+              <div class="vi-preset-grid">
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="formatJpeg" data-label="JPEG Export Format">JPEG (Universal)</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="formatWebp" data-label="WebP Export Format">WebP (Ultra Small)</button>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Download Compressed File">↓ Download Compressed File</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Apply & Keep in Studio">✓ Apply &amp; Keep in Studio</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
