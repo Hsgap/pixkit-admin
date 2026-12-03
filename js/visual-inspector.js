@@ -961,6 +961,228 @@
           </div>
         `;
       }
+    },
+    mergePdf: {
+      title: 'Merge PDF',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Combine and reorder multiple PDF documents</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearAllBtn" data-label="Clear All PDFs">Clear All</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art vi-inspectable" data-subflag="samplePdfsBtn" data-label="Load 2 Sample PDFs"><span>PDF Merge List / Load Sample</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>2 PDF Documents Ready</strong><small>Reorder &amp; combine</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="addPdfsBtn" data-label="+ Add More PDFs">+ Add More PDFs ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Merge Settings</h4>
+              <p class="vi-sub">Output filename &amp; merge actions.</p>
+
+              <div class="vi-field-label"><span>Output PDF Filename</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="outputNameInput" data-label="Output PDF Filename Input" style="margin-bottom:14px;">merged_document.pdf</div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Merge & Download PDF Button">Merge &amp; Download PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview Merged PDF in New Tab">Preview Merged PDF in New Tab</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    pdfToImages: {
+      title: 'PDF to Images',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Upload a PDF to extract pages as crisp images</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">PDF Rasterizer</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Pages Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>Select a PDF file to extract</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace PDF Menu">Replace PDF ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Extraction Settings</h4>
+              <p class="vi-sub">Format, DPI scale, quality &amp; page range.</p>
+
+              <div class="vi-field-label"><span>Export Image Format</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="fmtPng" data-label="PNG (Lossless)"><strong>PNG</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtJpg" data-label="JPG (Photo)"><strong>JPG</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="fmtWebp" data-label="WebP Format"><strong>WebP</strong></div>
+              </div>
+
+              <div class="vi-field-label"><span>Resolution Scale (DPI)</span></div>
+              <div class="vi-preset-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale1x" data-label="1x Standard"><strong>1x</strong></div>
+                <div class="vi-preset-card active vi-inspectable" data-subflag="scale2x" data-label="2x High Res (300 DPI)"><strong>2x</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="scale3x" data-label="3x Ultra (450 DPI)"><strong>3x</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="qualitySlider" data-label="Image Quality Slider" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Image Quality</span><span>92%</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="pageRangeOptions" data-label="Pages to Extract (All / Selected / Custom)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:12px;"><span>Pages to Extract</span><span>All / Selected / Custom</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadZipBtn" data-label="Download All as ZIP">Download All as ZIP</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="downloadSingleBtn" data-label="Download Selected Pages">Download Selected Pages</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="openStudioBtn" data-label="Open Page 1 in Studio Editor">Open Page 1 in Studio Editor</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    splitPdf: {
+      title: 'Split PDF',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Select pages or ranges to split</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="selectHelpers" data-label="Page Selection Helpers (All / None / Odd / Even / Invert)">All / Odd / Even</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="clearAllBtn" data-label="Clear All">Clear All</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Page Selection Grid</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>Interactive page selector</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Change PDF Menu">Change PDF ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Split Settings</h4>
+              <p class="vi-sub">Split method, ranges &amp; output prefix.</p>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="splitMethod" data-label="Split Method Selector" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Split Method</span><span>Extract Selected</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="rangesInput" data-label="Custom Page Ranges / Chunk Size" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Ranges / Chunk Size</span><span>1-2, 3-5</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="outputPrefixInput" data-label="Output File Prefix Input" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Output Prefix</span><span>split_document</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Split & Download PDF">Split &amp; Download PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview Output PDF">Preview Output PDF</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    compressPdf: {
+      title: 'Compress PDF',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Reduce PDF document size</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">Stream &amp; DPI Optimizer</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Compression Preview</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>Zero server uploads</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Change PDF Menu">Change PDF ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Compression Settings</h4>
+              <p class="vi-sub">Level presets, quality, scale &amp; color mode.</p>
+
+              <div class="vi-actions-col" style="gap:6px;margin-bottom:10px;">
+                <div class="vi-input-box vi-inspectable" data-subflag="presetExtreme" data-label="Extreme Compression (~75-90% Smaller)" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⚡ Extreme Compression</span><span>~75-90%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="presetBalanced" data-label="Balanced (Recommended)" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⚖ Balanced (Recommended)</span><span>~50-70%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="presetHigh" data-label="High Quality (~25-45% Smaller)" style="justify-content:space-between;display:flex;padding:0 12px;"><span>💎 High Quality</span><span>~25-45%</span></div>
+                <div class="vi-input-box vi-inspectable" data-subflag="presetCustom" data-label="Custom Settings (Manual)" style="justify-content:space-between;display:flex;padding:0 12px;"><span>⚙ Custom Settings</span><span>Manual</span></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="customControls" data-label="Custom Quality, Scale & Color Mode" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Custom Controls</span><span>Quality / DPI / Color</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="outputNameInput" data-label="Output PDF Filename Input" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Output Filename</span><span>compressed_document.pdf</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Compress & Download PDF">Compress &amp; Download PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview Compressed PDF in New Tab">Preview Compressed PDF in New Tab</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    },
+    rotatePdf: {
+      title: 'Rotate PDF Pages',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Rotate individual or all PDF pages</span>
+                <div class="vi-topbar-tools">
+                  <span style="font-size:11px;color:#687061;font-weight:700;">100% Vector Lossless</span>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art"><span>PDF Page Rotation Grid</span></div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta"><strong>document.pdf</strong><small>Per-page &amp; batch rotate</small></div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Change PDF Menu">Change PDF ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Rotate Settings</h4>
+              <p class="vi-sub">Batch quick rotate, filter &amp; filename.</p>
+
+              <div class="vi-field-label"><span>Batch Quick Rotate</span></div>
+              <div class="vi-preset-grid" style="margin-bottom:10px;">
+                <div class="vi-preset-card vi-inspectable" data-subflag="rotateLeft90" data-label="90° Left"><strong>↺ 90° Left</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="rotateRight90" data-label="90° Right"><strong>↻ 90° Right</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="flip180" data-label="Flip 180°"><strong>⇄ Flip 180°</strong></div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="reset0" data-label="Reset 0°"><strong>⟲ Reset 0°</strong></div>
+              </div>
+
+              <div class="vi-input-box vi-inspectable" data-subflag="targetFilter" data-label="Rotate Target Filter (All / Odd / Even / First)" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:8px;"><span>Rotate Target Filter</span><span>Apply to All Pages</span></div>
+              <div class="vi-input-box vi-inspectable" data-subflag="outputNameInput" data-label="Output PDF Filename Input" style="justify-content:space-between;display:flex;padding:0 12px;margin-bottom:14px;"><span>Output Filename</span><span>rotated_document.pdf</span></div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Save & Download Rotated PDF">Save &amp; Download Rotated PDF</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="previewTabBtn" data-label="Preview in New Tab">Preview in New Tab</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   };
 
