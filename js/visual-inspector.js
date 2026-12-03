@@ -128,14 +128,13 @@
     activePlatform = window.currentFlagsPlatform || 'web';
     selectedSubFlag = null;
 
-    const modal = document.getElementById('visualInspectorModal');
     const titleEl = document.getElementById('viModalTitle');
     const subEl = document.getElementById('viModalSub');
     const platBadge = document.getElementById('viPlatformBadge');
     const body = document.getElementById('viModalBody');
     const actionBar = document.getElementById('viActionBar');
 
-    if (titleEl) titleEl.textContent = `${layout.title} — Visual Feature Control`;
+    if (titleEl) titleEl.textContent = `${layout.title} — Visual Control`;
     if (subEl) subEl.textContent = layout.subtitle;
     if (platBadge) platBadge.textContent = activePlatform === 'mobile' ? '📱 Mobile App' : '🌐 Web Studio';
     if (actionBar) actionBar.style.display = 'none';
@@ -144,14 +143,21 @@
       bindInspectorEvents(body);
       refreshInspectorState();
     }
-    if (modal) modal.style.display = 'flex';
+
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    const tab = document.getElementById('tab-visual-inspector');
+    if (tab) tab.classList.add('active');
   };
 
   window.closeVisualInspector = function () {
-    const modal = document.getElementById('visualInspectorModal');
-    if (modal) modal.style.display = 'none';
+    const hoverLabel = document.getElementById('viHoverLabel');
+    if (hoverLabel) hoverLabel.style.display = 'none';
     activeToolId = null;
     selectedSubFlag = null;
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    const flagsTab = document.getElementById('tab-flags');
+    if (flagsTab) flagsTab.classList.add('active');
+    if (window.renderFeatureFlagsUI) window.renderFeatureFlagsUI();
   };
 
   function bindInspectorEvents(container) {

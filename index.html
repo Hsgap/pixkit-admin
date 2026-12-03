@@ -331,6 +331,32 @@
         </section>
 
         <!-- ================================================================= -->
+        <!-- TAB: VISUAL UI FEATURE-FLAG INSPECTOR (Dedicated Full Page)       -->
+        <!-- ================================================================= -->
+        <section class="tab-view" id="tab-visual-inspector">
+          <div class="vi-page-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <h2 id="viModalTitle" style="margin:0;font-size:24px;font-weight:800;">Resize Image — Visual Control</h2>
+                <span id="viPlatformBadge" class="vi-plat-badge">🌐 Web Studio</span>
+              </div>
+              <p id="viModalSub" style="margin:6px 0 0 0;font-size:13px;color:var(--admin-muted);">Hover any control below to highlight it in red, then click to Block or Restore it.</p>
+            </div>
+            <button type="button" class="vi-back-btn" onclick="closeVisualInspector()">← Back to Tool Controls</button>
+          </div>
+
+          <div id="viActionBar" class="vi-action-bar" style="display:none;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--admin-muted);">Selected Option:</span>
+              <strong id="viSelectedName" style="font-size:13.5px;">—</strong>
+            </div>
+            <button type="button" id="viToggleSubFlagBtn" onclick="toggleSelectedSubFlag()">🚫 Flag / Block Option</button>
+          </div>
+
+          <div id="viModalBody" class="vi-modal-body"></div>
+        </section>
+
+        <!-- ================================================================= -->
         <!-- TAB 3: SUPPORTER MODERATION & FINANCE -->
         <!-- ================================================================= -->
         <section class="tab-view" id="tab-leaderboard">
@@ -987,31 +1013,6 @@
     </div>
   </div>
 
-  <!-- Visual UI Feature-Flag Inspector Modal -->
-  <div id="visualInspectorModal" class="vi-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeVisualInspector()">
-    <div class="vi-modal-shell">
-      <div class="vi-modal-header">
-        <div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <h3 id="viModalTitle" style="margin:0;font-size:18px;font-weight:800;">Resize Image — Visual Feature Control</h3>
-            <span id="viPlatformBadge" class="vi-plat-badge">🌐 Web Studio</span>
-          </div>
-          <p id="viModalSub" style="margin:4px 0 0 0;font-size:12.5px;color:var(--admin-muted);">Hover any control below to highlight it in red, then click to Block or Restore it.</p>
-        </div>
-        <button type="button" class="vi-close-btn" onclick="closeVisualInspector()" title="Close Inspector">✕</button>
-      </div>
-
-      <div id="viActionBar" class="vi-action-bar" style="display:none;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--admin-muted);">Selected Option:</span>
-          <strong id="viSelectedName" style="font-size:13px;">—</strong>
-        </div>
-        <button type="button" id="viToggleSubFlagBtn" onclick="toggleSelectedSubFlag()">🚫 Flag / Block Option</button>
-      </div>
-
-      <div id="viModalBody" class="vi-modal-body"></div>
-    </div>
-  </div>
   <div id="viHoverLabel" class="vi-hover-label" style="display:none;"></div>
 
   <!-- Firebase Compat SDK for Global Real-Time Donation & Presence Sync -->
