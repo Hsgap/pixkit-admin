@@ -41,6 +41,7 @@
 
   let currentEnteredPin = '';
   let ecosystemState = null;
+  window.__getEcosystemState = () => ecosystemState;
   let supportersData = [];
 
   // =========================================================================
@@ -627,13 +628,18 @@
 
       const toolsHtml = matchingTools.map(tool => {
         const isEnabled = catFlags[tool.id] !== false;
+        const canInspect = window.hasVisualInspector && window.hasVisualInspector(tool.id);
+        const blockedCount = canInspect && window.getBlockedSubFlagCount ? window.getBlockedSubFlagCount(plat, tool.id) : 0;
         return `
-          <div class="flag-row">
+          <div class="flag-row ${canInspect ? 'flag-row-inspectable' : ''}" ${canInspect ? `onclick="openVisualInspector('${tool.id}')"` : ''}>
             <div class="flag-label-col">
-              <h5>${escapeHtml(tool.name)}</h5>
+              <h5>
+                ${escapeHtml(tool.name)}
+                ${canInspect ? `<span class="vi-inspect-pill ${blockedCount > 0 ? 'has-blocked' : ''}">${blockedCount > 0 ? `🚫 ${blockedCount} Blocked` : 'Inspect UI'}</span>` : ''}
+              </h5>
               <p>${escapeHtml(tool.desc)}</p>
             </div>
-            <label class="switch-box mini-switch">
+            <label class="switch-box mini-switch" onclick="event.stopPropagation()">
               <input type="checkbox"
                      id="flag-${plat}-${cat.categoryKey}-${tool.id}"
                      ${isEnabled ? 'checked' : ''}

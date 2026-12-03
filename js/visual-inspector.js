@@ -1,0 +1,221 @@
+/**
+ * PixKit Admin — Interactive Visual UI Feature-Flag Inspector
+ * Hover over any option in a tool's 1:1 UI layout to highlight it with a red border,
+ * click to Block/Flag or Restore that specific sub-feature live via Firebase RTDB.
+ */
+(function () {
+  'use strict';
+
+  const VISUAL_LAYOUTS = {
+    resize: {
+      title: 'Resize Image',
+      subtitle: 'Hover any control below to highlight it in red, then click to Block or Restore it.',
+      render: function () {
+        return `
+          <div class="vi-workspace">
+            <div class="vi-stage-card">
+              <div class="vi-stage-topbar">
+                <span>Preview</span>
+                <div class="vi-topbar-tools">
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="fullscreenBtn" data-label="Full Screen Preview">⛶ Full Screen</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="undoBtn" data-label="Undo Button">↶ Undo</button>
+                  <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="resetBtn" data-label="Reset Button">Reset</button>
+                </div>
+              </div>
+              <div class="vi-stage-viewport">
+                <div class="vi-sample-art">
+                  <span>Resize Canvas Preview</span>
+                </div>
+              </div>
+              <div class="vi-stage-footer">
+                <div class="vi-file-meta">
+                  <strong>sample-photo.png</strong>
+                  <small>1600 × 1200 px</small>
+                </div>
+                <button type="button" class="vi-mini-btn vi-inspectable" data-subflag="replaceBtn" data-label="Replace Image Menu">Replace image ▾</button>
+              </div>
+            </div>
+
+            <div class="vi-settings-card">
+              <h4>Resize Settings</h4>
+              <p class="vi-sub">Set target pixel dimensions or scale percentage.</p>
+
+              <div class="vi-field-label">
+                <span>Dimensions</span>
+                <span>Pixels (px)</span>
+              </div>
+              <div class="vi-input-row">
+                <div class="vi-input-box vi-inspectable" data-subflag="dimensionsInput" data-label="Width & Height Inputs">1600</div>
+                <button type="button" class="vi-lock-btn vi-inspectable" data-subflag="aspectLock" data-label="Aspect Ratio Lock">⛓</button>
+                <div class="vi-input-box vi-inspectable" data-subflag="dimensionsInput" data-label="Width & Height Inputs">1200</div>
+              </div>
+
+              <div class="vi-field-label" style="margin-top:14px;">
+                <span>Quick Presets</span>
+              </div>
+              <div class="vi-preset-grid">
+                <div class="vi-preset-card active vi-inspectable" data-subflag="presetOriginal" data-label="Original Preset">
+                  <strong>Original</strong>
+                  <small>1600 × 1200</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetSquare" data-label="Square (1:1) Preset">
+                  <strong>Square (1:1)</strong>
+                  <small>1080 × 1080</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetStory" data-label="Story (9:16) Preset">
+                  <strong>Story (9:16)</strong>
+                  <small>1080 × 1920</small>
+                </div>
+                <div class="vi-preset-card vi-inspectable" data-subflag="presetSocial" data-label="Social Preview Preset">
+                  <strong>Social Preview</strong>
+                  <small>1200 × 630</small>
+                </div>
+              </div>
+
+              <div class="vi-actions-col">
+                <button type="button" class="vi-btn-primary vi-inspectable" data-subflag="downloadBtn" data-label="Resize & Download Button">Resize &amp; Download</button>
+                <button type="button" class="vi-btn-secondary vi-inspectable" data-subflag="applyBtn" data-label="Apply Dimensions Button">Apply Dimensions</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+  };
+
+  let activeToolId = null;
+  let activePlatform = 'web';
+  let selectedSubFlag = null;
+
+  function ensureSubFlagsPath(plat, toolId) {
+    if (!window.__getEcosystemState) return {};
+    const state = window.__getEcosystemState();
+    if (!state) return {};
+    if (!state.featureFlags) state.featureFlags = {};
+    if (!state.featureFlags[plat]) state.featureFlags[plat] = {};
+    if (!state.featureFlags[plat].subFlags) state.featureFlags[plat].subFlags = {};
+    if (!state.featureFlags[plat].subFlags[toolId]) state.featureFlags[plat].subFlags[toolId] = {};
+    return state.featureFlags[plat].subFlags[toolId];
+  }
+
+  function refreshInspectorState() {
+    const body = document.getElementById('viModalBody');
+    if (!body || !activeToolId) return;
+    const subFlags = ensureSubFlagsPath(activePlatform, activeToolId);
+    body.querySelectorAll('.vi-inspectable').forEach(el => {
+      const key = el.getAttribute('data-subflag');
+      const isBlocked = subFlags[key] === false;
+      el.classList.toggle('vi-blocked', isBlocked);
+    });
+  }
+
+  window.hasVisualInspector = function (toolId) {
+    return !!VISUAL_LAYOUTS[toolId];
+  };
+
+  window.getBlockedSubFlagCount = function (plat, toolId) {
+    const state = window.__getEcosystemState ? window.__getEcosystemState() : null;
+    const map = state && state.featureFlags && state.featureFlags[plat] &&
+      state.featureFlags[plat].subFlags && state.featureFlags[plat].subFlags[toolId];
+    if (!map) return 0;
+    return Object.values(map).filter(v => v === false).length;
+  };
+
+  window.openVisualInspector = function (toolId) {
+    const layout = VISUAL_LAYOUTS[toolId];
+    if (!layout) return;
+    activeToolId = toolId;
+    activePlatform = window.currentFlagsPlatform || 'web';
+    selectedSubFlag = null;
+
+    const modal = document.getElementById('visualInspectorModal');
+    const titleEl = document.getElementById('viModalTitle');
+    const subEl = document.getElementById('viModalSub');
+    const platBadge = document.getElementById('viPlatformBadge');
+    const body = document.getElementById('viModalBody');
+    const actionBar = document.getElementById('viActionBar');
+
+    if (titleEl) titleEl.textContent = `${layout.title} — Visual Feature Control`;
+    if (subEl) subEl.textContent = layout.subtitle;
+    if (platBadge) platBadge.textContent = activePlatform === 'mobile' ? '📱 Mobile App' : '🌐 Web Studio';
+    if (actionBar) actionBar.style.display = 'none';
+    if (body) {
+      body.innerHTML = layout.render();
+      bindInspectorEvents(body);
+      refreshInspectorState();
+    }
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeVisualInspector = function () {
+    const modal = document.getElementById('visualInspectorModal');
+    if (modal) modal.style.display = 'none';
+    activeToolId = null;
+    selectedSubFlag = null;
+  };
+
+  function bindInspectorEvents(container) {
+    const hoverLabel = document.getElementById('viHoverLabel');
+
+    container.querySelectorAll('.vi-inspectable').forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        e.stopPropagation();
+        el.classList.add('vi-hover-red');
+        if (hoverLabel) {
+          const rect = el.getBoundingClientRect();
+          hoverLabel.textContent = el.getAttribute('data-label') || el.getAttribute('data-subflag');
+          hoverLabel.style.left = `${Math.max(12, rect.left)}px`;
+          hoverLabel.style.top = `${Math.max(12, rect.top - 28)}px`;
+          hoverLabel.style.display = 'block';
+        }
+      });
+
+      el.addEventListener('mouseleave', () => {
+        el.classList.remove('vi-hover-red');
+        if (hoverLabel) hoverLabel.style.display = 'none';
+      });
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = el.getAttribute('data-subflag');
+        const label = el.getAttribute('data-label') || key;
+        selectedSubFlag = { key, label };
+        showActionPopover(key, label);
+      });
+    });
+  }
+
+  function showActionPopover(key, label) {
+    const bar = document.getElementById('viActionBar');
+    const nameEl = document.getElementById('viSelectedName');
+    const toggleBtn = document.getElementById('viToggleSubFlagBtn');
+    if (!bar || !nameEl || !toggleBtn) return;
+
+    const subFlags = ensureSubFlagsPath(activePlatform, activeToolId);
+    const isBlocked = subFlags[key] === false;
+
+    nameEl.textContent = label;
+    if (isBlocked) {
+      toggleBtn.textContent = '✓ Unblock / Restore Option';
+      toggleBtn.className = 'vi-action-restore';
+    } else {
+      toggleBtn.textContent = '🚫 Flag / Block Option';
+      toggleBtn.className = 'vi-action-block';
+    }
+    bar.style.display = 'flex';
+  }
+
+  window.toggleSelectedSubFlag = function () {
+    if (!activeToolId || !selectedSubFlag) return;
+    const subFlags = ensureSubFlagsPath(activePlatform, activeToolId);
+    const currentlyBlocked = subFlags[selectedSubFlag.key] === false;
+    if (currentlyBlocked) {
+      delete subFlags[selectedSubFlag.key];
+    } else {
+      subFlags[selectedSubFlag.key] = false;
+    }
+    refreshInspectorState();
+    showActionPopover(selectedSubFlag.key, selectedSubFlag.label);
+    if (window.saveEcosystemState) window.saveEcosystemState();
+  };
+})();
