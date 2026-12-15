@@ -524,3 +524,112 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   background: #ef4444; color: #fff; font-size: 11px; font-weight: 700;
   padding: 3px 9px; border-radius: 999px; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
 }
+
+/* Mobile App Phone Frame for Visual Control (when Mobile App platform is active) */
+.vi-mobile-stage-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 18px;
+}
+.vi-mobile-frame {
+  width: 396px;
+  max-width: 100%;
+  border-radius: 34px;
+  border: 6px solid #1c1f1a;
+  background: var(--admin-bg);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.vi-mobile-notch {
+  width: 96px;
+  height: 16px;
+  background: #1c1f1a;
+  border-radius: 0 0 12px 12px;
+  margin: 0 auto;
+}
+.vi-mobile-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--admin-border);
+  background: var(--admin-card);
+}
+.vi-mobile-back {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-stage);
+  color: var(--admin-ink);
+}
+.vi-mobile-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--admin-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vi-mobile-actions {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--admin-muted);
+  letter-spacing: 1px;
+}
+.vi-mobile-scroll {
+  padding: 12px;
+  max-height: 620px;
+  overflow-y: auto;
+}
+.vi-mobile-frame .vi-workspace {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.vi-mobile-frame .vi-stage-card,
+.vi-mobile-frame .vi-settings-card {
+  border-radius: 16px;
+  padding: 12px;
+}
+.vi-mobile-frame .vi-stage-viewport {
+  min-height: 145px;
+  margin: 10px 0;
+}
+.vi-mobile-frame .vi-sample-art {
+  width: 82%;
+  height: 104px;
+}
+.vi-mobile-frame .vi-topbar-tools {
+  flex-wrap: wrap;
+}
+.vi-mobile-frame .vi-mini-btn {
+  padding: 4px 8px;
+  font-size: 10.5px;
+}
+.vi-mobile-dock {
+  margin: 4px 16px 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-card);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--admin-muted);
+}
+.vi-mobile-dock span {
+  padding: 5px 6px;
+  border-radius: 999px;
+}
+.vi-mobile-dock span.active {
+  background: var(--admin-lime-dim);
+  border: 1px solid var(--admin-lime-border);
+  color: var(--admin-ink);
+}

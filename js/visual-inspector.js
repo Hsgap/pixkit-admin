@@ -1339,7 +1339,32 @@
     if (platBadge) platBadge.textContent = activePlatform === 'mobile' ? '📱 Mobile App' : '🌐 Web Studio';
     if (actionBar) actionBar.style.display = 'none';
     if (body) {
-      body.innerHTML = layout.render();
+      const innerHtml = layout.render();
+      if (activePlatform === 'mobile') {
+        body.innerHTML = `
+          <div class="vi-mobile-stage-wrap">
+            <div class="vi-mobile-frame">
+              <div class="vi-mobile-notch"></div>
+              <div class="vi-mobile-appbar">
+                <span class="vi-mobile-back">← Tools</span>
+                <strong class="vi-mobile-title">${layout.title}</strong>
+                <span class="vi-mobile-actions">◐ ···</span>
+              </div>
+              <div class="vi-mobile-scroll">
+                ${innerHtml}
+              </div>
+              <div class="vi-mobile-dock">
+                <span>Home</span>
+                <span class="active">Tools</span>
+                <span>Files</span>
+                <span>Settings</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = innerHtml;
+      }
       bindInspectorEvents(body);
       refreshInspectorState();
     }
