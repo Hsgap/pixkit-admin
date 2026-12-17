@@ -411,7 +411,8 @@
         { id: 'canvas', name: 'Canvas & Framing', desc: 'Expand canvas boundaries, solid color framing & custom padding' },
         { id: 'watermark', name: 'Watermark Overlay', desc: 'Custom text/logo watermarking with opacity and tiled presets' },
         { id: 'batchEdit', name: 'Batch Image Processor', desc: 'Process multiple images concurrently with saved editing presets' },
-        { id: 'upscale', name: 'AI Image Upscaler', desc: '2×, 3× & 4× offline AI super-resolution (WebGPU / NCNN Vulkan)' }
+        { id: 'upscale', name: 'AI Image Upscaler', desc: '2×, 3× & 4× offline AI super-resolution (WebGPU / NCNN Vulkan)' },
+        { id: 'videoUpscale', name: 'AI Video Upscaler', desc: '4× native ffmpeg & Real-ESRGAN video upscaling', platforms: ['web', 'pc'] }
       ]
     },
     {
@@ -473,7 +474,7 @@
       community: ecosystemState.featureFlags.community
     };
 
-    ['web', 'mobile'].forEach(plat => {
+    ['web', 'mobile', 'pc'].forEach(plat => {
       if (!ecosystemState.featureFlags[plat] || typeof ecosystemState.featureFlags[plat] !== 'object') {
         ecosystemState.featureFlags[plat] = {};
       }
@@ -508,7 +509,7 @@
   function updatePlatformFlagsCounters() {
     if (!ecosystemState || !ecosystemState.featureFlags) return;
 
-    ['web', 'mobile'].forEach(plat => {
+    ['web', 'mobile', 'pc'].forEach(plat => {
       const platFlags = ecosystemState.featureFlags[plat] || {};
       let activeCount = 0;
       let totalCount = 0;
@@ -529,7 +530,7 @@
         badge.textContent = `${activeCount}/${totalCount} Active`;
       }
 
-      const capPlat = plat === 'web' ? 'Web' : 'Mobile';
+      const capPlat = plat === 'web' ? 'Web' : plat === 'mobile' ? 'Mobile' : 'Pc';
       const bentoCount = document.getElementById(`bento${capPlat}ToolsCount`);
       const bentoBar = document.getElementById(`bento${capPlat}ToolsBar`);
       if (bentoCount) bentoCount.textContent = `${activeCount} / ${totalCount}`;
@@ -565,7 +566,8 @@
       ecosystemState.maintenance.global = false;
       ecosystemState.maintenance.platforms.web = false;
       ecosystemState.maintenance.platforms.mobile = false;
-      ['web', 'mobile'].forEach(p => {
+      ecosystemState.maintenance.platforms.pc = false;
+      ['web', 'mobile', 'pc'].forEach(p => {
         ALL_TOOLS_SCHEMA.forEach(cat => {
           cat.tools.forEach(t => {
             ecosystemState.featureFlags[p][cat.categoryKey][t.id] = true;
@@ -573,7 +575,7 @@
         });
       });
     } else if (preset === 'pause_beta') {
-      ['web', 'mobile'].forEach(p => {
+      ['web', 'mobile', 'pc'].forEach(p => {
         ecosystemState.featureFlags[p].editTools.upscale = false;
         ecosystemState.featureFlags[p].editTools.batchEdit = false;
         ecosystemState.featureFlags[p].convertTools.batchConvert = false;
@@ -737,7 +739,8 @@
     saveEcosystemState();
     const searchInput = document.getElementById('flagsToolSearchInput');
     renderFeatureFlagsUI(searchInput ? searchInput.value : '');
-    showToast(`${plat === 'web' ? 'Web Studio' : 'Mobile App'}: All tools ${isEnabled ? 'enabled' : 'disabled'}!`, 'info');
+    const platLabel = plat === 'web' ? 'Web Studio' : plat === 'mobile' ? 'Mobile App' : 'Desktop App (PC)';
+    showToast(`${platLabel}: All tools ${isEnabled ? 'enabled' : 'disabled'}!`, 'info');
   };
 
   window.filterFeatureFlags = function (query) {
@@ -822,7 +825,7 @@
 
     // 3. Platform Toggles (Active Ready Builds: Web Studio & Mobile App)
     const plats = ecosystemState.maintenance.platforms || {};
-    ['web', 'mobile'].forEach(plat => {
+    ['web', 'mobile', 'pc'].forEach(plat => {
       const toggle = document.getElementById('plat-toggle-' + plat);
       const tag = document.getElementById('plat-tag-' + plat);
       const isDown = isGlobalShutdown || plats[plat];
@@ -2318,13 +2321,13 @@
           <td><span class="platform-status-tag status-live">${escapeHtml(s.badge || 'Supporter')}</span></td>
           <td>${dateStr}</td>
           <td>
-            <button class="table-btn" onclick="openEditSupporterModal('${s.id}')" title="Edit supporter name, amount, badge, or note">
+            <button class="table-btn" onclick="openEditSupporterModal(${escapeHtml(JSON.stringify(String(s.id || '')))})" title="Edit supporter name, amount, badge, or note">
               Edit
             </button>
-            <button class="table-btn" onclick="toggleHideSupporter('${s.id}')" title="${isHidden ? 'Show on public leaderboard' : 'Hide from public leaderboard'}">
+            <button class="table-btn" onclick="toggleHideSupporter(${escapeHtml(JSON.stringify(String(s.id || '')))})" title="${isHidden ? 'Show on public leaderboard' : 'Hide from public leaderboard'}">
               ${isHidden ? 'Unhide' : 'Hide'}
             </button>
-            <button class="table-btn danger" onclick="deleteSupporter('${s.id}')" title="Delete permanently">
+            <button class="table-btn danger" onclick="deleteSupporter(${escapeHtml(JSON.stringify(String(s.id || '')))})" title="Delete permanently">
               Delete
             </button>
           </td>
