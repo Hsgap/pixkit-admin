@@ -770,7 +770,7 @@
       system: { version: '1.0.0', lastUpdated: new Date().toISOString() },
       maintenance: {
         global: false,
-        platforms: { web: false, mobile: false },
+        platforms: { web: false, mobile: false, pc: false },
         message: {
           headline: 'PixKit is undergoing scheduled maintenance',
           body: 'Our studio is undergoing a quick engine upgrade. All local browser files remain 100% safe. Back shortly!',
@@ -779,7 +779,8 @@
       },
       featureFlags: {
         web: makeFlags(),
-        mobile: makeFlags()
+        mobile: makeFlags(),
+        pc: makeFlags()
       },
       broadcast: { enabled: false, headline: 'Welcome to PixKit Studio', message: '', actionUrl: '', dismissible: true },
       versionControl: {
@@ -2224,10 +2225,7 @@
 
     timeframeSupporters.forEach(s => {
       const amt = Number(s.amount) || 0;
-      let usdVal = amt;
-      if (s.currency === 'INR') usdVal = amt / 85;
-      else if (s.currency === 'EUR') usdVal = amt / 0.92;
-      else if (s.currency === 'GBP') usdVal = amt / 0.78;
+      const usdVal = adminToUSD(amt, s.currency);
 
       totalUSD += usdVal;
 
@@ -2336,12 +2334,48 @@
     }).join('');
   }
 
+  // Live 24h cached FX rates for admin USD normalization
+  const ADMIN_FX_CACHE_KEY = 'pixkit_admin_fx_rates_v1';
+  let adminLiveRates = { INR: 85, EUR: 0.92, GBP: 0.78 };
+  (function initAdminFxRates() {
+    try {
+      const cached = localStorage.getItem(ADMIN_FX_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.rates && parsed.rates.INR) {
+          adminLiveRates = Object.assign({}, adminLiveRates, parsed.rates);
+          if (parsed.ts && (Date.now() - parsed.ts) < 24 * 60 * 60 * 1000) return;
+        }
+      }
+    } catch (_) {}
+    if (typeof fetch !== 'function') return;
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data || !data.rates || !data.rates.INR) return;
+        adminLiveRates = {
+          INR: data.rates.INR,
+          EUR: data.rates.EUR || adminLiveRates.EUR,
+          GBP: data.rates.GBP || adminLiveRates.GBP
+        };
+        try {
+          localStorage.setItem(ADMIN_FX_CACHE_KEY, JSON.stringify({ ts: Date.now(), rates: adminLiveRates }));
+        } catch (_) {}
+        if (typeof renderSupportersTable === 'function') renderSupportersTable();
+      })
+      .catch(() => {});
+  })();
+
+  function adminToUSD(amount, currency) {
+    const num = Number(amount) || 0;
+    if (!currency || currency === 'USD') return num;
+    const rate = adminLiveRates[currency];
+    return rate ? num / rate : num;
+  }
+
   // Calculate supporter badge based on normalized USD
   function calculateSupporterBadge(amount, currency) {
-    let usd = Number(amount) || 0;
-    if (currency === 'INR') usd = usd / 85;
-    else if (currency === 'EUR') usd = usd / 0.92;
-    else if (currency === 'GBP') usd = usd / 0.78;
+    const usd = adminToUSD(amount, currency);
 
     if (usd >= 50) return 'Patron';
     if (usd >= 15) return 'Backer';
