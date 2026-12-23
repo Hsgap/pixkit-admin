@@ -403,33 +403,33 @@
           </div>
 
           <!-- Platform & Time Range Selector Bar -->
-          <div class="flags-platform-selector-bar" style="flex-wrap:wrap;gap:12px;">
-            <div class="flags-platforms-group" id="taPlatformTabs">
+          <div class="flags-platform-selector-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div class="flags-platforms-group" id="taPlatformTabs" style="flex-wrap:wrap;">
               <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPlatform('web', this)">
-                <span style="font-size:16px;">🌐</span>
+                <span style="font-size:15px;">🌐</span>
                 <span>Web Studio</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('all', this)">
-                <span style="font-size:16px;">✨</span>
+                <span style="font-size:15px;">✨</span>
                 <span>All Platforms</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('mobile', this)">
-                <span style="font-size:16px;">📱</span>
+                <span style="font-size:15px;">📱</span>
                 <span>Mobile App</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('pc', this)">
-                <span style="font-size:16px;">💻</span>
+                <span style="font-size:15px;">💻</span>
                 <span>Desktop App</span>
               </button>
             </div>
 
-            <div class="flags-platforms-group" id="taPeriodTabs">
+            <div class="flags-platforms-group" id="taPeriodTabs" style="flex-wrap:wrap;align-items:center;margin-left:auto;">
               <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPeriod('all', this)">All Time</button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('daily', this)">Daily</button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('weekly', this)">Weekly</button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('monthly', this)">Monthly</button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('yearly', this)">Annual</button>
-              <select id="taBucketSelect" class="flags-search-input" style="min-width:140px;display:none;" onchange="setAnalyticsBucket(this.value)"></select>
+              <select id="taBucketSelect" class="flags-search-input" style="min-width:128px;width:auto;height:36px;padding:0 12px;border-radius:10px;display:none;" onchange="setAnalyticsBucket(this.value)"></select>
             </div>
           </div>
 
