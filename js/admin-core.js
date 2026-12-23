@@ -2750,11 +2750,147 @@
     });
   };
 
+  // =========================================================================
+  // Tool Usage & Conversion Analytics (Impressions vs Completions)
+  // =========================================================================
+
+  let toolAnalyticsData = {};
+  let currentAnalyticsPlatform = 'web';
+
+  window.setAnalyticsPlatform = function (plat, btn) {
+    currentAnalyticsPlatform = plat || 'web';
+    document.querySelectorAll('#taPlatformTabs .plat-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderToolAnalytics();
+  };
+
+  window.loadToolAnalytics = async function () {
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) return;
+      const snap = await rtdb.ref('toolAnalytics').once('value');
+      toolAnalyticsData = snap.val() || {};
+      renderToolAnalytics();
+    } catch (e) {
+      console.warn('loadToolAnalytics failed:', e);
+    }
+  };
+
+  function initToolAnalyticsRealtime() {
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) return;
+      rtdb.ref('toolAnalytics').on('value', snap => {
+        toolAnalyticsData = snap.val() || {};
+        renderToolAnalytics();
+      });
+    } catch (e) {
+      console.warn('initToolAnalyticsRealtime failed:', e);
+    }
+  }
+
+  window.resetToolAnalytics = async function () {
+    const label = currentAnalyticsPlatform === 'all' ? 'ALL platforms' : currentAnalyticsPlatform.toUpperCase();
+    if (!confirm(`Reset tool impressions & completions for ${label}?`)) return;
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) return;
+      if (currentAnalyticsPlatform === 'all') {
+        await rtdb.ref('toolAnalytics').remove();
+      } else {
+        await rtdb.ref(`toolAnalytics/${currentAnalyticsPlatform}`).remove();
+      }
+      showToast(`Tool analytics reset for ${label}`, 'info');
+    } catch (e) {
+      showToast('Failed to reset analytics: ' + (e.message || e), 'error');
+    }
+  };
+
+  function renderToolAnalytics() {
+    const tbody = document.getElementById('taTableBody');
+    if (!tbody) return;
+
+    const aggregated = {};
+    const platforms = currentAnalyticsPlatform === 'all'
+      ? Object.keys(toolAnalyticsData || {})
+      : [currentAnalyticsPlatform];
+
+    platforms.forEach(plat => {
+      const bucket = (toolAnalyticsData && toolAnalyticsData[plat]) || {};
+      Object.entries(bucket).forEach(([toolId, metrics]) => {
+        if (!metrics || typeof metrics !== 'object') return;
+        if (!aggregated[toolId]) {
+          aggregated[toolId] = { toolId, impressions: 0, completions: 0 };
+        }
+        aggregated[toolId].impressions += Number(metrics.impressions || 0);
+        aggregated[toolId].completions += Number(metrics.completions || 0);
+      });
+    });
+
+    const rows = Object.values(aggregated).sort((a, b) => {
+      if (b.completions !== a.completions) return b.completions - a.completions;
+      return b.impressions - a.impressions;
+    });
+
+    const totalImpressions = rows.reduce((s, r) => s + r.impressions, 0);
+    const totalCompletions = rows.reduce((s, r) => s + r.completions, 0);
+    const overallRate = totalImpressions > 0 ? Math.round((totalCompletions / totalImpressions) * 100) : 0;
+
+    const elImp = document.getElementById('taTotalImpressions');
+    const elComp = document.getElementById('taTotalCompletions');
+    const elRate = document.getElementById('taCompletionRate');
+    const elTop = document.getElementById('taTopTool');
+    const elTopSub = document.getElementById('taTopToolSub');
+
+    if (elImp) elImp.textContent = totalImpressions.toLocaleString();
+    if (elComp) elComp.textContent = totalCompletions.toLocaleString();
+    if (elRate) elRate.textContent = overallRate + '%';
+    if (elTop && elTopSub) {
+      if (rows.length > 0) {
+        const top = rows[0];
+        elTop.textContent = top.toolId;
+        elTopSub.textContent = `${top.completions.toLocaleString()} completions · ${top.impressions.toLocaleString()} opens`;
+      } else {
+        elTop.textContent = '—';
+        elTopSub.textContent = 'No tool activity recorded yet';
+      }
+    }
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:28px;text-align:center;color:var(--admin-muted);">No tool impressions or completions recorded yet for this platform.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r, idx) => {
+      const rate = r.impressions > 0 ? Math.min(100, Math.round((r.completions / r.impressions) * 100)) : (r.completions > 0 ? 100 : 0);
+      const dropoff = Math.max(0, r.impressions - r.completions);
+      const barColor = rate >= 60 ? '#22c55e' : (rate >= 30 ? '#eab308' : '#ef4444');
+      return `
+        <tr style="border-bottom:1px solid var(--admin-border);">
+          <td style="padding:12px 16px;color:var(--admin-muted);font-weight:700;">${idx + 1}</td>
+          <td style="padding:12px 16px;font-weight:700;">${escapeHtml(r.toolId)}</td>
+          <td style="padding:12px 16px;text-align:right;font-variant-numeric:tabular-nums;">${r.impressions.toLocaleString()}</td>
+          <td style="padding:12px 16px;text-align:right;font-weight:700;color:#22c55e;font-variant-numeric:tabular-nums;">${r.completions.toLocaleString()}</td>
+          <td style="padding:12px 16px;text-align:right;color:var(--admin-muted);font-variant-numeric:tabular-nums;">${dropoff.toLocaleString()}</td>
+          <td style="padding:12px 16px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+                <div style="width:${rate}%;height:100%;background:${barColor};border-radius:999px;"></div>
+              </div>
+              <span style="min-width:36px;text-align:right;font-weight:700;font-size:12px;">${rate}%</span>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
   function initDashboard() {
     loadEcosystemState();
     initFirebaseSupportersSync();
     loadSupportersData();
     startSupportersAutoRefreshEngine();
+    initToolAnalyticsRealtime();
   }
 
   // =========================================================================
