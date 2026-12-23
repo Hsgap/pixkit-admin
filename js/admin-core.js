@@ -264,6 +264,9 @@
     const target = document.getElementById('tab-' + tabId);
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
+    if (tabId === 'tool-analytics' && typeof window.loadToolAnalytics === 'function') {
+      window.loadToolAnalytics();
+    }
   };
 
   // =========================================================================
@@ -2759,7 +2762,7 @@
 
   window.setAnalyticsPlatform = function (plat, btn) {
     currentAnalyticsPlatform = plat || 'web';
-    document.querySelectorAll('#taPlatformTabs .plat-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#taPlatformTabs .platform-pill-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderToolAnalytics();
   };
@@ -2845,6 +2848,8 @@
     if (elImp) elImp.textContent = totalImpressions.toLocaleString();
     if (elComp) elComp.textContent = totalCompletions.toLocaleString();
     if (elRate) elRate.textContent = overallRate + '%';
+    const elBar = document.getElementById('taCompletionBar');
+    if (elBar) elBar.style.width = overallRate + '%';
     if (elTop && elTopSub) {
       if (rows.length > 0) {
         const top = rows[0];

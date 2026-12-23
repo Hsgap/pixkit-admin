@@ -366,76 +366,81 @@
         <!-- TAB: TOOL ANALYTICS (IMPRESSIONS VS COMPLETIONS)                  -->
         <!-- ================================================================= -->
         <section class="tab-view" id="tab-tool-analytics">
-          <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+          <div class="view-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
             <div>
               <h2>Tool Usage &amp; Conversion Analytics</h2>
-              <p>Tracks tool opens (<strong>Impressions</strong>) vs. completed exports/downloads (<strong>Completions</strong>). Leaving mid-flow counts as an impression only.</p>
+              <p>Tracks tool opens (<strong>Impressions</strong>) vs. completed exports &amp; downloads (<strong>Completions</strong>). Leaving mid-flow counts as an impression only.</p>
             </div>
-            <div style="display:flex;gap:8px;">
+            <div class="flags-toolbar-right">
               <button type="button" class="flags-batch-btn" onclick="loadToolAnalytics()">Refresh</button>
-              <button type="button" class="flags-batch-btn" style="color:#ef4444;border-color:rgba(239,68,68,0.35);" onclick="resetToolAnalytics()">Reset Counts</button>
+              <button type="button" class="flags-batch-btn" style="color:#dc2626;border-color:rgba(220,38,38,0.35);" onclick="resetToolAnalytics()">Reset Counts</button>
             </div>
           </div>
 
-          <!-- Summary KPI Row -->
-          <div class="fleet-stats-row" style="margin-bottom:18px;">
-            <div class="stat-pill">
-              <div class="stat-pill-top">
-                <span class="stat-label">TOTAL IMPRESSIONS</span>
-              </div>
-              <div class="stat-value" id="taTotalImpressions">0</div>
-              <div class="stat-sub">Tool workspace opens</div>
+          <!-- Summary Bento Grid -->
+          <div class="admin-bento-grid">
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Total Impressions</span><span>👁️</span></div>
+              <div class="bento-value" id="taTotalImpressions">0</div>
+              <div class="bento-sub">Tool workspace opens</div>
             </div>
-            <div class="stat-pill">
-              <div class="stat-pill-top">
-                <span class="stat-label">TOTAL COMPLETIONS</span>
-              </div>
-              <div class="stat-value" id="taTotalCompletions">0</div>
-              <div class="stat-sub">Files processed &amp; downloaded</div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Total Completions</span><span>✅</span></div>
+              <div class="bento-value" id="taTotalCompletions">0</div>
+              <div class="bento-sub">Processed &amp; downloaded</div>
             </div>
-            <div class="stat-pill">
-              <div class="stat-pill-top">
-                <span class="stat-label">COMPLETION RATE</span>
-              </div>
-              <div class="stat-value" id="taCompletionRate">0%</div>
-              <div class="stat-sub">Completions ÷ Impressions</div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Completion Rate</span><span>📈</span></div>
+              <div class="bento-value" id="taCompletionRate">0%</div>
+              <div class="bento-bar-track"><div class="bento-bar-fill" id="taCompletionBar" style="width:0%;"></div></div>
+              <div class="bento-sub">Completions ÷ Impressions</div>
             </div>
-            <div class="stat-pill">
-              <div class="stat-pill-top">
-                <span class="stat-label">MOST USED TOOL</span>
-              </div>
-              <div class="stat-value" id="taTopTool" style="font-size:18px;">—</div>
-              <div class="stat-sub" id="taTopToolSub">Waiting for data</div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Most Used Tool</span><span>🏆</span></div>
+              <div class="bento-value" id="taTopTool" style="font-size:18px;line-height:1.25;">—</div>
+              <div class="bento-sub" id="taTopToolSub">No activity recorded yet</div>
             </div>
           </div>
 
-          <!-- Platform Filter -->
-          <div class="flags-toolbar" style="margin-bottom:14px;">
-            <div class="platform-tabs" id="taPlatformTabs">
-              <button type="button" class="plat-tab active" onclick="setAnalyticsPlatform('web', this)">Web Studio</button>
-              <button type="button" class="plat-tab" onclick="setAnalyticsPlatform('all', this)">All Platforms</button>
-              <button type="button" class="plat-tab" onclick="setAnalyticsPlatform('mobile', this)">Mobile App</button>
-              <button type="button" class="plat-tab" onclick="setAnalyticsPlatform('pc', this)">Desktop PC</button>
+          <!-- Platform Selector Bar -->
+          <div class="flags-platform-selector-bar">
+            <div class="flags-platforms-group" id="taPlatformTabs">
+              <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPlatform('web', this)">
+                <span style="font-size:16px;">🌐</span>
+                <span>Web Studio</span>
+              </button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('all', this)">
+                <span style="font-size:16px;">✨</span>
+                <span>All Platforms</span>
+              </button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('mobile', this)">
+                <span style="font-size:16px;">📱</span>
+                <span>Mobile App</span>
+              </button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('pc', this)">
+                <span style="font-size:16px;">💻</span>
+                <span>Desktop App</span>
+              </button>
             </div>
           </div>
 
           <!-- Ranked Tool Analytics Table -->
-          <div class="card" style="padding:0;overflow:hidden;">
+          <div class="admin-bento-card" style="padding:0;overflow:hidden;">
             <div style="overflow-x:auto;">
               <table style="width:100%;border-collapse:collapse;font-size:13px;">
                 <thead>
-                  <tr style="border-bottom:1px solid var(--admin-border);background:rgba(255,255,255,0.02);text-align:left;">
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);width:48px;">#</th>
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);">Tool</th>
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);text-align:right;">Impressions</th>
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);text-align:right;">Completions</th>
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);text-align:right;">Drop-off</th>
-                    <th style="padding:12px 16px;font-weight:700;color:var(--admin-muted);width:170px;">Completion Rate</th>
+                  <tr style="border-bottom:1px solid var(--line, rgba(0,0,0,0.08));background:rgba(0,0,0,0.02);text-align:left;">
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);width:52px;">#</th>
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);">Tool</th>
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);text-align:right;">Impressions</th>
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);text-align:right;">Completions</th>
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);text-align:right;">Drop-off</th>
+                    <th style="padding:13px 18px;font-weight:700;color:var(--muted);width:190px;">Completion Rate</th>
                   </tr>
                 </thead>
                 <tbody id="taTableBody">
                   <tr>
-                    <td colspan="6" style="padding:28px;text-align:center;color:var(--admin-muted);">Loading tool analytics...</td>
+                    <td colspan="6" style="padding:32px;text-align:center;color:var(--muted);">No tool impressions or completions recorded yet.</td>
                   </tr>
                 </tbody>
               </table>
