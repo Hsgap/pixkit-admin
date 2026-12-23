@@ -402,8 +402,8 @@
             </div>
           </div>
 
-          <!-- Platform Selector Bar -->
-          <div class="flags-platform-selector-bar">
+          <!-- Platform & Time Range Selector Bar -->
+          <div class="flags-platform-selector-bar" style="flex-wrap:wrap;gap:12px;">
             <div class="flags-platforms-group" id="taPlatformTabs">
               <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPlatform('web', this)">
                 <span style="font-size:16px;">🌐</span>
@@ -421,6 +421,15 @@
                 <span style="font-size:16px;">💻</span>
                 <span>Desktop App</span>
               </button>
+            </div>
+
+            <div class="flags-platforms-group" id="taPeriodTabs">
+              <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPeriod('all', this)">All Time</button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('daily', this)">Daily</button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('weekly', this)">Weekly</button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('monthly', this)">Monthly</button>
+              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('yearly', this)">Annual</button>
+              <select id="taBucketSelect" class="flags-search-input" style="min-width:140px;display:none;" onchange="setAnalyticsBucket(this.value)"></select>
             </div>
           </div>
 

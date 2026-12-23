@@ -2759,11 +2759,44 @@
 
   let toolAnalyticsData = {};
   let currentAnalyticsPlatform = 'web';
+  let currentAnalyticsPeriod = 'all'; // 'all' | 'daily' | 'weekly' | 'monthly' | 'yearly'
+  let currentAnalyticsBucket = '';
+
+  function getDefaultAnalyticsBuckets() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNum = tmp.getUTCDay() || 7;
+    tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+    return {
+      daily: `${yyyy}-${mm}-${dd}`,
+      weekly: `${tmp.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`,
+      monthly: `${yyyy}-${mm}`,
+      yearly: `${yyyy}`,
+    };
+  }
 
   window.setAnalyticsPlatform = function (plat, btn) {
     currentAnalyticsPlatform = plat || 'web';
     document.querySelectorAll('#taPlatformTabs .platform-pill-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
+    renderToolAnalytics();
+  };
+
+  window.setAnalyticsPeriod = function (period, btn) {
+    currentAnalyticsPeriod = period || 'all';
+    currentAnalyticsBucket = '';
+    document.querySelectorAll('#taPeriodTabs .platform-pill-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderToolAnalytics();
+  };
+
+  window.setAnalyticsBucket = function (bucketKey) {
+    currentAnalyticsBucket = bucketKey || '';
     renderToolAnalytics();
   };
 
@@ -2817,9 +2850,49 @@
     const platforms = currentAnalyticsPlatform === 'all'
       ? Object.keys(toolAnalyticsData || {})
       : [currentAnalyticsPlatform];
+    const defaults = getDefaultAnalyticsBuckets();
 
+    // Populate bucket dropdown for daily/weekly/monthly/yearly
+    const bucketSelect = document.getElementById('taBucketSelect');
+    const availableBuckets = new Set();
+    if (currentAnalyticsPeriod !== 'all') {
+      availableBuckets.add(defaults[currentAnalyticsPeriod]);
+      platforms.forEach(plat => {
+        const periodMap = toolAnalyticsData?.[plat]?.[currentAnalyticsPeriod] || {};
+        Object.keys(periodMap).forEach(k => availableBuckets.add(k));
+      });
+    }
+    const sortedBuckets = Array.from(availableBuckets).sort().reverse();
+    if (bucketSelect) {
+      if (currentAnalyticsPeriod === 'all') {
+        bucketSelect.style.display = 'none';
+      } else {
+        bucketSelect.style.display = 'inline-block';
+        if (!currentAnalyticsBucket || !availableBuckets.has(currentAnalyticsBucket)) {
+          currentAnalyticsBucket = defaults[currentAnalyticsPeriod] || sortedBuckets[0] || '';
+        }
+        bucketSelect.innerHTML = sortedBuckets.map(b =>
+          `<option value="${escapeHtml(b)}" ${b === currentAnalyticsBucket ? 'selected' : ''}>${escapeHtml(b)}</option>`
+        ).join('');
+      }
+    }
+
+    const RESERVED = new Set(['all', 'daily', 'weekly', 'monthly', 'yearly']);
     platforms.forEach(plat => {
-      const bucket = (toolAnalyticsData && toolAnalyticsData[plat]) || {};
+      const platNode = (toolAnalyticsData && toolAnalyticsData[plat]) || {};
+      let bucket = {};
+      if (currentAnalyticsPeriod === 'all') {
+        // Combine structured `all` bucket plus any legacy flat tool entries
+        bucket = Object.assign({}, platNode.all || {});
+        Object.entries(platNode).forEach(([k, v]) => {
+          if (!RESERVED.has(k) && v && typeof v === 'object' && ('impressions' in v || 'completions' in v)) {
+            bucket[k] = v;
+          }
+        });
+      } else {
+        const targetKey = currentAnalyticsBucket || defaults[currentAnalyticsPeriod];
+        bucket = (platNode[currentAnalyticsPeriod] && platNode[currentAnalyticsPeriod][targetKey]) || {};
+      }
       Object.entries(bucket).forEach(([toolId, metrics]) => {
         if (!metrics || typeof metrics !== 'object') return;
         if (!aggregated[toolId]) {
