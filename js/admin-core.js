@@ -2963,6 +2963,66 @@
     }).join('');
   }
 
+  const ALLOWED_ADMIN_EMAILS = [
+    'rishiraj29112009@gmail.com',
+    'support.pixkitstudio@gmail.com'
+  ];
+
+  function updateAdminAuthUI(user) {
+    const statusEl = document.getElementById('adminAuthStatus');
+    if (statusEl) {
+      if (user && user.email) {
+        statusEl.textContent = `Signed in as ${user.email}`;
+        statusEl.style.color = '#22c55e';
+      } else {
+        statusEl.textContent = 'Sign in with your admin Google account to authorize cloud writes.';
+        statusEl.style.color = 'var(--admin-muted)';
+      }
+    }
+  }
+
+  window.signInAdminWithGoogle = async function () {
+    try {
+      getRTDB(); // ensure Firebase app is initialized
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        showToast('Firebase Auth SDK not loaded', 'error');
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const result = await firebase.auth().signInWithPopup(provider);
+      const user = result && result.user;
+      const email = (user && user.email ? user.email : '').toLowerCase();
+      if (!ALLOWED_ADMIN_EMAILS.includes(email)) {
+        await firebase.auth().signOut();
+        updateAdminAuthUI(null);
+        showToast(`Unauthorized Google account: ${email || 'unknown'}`, 'error');
+        return;
+      }
+      updateAdminAuthUI(user);
+      sessionStorage.setItem(SESSION_AUTH_KEY, 'true');
+      const lock = document.getElementById('adminLockScreen');
+      if (lock) lock.style.display = 'none';
+      initDashboard();
+      showToast(`Authorized as ${email}`, 'success');
+    } catch (err) {
+      showToast('Google Sign-In failed: ' + (err && err.message ? err.message : err), 'error');
+    }
+  };
+
+  function initAdminAuthObserver() {
+    try {
+      getRTDB();
+      if (typeof firebase === 'undefined' || !firebase.auth) return;
+      firebase.auth().onAuthStateChanged(user => {
+        if (user && user.email && ALLOWED_ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+          updateAdminAuthUI(user);
+        } else {
+          updateAdminAuthUI(null);
+        }
+      });
+    } catch (_) {}
+  }
+
   function initDashboard() {
     loadEcosystemState();
     initFirebaseSupportersSync();
@@ -2976,6 +3036,7 @@
   // =========================================================================
 
   document.addEventListener('DOMContentLoaded', () => {
+    initAdminAuthObserver();
     if (checkSessionAuth()) {
       const lock = document.getElementById('adminLockScreen');
       if (lock) lock.style.display = 'none';

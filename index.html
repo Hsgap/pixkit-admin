@@ -70,6 +70,14 @@
       <div style="font-size: 11.5px; color: var(--admin-muted); opacity: 0.8;">
         Default access PIN: <strong style="color: var(--admin-lime);">7492</strong>
       </div>
+
+      <div style="width:100%;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button type="button" onclick="signInAdminWithGoogle()" style="width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:inherit;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+          <span>🔐</span>
+          <span>Sign in with Google (Cloud Write Auth)</span>
+        </button>
+        <div id="adminAuthStatus" style="font-size:11px;color:var(--admin-muted);">Sign in with your admin Google account to authorize cloud writes.</div>
+      </div>
     </div>
   </div>
 
@@ -1146,8 +1154,9 @@
 
   <div id="viHoverLabel" class="vi-hover-label" style="display:none;"></div>
 
-  <!-- Firebase Compat SDK for Global Real-Time Donation & Presence Sync -->
+  <!-- Firebase Compat SDK for Global Real-Time Donation, Auth & Presence Sync -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
   <script src="js/admin-core.js?v=2.9"></script>
