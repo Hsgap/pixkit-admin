@@ -127,6 +127,12 @@
           <span>App Versions</span>
         </button>
 
+        <button type="button" class="nav-link" onclick="switchTab('bug-reports', this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
+          <span>Bug Reports</span>
+          <span id="bugReportsNavBadge" class="bug-nav-badge" style="display:none;">0</span>
+        </button>
+
         <span class="nav-section-title">System</span>
         <button type="button" class="nav-link" onclick="switchTab('settings', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -744,6 +750,58 @@
         </section>
 
         <!-- ================================================================= -->
+        <!-- TAB: BUG REPORTS & TOOL ISSUES -->
+        <!-- ================================================================= -->
+        <section class="tab-view" id="tab-bug-reports">
+          <div class="view-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2>Bug Reports &amp; Tool Issues</h2>
+              <p>Live in-tool bug reports from Android, Web &amp; Desktop — complete with device info, email &amp; screenshots.</p>
+            </div>
+            <button type="button" class="table-btn" onclick="loadBugReports()">↻ Refresh</button>
+          </div>
+
+          <div class="bug-kpi-grid">
+            <div class="panel-card bug-kpi-card">
+              <span class="bug-kpi-label">Total Reports</span>
+              <strong class="bug-kpi-value" id="bugTotalCount">0</strong>
+            </div>
+            <div class="panel-card bug-kpi-card">
+              <span class="bug-kpi-label">Open (Not Done)</span>
+              <strong class="bug-kpi-value bug-kpi-open" id="bugOpenCount">0</strong>
+            </div>
+            <div class="panel-card bug-kpi-card">
+              <span class="bug-kpi-label">Done / Resolved</span>
+              <strong class="bug-kpi-value bug-kpi-done" id="bugDoneCount">0</strong>
+            </div>
+          </div>
+
+          <div class="panel-card bug-toolbar-card">
+            <div class="bug-filter-pills" id="bugStatusPills">
+              <button type="button" class="bug-pill active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
+              <button type="button" class="bug-pill" data-status="open" onclick="setBugStatusFilter('open', this)">Open (Not Done)</button>
+              <button type="button" class="bug-pill" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
+            </div>
+            <div class="bug-filter-controls">
+              <select id="bugPlatformFilter" class="table-search-input bug-select" onchange="renderBugReports()">
+                <option value="all">All Platforms</option>
+                <option value="android">Android</option>
+                <option value="web">Web</option>
+                <option value="desktop">Desktop</option>
+              </select>
+              <select id="bugToolFilter" class="table-search-input bug-select" onchange="renderBugReports()">
+                <option value="all">All Tools</option>
+              </select>
+              <input type="text" id="bugSearchInput" class="table-search-input" placeholder="Search email, tool, device, issue..." oninput="renderBugReports()">
+            </div>
+          </div>
+
+          <div id="bugReportsList" class="bug-reports-list">
+            <div class="panel-card bug-empty-state">Loading bug reports...</div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
         <!-- TAB 5: APP VERSION ENFORCEMENT -->
         <!-- ================================================================= -->
         <section class="tab-view" id="tab-versions">
@@ -1152,6 +1210,11 @@
     </div>
   </div>
 
+  <div id="bugImageLightbox" class="bug-lightbox" style="display:none;" onclick="closeBugScreenshot()">
+    <button type="button" class="bug-lightbox-close" onclick="closeBugScreenshot()" aria-label="Close screenshot">✕</button>
+    <img id="bugImageLightboxImg" src="" alt="Bug screenshot preview" onclick="event.stopPropagation()">
+  </div>
+
   <div id="viHoverLabel" class="vi-hover-label" style="display:none;"></div>
 
   <!-- Firebase Compat SDK for Global Real-Time Donation, Auth & Presence Sync -->
@@ -1159,7 +1222,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-  <script src="js/admin-core.js?v=2.9"></script>
+  <script src="js/admin-core.js?v=3.0"></script>
   <script src="js/visual-inspector.js?v=1.1"></script>
   <script>
     function saveNewPin() {

@@ -267,6 +267,9 @@
     if (tabId === 'tool-analytics' && typeof window.loadToolAnalytics === 'function') {
       window.loadToolAnalytics();
     }
+    if (tabId === 'bug-reports' && typeof window.loadBugReports === 'function') {
+      window.loadBugReports();
+    }
   };
 
   // =========================================================================
@@ -3029,7 +3032,216 @@
     loadSupportersData();
     startSupportersAutoRefreshEngine();
     initToolAnalyticsRealtime();
+    initBugReportsRealtime();
   }
+
+  // =========================================================================
+  // Bug Reports Manager (Android / Web / Desktop)
+  // =========================================================================
+  let bugReportsCache = [];
+  let bugStatusFilter = 'all';
+  let bugReportsListenerAttached = false;
+
+  function updateBugNavAndKpis() {
+    const total = bugReportsCache.length;
+    const done = bugReportsCache.filter(r => r.status === 'done').length;
+    const open = total - done;
+
+    const badge = document.getElementById('bugReportsNavBadge');
+    if (badge) {
+      badge.textContent = String(open);
+      badge.style.display = open > 0 ? 'inline-flex' : 'none';
+    }
+    const elTotal = document.getElementById('bugTotalCount');
+    const elOpen = document.getElementById('bugOpenCount');
+    const elDone = document.getElementById('bugDoneCount');
+    if (elTotal) elTotal.textContent = String(total);
+    if (elOpen) elOpen.textContent = String(open);
+    if (elDone) elDone.textContent = String(done);
+
+    const toolSelect = document.getElementById('bugToolFilter');
+    if (toolSelect) {
+      const prev = toolSelect.value;
+      const tools = Array.from(new Set(bugReportsCache.map(r => r.tool).filter(Boolean))).sort();
+      toolSelect.innerHTML = '<option value="all">All Tools</option>' +
+        tools.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      if (tools.includes(prev)) toolSelect.value = prev;
+    }
+  }
+
+  function applyBugReportsSnapshot(rawObj) {
+    const list = [];
+    if (rawObj && typeof rawObj === 'object') {
+      Object.entries(rawObj).forEach(([id, val]) => {
+        if (!val || typeof val !== 'object') return;
+        list.push({
+          id,
+          tool: val.tool || 'Unknown Tool',
+          category: val.category || 'Other',
+          email: val.email || 'No email',
+          message: val.message || '',
+          platform: (val.platform || 'android').toLowerCase(),
+          appVersion: val.appVersion || '',
+          device: val.device || '',
+          androidVersion: val.androidVersion || '',
+          abi: val.abi || '',
+          screenshot: val.screenshot || '',
+          status: val.status === 'done' ? 'done' : 'open',
+          timestamp: Number(val.timestamp || 0),
+          date: val.date || '',
+        });
+      });
+    }
+    list.sort((a, b) => b.timestamp - a.timestamp);
+    bugReportsCache = list;
+    updateBugNavAndKpis();
+    window.renderBugReports();
+  }
+
+  function initBugReportsRealtime() {
+    if (bugReportsListenerAttached) return;
+    const rtdb = getRTDB();
+    if (!rtdb) return;
+    bugReportsListenerAttached = true;
+    rtdb.ref('bug_reports').on('value', snap => {
+      applyBugReportsSnapshot(snap.val());
+    }, err => {
+      console.warn('Bug reports listener error:', err);
+    });
+  }
+
+  window.loadBugReports = async function () {
+    const listEl = document.getElementById('bugReportsList');
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) {
+        if (listEl) listEl.innerHTML = '<div class="panel-card bug-empty-state">Sign in with Google Admin to view bug reports.</div>';
+        return;
+      }
+      const snap = await rtdb.ref('bug_reports').once('value');
+      applyBugReportsSnapshot(snap.val());
+    } catch (e) {
+      if (listEl) {
+        listEl.innerHTML = `<div class="panel-card bug-empty-state">Could not load bug reports: ${escapeHtml(e.message || 'Permission denied')}</div>`;
+      }
+    }
+  };
+
+  window.setBugStatusFilter = function (status, btn) {
+    bugStatusFilter = status;
+    document.querySelectorAll('#bugStatusPills .bug-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.renderBugReports();
+  };
+
+  window.renderBugReports = function () {
+    const listEl = document.getElementById('bugReportsList');
+    if (!listEl) return;
+
+    const platformFilter = document.getElementById('bugPlatformFilter')?.value || 'all';
+    const toolFilter = document.getElementById('bugToolFilter')?.value || 'all';
+    const query = (document.getElementById('bugSearchInput')?.value || '').trim().toLowerCase();
+
+    const filtered = bugReportsCache.filter(r => {
+      if (bugStatusFilter !== 'all' && r.status !== bugStatusFilter) return false;
+      if (platformFilter !== 'all' && r.platform !== platformFilter) return false;
+      if (toolFilter !== 'all' && r.tool !== toolFilter) return false;
+      if (query) {
+        const hay = `${r.tool} ${r.category} ${r.email} ${r.device} ${r.message} ${r.appVersion}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="panel-card bug-empty-state">No bug reports match the current filter.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(r => {
+      const isDone = r.status === 'done';
+      const deviceLine = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : '', r.abi, r.appVersion ? `v${r.appVersion}` : '']
+        .filter(Boolean).join(' · ');
+      const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
+      const mailSubject = encodeURIComponent(`[Re: PixKit Bug] ${r.tool} — ${r.category}`);
+      const mailBody = encodeURIComponent(`Hi,\n\nThanks for reporting the issue in ${r.tool}.\n\n> ${r.message}\n\n`);
+      const screenshotHtml = r.screenshot && r.screenshot.startsWith('data:image/')
+        ? `<div class="bug-screenshot-wrap">
+             <img src="${r.screenshot}" class="bug-screenshot-thumb" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
+             <span style="font-size:12px;color:var(--admin-muted);">Click thumbnail to inspect full screenshot</span>
+           </div>`
+        : '';
+
+      return `
+        <article class="panel-card bug-card ${isDone ? 'is-done' : ''}">
+          <div class="bug-card-top">
+            <div class="bug-badges">
+              <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
+              <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
+              <span class="bug-platform-badge">${escapeHtml(r.platform)}</span>
+              <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Open'}</span>
+            </div>
+            <div class="bug-card-actions">
+              <button type="button" class="table-btn ${isDone ? 'bug-reopen-btn' : 'bug-done-btn'}" onclick="toggleBugReportStatus('${escapeHtml(r.id)}', '${isDone ? 'open' : 'done'}')">
+                ${isDone ? '↺ Mark Not Done' : '✓ Mark Done'}
+              </button>
+              <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">✉ Reply</a>
+              <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
+            </div>
+          </div>
+
+          <div class="bug-meta-row">
+            <span>Email: <a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
+            <span>Reported: <strong>${escapeHtml(dateLabel)}</strong></span>
+            ${deviceLine ? `<span class="bug-device-chip">${escapeHtml(deviceLine)}</span>` : ''}
+          </div>
+
+          <div class="bug-message-body">${escapeHtml(r.message)}</div>
+          ${screenshotHtml}
+        </article>
+      `;
+    }).join('');
+  };
+
+  window.toggleBugReportStatus = async function (id, nextStatus) {
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) return;
+      await rtdb.ref(`bug_reports/${id}`).update({
+        status: nextStatus,
+        updatedAt: Date.now(),
+      });
+    } catch (e) {
+      alert('Failed to update bug status: ' + (e.message || e));
+    }
+  };
+
+  window.deleteBugReport = async function (id) {
+    if (!confirm('Delete this bug report permanently?')) return;
+    try {
+      const rtdb = getRTDB();
+      if (!rtdb) return;
+      await rtdb.ref(`bug_reports/${id}`).remove();
+    } catch (e) {
+      alert('Failed to delete bug report: ' + (e.message || e));
+    }
+  };
+
+  window.openBugScreenshot = function (src) {
+    const box = document.getElementById('bugImageLightbox');
+    const img = document.getElementById('bugImageLightboxImg');
+    if (box && img) {
+      img.src = src;
+      box.style.display = 'flex';
+    }
+  };
+
+  window.closeBugScreenshot = function () {
+    const box = document.getElementById('bugImageLightbox');
+    const img = document.getElementById('bugImageLightboxImg');
+    if (box) box.style.display = 'none';
+    if (img) img.src = '';
+  };
 
   // =========================================================================
   // Initialize on load
