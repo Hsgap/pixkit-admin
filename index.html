@@ -33,7 +33,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/admin.css?v=2.3">
+  <link rel="stylesheet" href="css/admin.css?v=3.0">
   <link rel="stylesheet" href="css/admin-polish.css?v=1.0">
 </head>
 <body>
@@ -753,34 +753,39 @@
         <!-- TAB: BUG REPORTS & TOOL ISSUES -->
         <!-- ================================================================= -->
         <section class="tab-view" id="tab-bug-reports">
-          <div class="view-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div class="view-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
             <div>
               <h2>Bug Reports &amp; Tool Issues</h2>
               <p>Live in-tool bug reports from Android, Web &amp; Desktop — complete with device info, email &amp; screenshots.</p>
             </div>
-            <button type="button" class="table-btn" onclick="loadBugReports()">↻ Refresh</button>
-          </div>
-
-          <div class="bug-kpi-grid">
-            <div class="panel-card bug-kpi-card">
-              <span class="bug-kpi-label">Total Reports</span>
-              <strong class="bug-kpi-value" id="bugTotalCount">0</strong>
-            </div>
-            <div class="panel-card bug-kpi-card">
-              <span class="bug-kpi-label">Open (Not Done)</span>
-              <strong class="bug-kpi-value bug-kpi-open" id="bugOpenCount">0</strong>
-            </div>
-            <div class="panel-card bug-kpi-card">
-              <span class="bug-kpi-label">Done / Resolved</span>
-              <strong class="bug-kpi-value bug-kpi-done" id="bugDoneCount">0</strong>
+            <div class="flags-toolbar-right">
+              <button type="button" class="flags-batch-btn" onclick="loadBugReports()">↻ Refresh</button>
             </div>
           </div>
 
-          <div class="panel-card bug-toolbar-card">
-            <div class="bug-filter-pills" id="bugStatusPills">
-              <button type="button" class="bug-pill active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
-              <button type="button" class="bug-pill" data-status="open" onclick="setBugStatusFilter('open', this)">Open (Not Done)</button>
-              <button type="button" class="bug-pill" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
+          <div class="admin-bento-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Total Reports</span><span>🐞</span></div>
+              <div class="bento-value" id="bugTotalCount">0</div>
+              <div class="bento-sub">All submitted tool issues</div>
+            </div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Open (Not Done)</span><span>⏳</span></div>
+              <div class="bento-value" id="bugOpenCount" style="color: var(--admin-amber);">0</div>
+              <div class="bento-sub">Needs attention or fix</div>
+            </div>
+            <div class="admin-bento-card">
+              <div class="bento-label"><span>Done / Resolved</span><span>✅</span></div>
+              <div class="bento-value" id="bugDoneCount" style="color: var(--admin-emerald);">0</div>
+              <div class="bento-sub">Marked completed</div>
+            </div>
+          </div>
+
+          <div class="flags-platform-selector-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div class="flags-platforms-group" id="bugStatusPills" style="flex-wrap:wrap;">
+              <button type="button" class="platform-pill-btn active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
+              <button type="button" class="platform-pill-btn" data-status="open" onclick="setBugStatusFilter('open', this)">Open (Not Done)</button>
+              <button type="button" class="platform-pill-btn" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
             </div>
             <div class="bug-filter-controls">
               <select id="bugPlatformFilter" class="table-search-input bug-select" onchange="renderBugReports()">
@@ -797,7 +802,7 @@
           </div>
 
           <div id="bugReportsList" class="bug-reports-list">
-            <div class="panel-card bug-empty-state">Loading bug reports...</div>
+            <div class="admin-table-wrap bug-empty-state">Loading bug reports...</div>
           </div>
         </section>
 

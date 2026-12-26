@@ -3115,21 +3115,21 @@
     try {
       const rtdb = getRTDB();
       if (!rtdb) {
-        if (listEl) listEl.innerHTML = '<div class="panel-card bug-empty-state">Sign in with Google Admin to view bug reports.</div>';
+        if (listEl) listEl.innerHTML = '<div class="admin-table-wrap bug-empty-state">Sign in with Google Admin to view bug reports.</div>';
         return;
       }
       const snap = await rtdb.ref('bug_reports').once('value');
       applyBugReportsSnapshot(snap.val());
     } catch (e) {
       if (listEl) {
-        listEl.innerHTML = `<div class="panel-card bug-empty-state">Could not load bug reports: ${escapeHtml(e.message || 'Permission denied')}</div>`;
+        listEl.innerHTML = `<div class="admin-table-wrap bug-empty-state">Could not load bug reports: ${escapeHtml(e.message || 'Permission denied')}</div>`;
       }
     }
   };
 
   window.setBugStatusFilter = function (status, btn) {
     bugStatusFilter = status;
-    document.querySelectorAll('#bugStatusPills .bug-pill').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#bugStatusPills .platform-pill-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     window.renderBugReports();
   };
@@ -3154,7 +3154,7 @@
     });
 
     if (!filtered.length) {
-      listEl.innerHTML = '<div class="panel-card bug-empty-state">No bug reports match the current filter.</div>';
+      listEl.innerHTML = '<div class="admin-table-wrap bug-empty-state">No bug reports match the current filter.</div>';
       return;
     }
 
@@ -3173,7 +3173,7 @@
         : '';
 
       return `
-        <article class="panel-card bug-card ${isDone ? 'is-done' : ''}">
+        <article class="admin-table-wrap bug-card ${isDone ? 'is-done' : ''}">
           <div class="bug-card-top">
             <div class="bug-badges">
               <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
