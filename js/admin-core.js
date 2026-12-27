@@ -3411,10 +3411,19 @@
     try {
       const rtdb = getRTDB();
       if (!rtdb) return;
-      await rtdb.ref(`bug_reports/${id}`).update({
-        status: nextStatus,
-        updatedAt: Date.now(),
-      });
+      const now = Date.now();
+      const item = bugReportsCache.find(r => r.id === id);
+      await Promise.all([
+        rtdb.ref(`bug_reports/${id}`).update({
+          status: nextStatus,
+          updatedAt: now,
+        }),
+        rtdb.ref(`bug_status/${id}`).set({
+          status: nextStatus,
+          tool: item?.tool || 'PixKit',
+          updatedAt: now,
+        }),
+      ]);
     } catch (e) {
       alert('Failed to update bug status: ' + (e.message || e));
     }
@@ -3425,7 +3434,10 @@
     try {
       const rtdb = getRTDB();
       if (!rtdb) return;
-      await rtdb.ref(`bug_reports/${id}`).remove();
+      await Promise.all([
+        rtdb.ref(`bug_reports/${id}`).remove(),
+        rtdb.ref(`bug_status/${id}`).remove(),
+      ]);
       if (bugActiveReportId === id) window.closeBugDetailModal();
     } catch (e) {
       alert('Failed to delete bug report: ' + (e.message || e));
