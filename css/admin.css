@@ -2026,3 +2026,139 @@ input:checked + .slider-round:before {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Bug Reports Platform Cards, Compact Previews & Expandable Modal
+   ========================================================================== */
+.bug-platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.bug-platform-card {
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bug-platform-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--admin-lime-border);
+  box-shadow: var(--shadow-card);
+}
+
+.bug-platform-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.bug-platform-icon {
+  font-size: 22px;
+}
+
+.bug-platform-arrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--admin-muted);
+}
+
+.bug-platform-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--admin-ink);
+}
+
+.bug-platform-sub {
+  font-size: 12px;
+  color: var(--admin-muted);
+  margin-bottom: 6px;
+}
+
+.bug-platform-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.bug-list-header {
+  margin: 6px 0 10px;
+}
+
+.bug-list-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--admin-ink);
+}
+
+.bug-preview-row {
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.bug-preview-row:hover {
+  border-color: var(--admin-lime-border);
+  background: var(--admin-card-hover);
+}
+
+.bug-preview-row.is-done {
+  opacity: 0.78;
+}
+
+.bug-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bug-preview-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  color: var(--admin-muted);
+}
+
+.bug-preview-email {
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+.bug-preview-snippet {
+  font-size: 13px;
+  color: var(--admin-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.88;
+}
+
+.bug-modal-expanded {
+  max-width: 94vw !important;
+  width: 94vw !important;
+  max-height: 92vh !important;
+}
+
+@media (max-width: 820px) {
+  .bug-platforms-grid {
+    grid-template-columns: 1fr;
+  }
+}

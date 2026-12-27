@@ -33,7 +33,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/admin.css?v=3.0">
+  <link rel="stylesheet" href="css/admin.css?v=3.1">
   <link rel="stylesheet" href="css/admin-polish.css?v=1.0">
 </head>
 <body>
@@ -755,45 +755,89 @@
         <section class="tab-view" id="tab-bug-reports">
           <div class="view-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
             <div>
-              <h2>Bug Reports &amp; Tool Issues</h2>
-              <p>Live in-tool bug reports from Android, Web &amp; Desktop — complete with device info, email &amp; screenshots.</p>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" id="bugBackToAllBtn" class="flags-batch-btn" style="display:none;" onclick="closeBugPlatform()">← All Platforms</button>
+                <h2 id="bugViewTitle" style="margin:0;">Bug Reports &amp; Tool Issues</h2>
+              </div>
+              <p id="bugViewSubtitle">Combined overview across Mobile, Web &amp; Desktop — click any platform to inspect its reports.</p>
             </div>
             <div class="flags-toolbar-right">
               <button type="button" class="flags-batch-btn" onclick="loadBugReports()">↻ Refresh</button>
             </div>
           </div>
 
+          <!-- Combined (or Platform-scoped) Stats -->
           <div class="admin-bento-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
             <div class="admin-bento-card">
               <div class="bento-label"><span>Total Reports</span><span>🐞</span></div>
               <div class="bento-value" id="bugTotalCount">0</div>
-              <div class="bento-sub">All submitted tool issues</div>
+              <div class="bento-sub" id="bugTotalSub">All platforms combined</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Open (Not Done)</span><span>⏳</span></div>
+              <div class="bento-label"><span>Pending / Open</span><span>⏳</span></div>
               <div class="bento-value" id="bugOpenCount" style="color: var(--admin-amber);">0</div>
-              <div class="bento-sub">Needs attention or fix</div>
+              <div class="bento-sub" id="bugOpenSub">Needs attention or fix</div>
             </div>
             <div class="admin-bento-card">
               <div class="bento-label"><span>Done / Resolved</span><span>✅</span></div>
               <div class="bento-value" id="bugDoneCount" style="color: var(--admin-emerald);">0</div>
-              <div class="bento-sub">Marked completed</div>
+              <div class="bento-sub" id="bugDoneSub">Marked completed</div>
             </div>
+          </div>
+
+          <!-- 3 Platform Cards (Overview only) -->
+          <div id="bugPlatformCards" class="bug-platforms-grid">
+            <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('android')">
+              <div class="bug-platform-head">
+                <span class="bug-platform-icon">📱</span>
+                <span class="bug-platform-arrow">Open →</span>
+              </div>
+              <div class="bug-platform-title">Mobile App</div>
+              <div class="bug-platform-sub">Android &amp; iOS in-tool reports</div>
+              <div class="bug-platform-counts">
+                <span class="bug-status-badge open" id="bugMobileOpenBadge">0 Pending</span>
+                <span class="bug-cat-badge" id="bugMobileTotalBadge">0 Total</span>
+              </div>
+            </button>
+
+            <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('web')">
+              <div class="bug-platform-head">
+                <span class="bug-platform-icon">🌐</span>
+                <span class="bug-platform-arrow">Open →</span>
+              </div>
+              <div class="bug-platform-title">Web Studio</div>
+              <div class="bug-platform-sub">pixkit.site browser tool reports</div>
+              <div class="bug-platform-counts">
+                <span class="bug-status-badge open" id="bugWebOpenBadge">0 Pending</span>
+                <span class="bug-cat-badge" id="bugWebTotalBadge">0 Total</span>
+              </div>
+            </button>
+
+            <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('desktop')">
+              <div class="bug-platform-head">
+                <span class="bug-platform-icon">💻</span>
+                <span class="bug-platform-arrow">Open →</span>
+              </div>
+              <div class="bug-platform-title">Desktop App (PC)</div>
+              <div class="bug-platform-sub">macOS &amp; Windows tool reports</div>
+              <div class="bug-platform-counts">
+                <span class="bug-status-badge open" id="bugDesktopOpenBadge">0 Pending</span>
+                <span class="bug-cat-badge" id="bugDesktopTotalBadge">0 Total</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="bug-list-header">
+            <h3 id="bugListHeading">Recent Reports Across All Tools</h3>
           </div>
 
           <div class="flags-platform-selector-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div class="flags-platforms-group" id="bugStatusPills" style="flex-wrap:wrap;">
               <button type="button" class="platform-pill-btn active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
-              <button type="button" class="platform-pill-btn" data-status="open" onclick="setBugStatusFilter('open', this)">Open (Not Done)</button>
+              <button type="button" class="platform-pill-btn" data-status="open" onclick="setBugStatusFilter('open', this)">Pending</button>
               <button type="button" class="platform-pill-btn" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
             </div>
             <div class="bug-filter-controls">
-              <select id="bugPlatformFilter" class="table-search-input bug-select" onchange="renderBugReports()">
-                <option value="all">All Platforms</option>
-                <option value="android">Android</option>
-                <option value="web">Web</option>
-                <option value="desktop">Desktop</option>
-              </select>
               <select id="bugToolFilter" class="table-search-input bug-select" onchange="renderBugReports()">
                 <option value="all">All Tools</option>
               </select>
@@ -1215,6 +1259,20 @@
     </div>
   </div>
 
+  <!-- Bug Report Detail Modal (Expandable Pop-up) -->
+  <div id="bugDetailModal" class="admin-modal-backdrop" style="display:none;" onclick="closeBugDetailModal()">
+    <div id="bugDetailModalBox" class="admin-modal-box" style="max-width: 660px; max-height: 88vh; overflow-y: auto;" onclick="event.stopPropagation()">
+      <div class="admin-modal-header" style="gap:10px;">
+        <h3 id="bugDetailTitle" style="margin:0;">Bug Report</h3>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+          <button type="button" id="bugExpandModalBtn" class="table-btn" onclick="toggleBugModalExpand()">⛶ Expand</button>
+          <button type="button" class="admin-modal-close" onclick="closeBugDetailModal()" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div id="bugDetailBody"></div>
+    </div>
+  </div>
+
   <div id="bugImageLightbox" class="bug-lightbox" style="display:none;" onclick="closeBugScreenshot()">
     <button type="button" class="bug-lightbox-close" onclick="closeBugScreenshot()" aria-label="Close screenshot">✕</button>
     <img id="bugImageLightboxImg" src="" alt="Bug screenshot preview" onclick="event.stopPropagation()">
@@ -1227,7 +1285,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-  <script src="js/admin-core.js?v=3.0"></script>
+  <script src="js/admin-core.js?v=3.1"></script>
   <script src="js/visual-inspector.js?v=1.1"></script>
   <script>
     function saveNewPin() {

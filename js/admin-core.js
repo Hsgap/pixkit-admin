@@ -3036,22 +3036,58 @@
   }
 
   // =========================================================================
-  // Bug Reports Manager (Android / Web / Desktop)
+  // Bug Reports Manager (Overview -> Platform Drilldown -> Expandable Modal)
   // =========================================================================
   let bugReportsCache = [];
   let bugStatusFilter = 'all';
+  let bugActivePlatform = null; // null = Combined Overview, or 'android' | 'web' | 'desktop'
   let bugReportsListenerAttached = false;
+  let bugModalExpanded = false;
+  let bugActiveReportId = null;
+
+  function platformLabel(p) {
+    if (p === 'android' || p === 'mobile') return 'Mobile App';
+    if (p === 'web') return 'Web Studio';
+    if (p === 'desktop') return 'Desktop App (PC)';
+    return p || 'Unknown';
+  }
+
+  function matchesPlatform(reportPlatform, target) {
+    if (!target) return true;
+    const p = (reportPlatform || '').toLowerCase();
+    if (target === 'android') return p === 'android' || p === 'mobile' || p === 'ios';
+    return p === target;
+  }
 
   function updateBugNavAndKpis() {
-    const total = bugReportsCache.length;
-    const done = bugReportsCache.filter(r => r.status === 'done').length;
-    const open = total - done;
-
+    const allOpen = bugReportsCache.filter(r => r.status !== 'done').length;
     const badge = document.getElementById('bugReportsNavBadge');
     if (badge) {
-      badge.textContent = String(open);
-      badge.style.display = open > 0 ? 'inline-flex' : 'none';
+      badge.textContent = String(allOpen);
+      badge.style.display = allOpen > 0 ? 'inline-flex' : 'none';
     }
+
+    // Update 3 platform summary cards
+    const setPlatCounts = (key, openId, totalId) => {
+      const list = bugReportsCache.filter(r => matchesPlatform(r.platform, key));
+      const open = list.filter(r => r.status !== 'done').length;
+      const elOpen = document.getElementById(openId);
+      const elTotal = document.getElementById(totalId);
+      if (elOpen) elOpen.textContent = `${open} Pending`;
+      if (elTotal) elTotal.textContent = `${list.length} Total`;
+    };
+    setPlatCounts('android', 'bugMobileOpenBadge', 'bugMobileTotalBadge');
+    setPlatCounts('web', 'bugWebOpenBadge', 'bugWebTotalBadge');
+    setPlatCounts('desktop', 'bugDesktopOpenBadge', 'bugDesktopTotalBadge');
+
+    // Scoped KPIs (combined when bugActivePlatform === null, platform-only when drilled in)
+    const scoped = bugActivePlatform
+      ? bugReportsCache.filter(r => matchesPlatform(r.platform, bugActivePlatform))
+      : bugReportsCache;
+    const total = scoped.length;
+    const done = scoped.filter(r => r.status === 'done').length;
+    const open = total - done;
+
     const elTotal = document.getElementById('bugTotalCount');
     const elOpen = document.getElementById('bugOpenCount');
     const elDone = document.getElementById('bugDoneCount');
@@ -3059,10 +3095,35 @@
     if (elOpen) elOpen.textContent = String(open);
     if (elDone) elDone.textContent = String(done);
 
+    const scopeLabel = bugActivePlatform ? `${platformLabel(bugActivePlatform)} only` : 'All platforms combined';
+    const elTotalSub = document.getElementById('bugTotalSub');
+    if (elTotalSub) elTotalSub.textContent = scopeLabel;
+
+    // Header & Platform cards visibility
+    const backBtn = document.getElementById('bugBackToAllBtn');
+    const platGrid = document.getElementById('bugPlatformCards');
+    const titleEl = document.getElementById('bugViewTitle');
+    const subEl = document.getElementById('bugViewSubtitle');
+    const listHeadingEl = document.getElementById('bugListHeading');
+
+    if (bugActivePlatform) {
+      if (backBtn) backBtn.style.display = 'inline-flex';
+      if (platGrid) platGrid.style.display = 'none';
+      if (titleEl) titleEl.textContent = `${platformLabel(bugActivePlatform)} — Bug Reports`;
+      if (subEl) subEl.textContent = `Showing stats and bug reports for ${platformLabel(bugActivePlatform)} only. Click any report to open details.`;
+      if (listHeadingEl) listHeadingEl.textContent = `${platformLabel(bugActivePlatform)} Reports`;
+    } else {
+      if (backBtn) backBtn.style.display = 'none';
+      if (platGrid) platGrid.style.display = 'grid';
+      if (titleEl) titleEl.textContent = 'Bug Reports & Tool Issues';
+      if (subEl) subEl.textContent = 'Combined overview across Mobile, Web & Desktop — click any platform to inspect its reports.';
+      if (listHeadingEl) listHeadingEl.textContent = 'Recent Reports Across All Tools';
+    }
+
     const toolSelect = document.getElementById('bugToolFilter');
     if (toolSelect) {
       const prev = toolSelect.value;
-      const tools = Array.from(new Set(bugReportsCache.map(r => r.tool).filter(Boolean))).sort();
+      const tools = Array.from(new Set(scoped.map(r => r.tool).filter(Boolean))).sort();
       toolSelect.innerHTML = '<option value="all">All Tools</option>' +
         tools.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
       if (tools.includes(prev)) toolSelect.value = prev;
@@ -3079,6 +3140,7 @@
           tool: val.tool || 'Unknown Tool',
           category: val.category || 'Other',
           email: val.email || 'No email',
+          name: val.name || '',
           message: val.message || '',
           platform: (val.platform || 'android').toLowerCase(),
           appVersion: val.appVersion || '',
@@ -3096,6 +3158,11 @@
     bugReportsCache = list;
     updateBugNavAndKpis();
     window.renderBugReports();
+    if (bugActiveReportId) {
+      const stillExists = bugReportsCache.find(r => r.id === bugActiveReportId);
+      if (stillExists) renderBugDetailModalContent(stillExists);
+      else window.closeBugDetailModal();
+    }
   }
 
   function initBugReportsRealtime() {
@@ -3109,6 +3176,18 @@
       console.warn('Bug reports listener error:', err);
     });
   }
+
+  window.openBugPlatform = function (platform) {
+    bugActivePlatform = platform;
+    updateBugNavAndKpis();
+    window.renderBugReports();
+  };
+
+  window.closeBugPlatform = function () {
+    bugActivePlatform = null;
+    updateBugNavAndKpis();
+    window.renderBugReports();
+  };
 
   window.loadBugReports = async function () {
     const listEl = document.getElementById('bugReportsList');
@@ -3138,20 +3217,23 @@
     const listEl = document.getElementById('bugReportsList');
     if (!listEl) return;
 
-    const platformFilter = document.getElementById('bugPlatformFilter')?.value || 'all';
     const toolFilter = document.getElementById('bugToolFilter')?.value || 'all';
     const query = (document.getElementById('bugSearchInput')?.value || '').trim().toLowerCase();
 
-    const filtered = bugReportsCache.filter(r => {
+    let filtered = bugReportsCache.filter(r => {
+      if (bugActivePlatform && !matchesPlatform(r.platform, bugActivePlatform)) return false;
       if (bugStatusFilter !== 'all' && r.status !== bugStatusFilter) return false;
-      if (platformFilter !== 'all' && r.platform !== platformFilter) return false;
       if (toolFilter !== 'all' && r.tool !== toolFilter) return false;
       if (query) {
-        const hay = `${r.tool} ${r.category} ${r.email} ${r.device} ${r.message} ${r.appVersion}`.toLowerCase();
+        const hay = `${r.tool} ${r.category} ${r.email} ${r.name} ${r.device} ${r.message} ${r.appVersion}`.toLowerCase();
         if (!hay.includes(query)) return false;
       }
       return true;
     });
+
+    if (!bugActivePlatform && filtered.length > 15 && !query && toolFilter === 'all' && bugStatusFilter === 'all') {
+      filtered = filtered.slice(0, 15);
+    }
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="admin-table-wrap bug-empty-state">No bug reports match the current filter.</div>';
@@ -3160,47 +3242,111 @@
 
     listEl.innerHTML = filtered.map(r => {
       const isDone = r.status === 'done';
-      const deviceLine = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : '', r.abi, r.appVersion ? `v${r.appVersion}` : '']
-        .filter(Boolean).join(' · ');
       const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
-      const mailSubject = encodeURIComponent(`[Re: PixKit Bug] ${r.tool} — ${r.category}`);
-      const mailBody = encodeURIComponent(`Hi,\n\nThanks for reporting the issue in ${r.tool}.\n\n> ${r.message}\n\n`);
-      const screenshotHtml = r.screenshot && r.screenshot.startsWith('data:image/')
-        ? `<div class="bug-screenshot-wrap">
-             <img src="${r.screenshot}" class="bug-screenshot-thumb" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
-             <span style="font-size:12px;color:var(--admin-muted);">Click thumbnail to inspect full screenshot</span>
-           </div>`
-        : '';
+      const hasShot = r.screenshot && r.screenshot.startsWith('data:image/');
+      const snippet = (r.message || '').replace(/\s+/g, ' ').trim();
+      const who = r.name ? `${r.name} (${r.email})` : r.email;
 
       return `
-        <article class="admin-table-wrap bug-card ${isDone ? 'is-done' : ''}">
-          <div class="bug-card-top">
+        <article class="admin-table-wrap bug-preview-row ${isDone ? 'is-done' : ''}" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
+          <div class="bug-preview-top">
             <div class="bug-badges">
               <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
               <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
-              <span class="bug-platform-badge">${escapeHtml(r.platform)}</span>
-              <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Open'}</span>
+              ${!bugActivePlatform ? `<span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>` : ''}
+              <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Pending'}</span>
             </div>
-            <div class="bug-card-actions">
-              <button type="button" class="table-btn ${isDone ? 'bug-reopen-btn' : 'bug-done-btn'}" onclick="toggleBugReportStatus('${escapeHtml(r.id)}', '${isDone ? 'open' : 'done'}')">
-                ${isDone ? '↺ Mark Not Done' : '✓ Mark Done'}
-              </button>
-              <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">✉ Reply</a>
-              <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
+            <div style="font-size:12px;color:var(--admin-muted);display:flex;align-items:center;gap:8px;">
+              ${hasShot ? '<span>📎 Screenshot</span>' : ''}
+              <span>${escapeHtml(dateLabel)}</span>
+              <span style="font-weight:800;color:var(--admin-ink);">View →</span>
             </div>
           </div>
-
-          <div class="bug-meta-row">
-            <span>Email: <a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
-            <span>Reported: <strong>${escapeHtml(dateLabel)}</strong></span>
-            ${deviceLine ? `<span class="bug-device-chip">${escapeHtml(deviceLine)}</span>` : ''}
+          <div class="bug-preview-meta">
+            <span class="bug-preview-email">${escapeHtml(who)}</span>
+            ${r.device ? `<span class="bug-device-chip">${escapeHtml(r.device)}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>` : ''}
           </div>
-
-          <div class="bug-message-body">${escapeHtml(r.message)}</div>
-          ${screenshotHtml}
+          ${snippet ? `<div class="bug-preview-snippet">${escapeHtml(snippet)}</div>` : ''}
         </article>
       `;
     }).join('');
+  };
+
+  function renderBugDetailModalContent(r) {
+    const titleEl = document.getElementById('bugDetailTitle');
+    const bodyEl = document.getElementById('bugDetailBody');
+    if (!titleEl || !bodyEl) return;
+
+    const isDone = r.status === 'done';
+    const deviceLine = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : '', r.abi, r.appVersion ? `v${r.appVersion}` : '']
+      .filter(Boolean).join(' · ');
+    const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
+    const mailSubject = encodeURIComponent(`[Re: PixKit Bug] ${r.tool} — ${r.category}`);
+    const mailBody = encodeURIComponent(`Hi,\n\nThanks for reporting the issue in ${r.tool}.\n\n> ${r.message}\n\n`);
+    const screenshotHtml = r.screenshot && r.screenshot.startsWith('data:image/')
+      ? `<div style="margin-top:12px;">
+           <div style="font-size:12px;font-weight:700;color:var(--admin-muted);margin-bottom:6px;">Attached Screenshot (click to zoom)</div>
+           <img src="${r.screenshot}" style="max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--admin-border);cursor:zoom-in;" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
+         </div>`
+      : '';
+
+    titleEl.textContent = `${r.tool} — ${r.category}`;
+    bodyEl.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
+        <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
+        <span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>
+        <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Pending'}</span>
+      </div>
+
+      <div class="bug-meta-row" style="margin-bottom:14px;">
+        ${r.name ? `<span>Name: <strong>${escapeHtml(r.name)}</strong></span>` : ''}
+        <span>Email: <a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
+        <span>Reported: <strong>${escapeHtml(dateLabel)}</strong></span>
+        ${deviceLine ? `<span class="bug-device-chip">${escapeHtml(deviceLine)}</span>` : ''}
+      </div>
+
+      <div class="bug-message-body">${escapeHtml(r.message)}</div>
+      ${screenshotHtml}
+
+      <div class="admin-modal-actions" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">✉ Reply via Email</a>
+          <button type="button" class="table-btn ${isDone ? 'bug-reopen-btn' : 'bug-done-btn'}" onclick="toggleBugReportStatus('${escapeHtml(r.id)}', '${isDone ? 'open' : 'done'}')">
+            ${isDone ? '↺ Mark Pending (Not Done)' : '✓ Mark Done'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.openBugDetailModal = function (id) {
+    const r = bugReportsCache.find(item => item.id === id);
+    if (!r) return;
+    bugActiveReportId = id;
+    renderBugDetailModalContent(r);
+    const modal = document.getElementById('bugDetailModal');
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeBugDetailModal = function () {
+    bugActiveReportId = null;
+    bugModalExpanded = false;
+    const box = document.getElementById('bugDetailModalBox');
+    const btn = document.getElementById('bugExpandModalBtn');
+    if (box) box.classList.remove('bug-modal-expanded');
+    if (btn) btn.textContent = '⛶ Expand';
+    const modal = document.getElementById('bugDetailModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.toggleBugModalExpand = function () {
+    bugModalExpanded = !bugModalExpanded;
+    const box = document.getElementById('bugDetailModalBox');
+    const btn = document.getElementById('bugExpandModalBtn');
+    if (box) box.classList.toggle('bug-modal-expanded', bugModalExpanded);
+    if (btn) btn.textContent = bugModalExpanded ? '🗗 Collapse' : '⛶ Expand';
   };
 
   window.toggleBugReportStatus = async function (id, nextStatus) {
@@ -3222,6 +3368,7 @@
       const rtdb = getRTDB();
       if (!rtdb) return;
       await rtdb.ref(`bug_reports/${id}`).remove();
+      if (bugActiveReportId === id) window.closeBugDetailModal();
     } catch (e) {
       alert('Failed to delete bug report: ' + (e.message || e));
     }
