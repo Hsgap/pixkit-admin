@@ -3147,6 +3147,12 @@
           device: val.device || '',
           androidVersion: val.androidVersion || '',
           abi: val.abi || '',
+          cpuName: val.cpuName || '',
+          cpuCores: val.cpuCores || '',
+          gpuName: val.gpuName || '',
+          vulkanSupported: val.vulkanSupported,
+          totalRam: val.totalRam || '',
+          freeRam: val.freeRam || '',
           screenshot: val.screenshot || '',
           status: val.status === 'done' ? 'done' : 'open',
           timestamp: Number(val.timestamp || 0),
@@ -3278,38 +3284,82 @@
     if (!titleEl || !bodyEl) return;
 
     const isDone = r.status === 'done';
-    const deviceLine = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : '', r.abi, r.appVersion ? `v${r.appVersion}` : '']
-      .filter(Boolean).join(' · ');
     const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
     const mailSubject = encodeURIComponent(`[Re: PixKit Bug] ${r.tool} — ${r.category}`);
     const mailBody = encodeURIComponent(`Hi,\n\nThanks for reporting the issue in ${r.tool}.\n\n> ${r.message}\n\n`);
-    const screenshotHtml = r.screenshot && r.screenshot.startsWith('data:image/')
-      ? `<div style="margin-top:12px;">
-           <div style="font-size:12px;font-weight:700;color:var(--admin-muted);margin-bottom:6px;">Attached Screenshot (click to zoom)</div>
-           <img src="${r.screenshot}" style="max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--admin-border);cursor:zoom-in;" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
+
+    const cpuText = r.cpuName
+      ? `${r.cpuName}${r.cpuCores ? ` (${r.cpuCores} cores)` : ''}${r.abi ? ` · ${r.abi}` : ''}`
+      : (r.abi || 'Not provided');
+    const gpuText = r.gpuName
+      ? `${r.gpuName}${r.vulkanSupported === true ? ' · Vulkan Ready' : (r.vulkanSupported === false ? ' · CPU Fallback' : '')}`
+      : 'Not provided';
+    const ramText = (r.freeRam || r.totalRam)
+      ? `${r.freeRam || '?'} free / ${r.totalRam || '?'} total`
+      : 'Not provided';
+    const deviceOsText = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : ''].filter(Boolean).join(' · ') || 'Not provided';
+
+    const screenshotSection = r.screenshot && r.screenshot.startsWith('data:image/')
+      ? `<div class="bug-section">
+           <div class="bug-section-label">Attached Screenshot</div>
+           <div class="bug-screenshot-frame">
+             <img src="${r.screenshot}" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
+             <span style="font-size:11.5px;color:var(--admin-muted);">Click image to zoom full-screen</span>
+           </div>
          </div>`
       : '';
 
     titleEl.textContent = `${r.tool} — ${r.category}`;
     bodyEl.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <div class="bug-section" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
         <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
         <span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>
         <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Pending'}</span>
       </div>
 
-      <div class="bug-meta-row" style="margin-bottom:14px;">
-        ${r.name ? `<span>Name: <strong>${escapeHtml(r.name)}</strong></span>` : ''}
-        <span>Email: <a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
-        <span>Reported: <strong>${escapeHtml(dateLabel)}</strong></span>
-        ${deviceLine ? `<span class="bug-device-chip">${escapeHtml(deviceLine)}</span>` : ''}
+      <div class="bug-section">
+        <div class="bug-section-label">User Issue Description</div>
+        <div class="bug-message-body">${escapeHtml(r.message)}</div>
       </div>
 
-      <div class="bug-message-body">${escapeHtml(r.message)}</div>
-      ${screenshotHtml}
+      ${screenshotSection}
 
-      <div class="admin-modal-actions" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div class="bug-section">
+        <div class="bug-section-label">Reporter &amp; Device Diagnostics</div>
+        <div class="bug-details-grid">
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">Reporter Email</span>
+            <span class="bug-detail-val">${r.name ? `${escapeHtml(r.name)} · ` : ''}<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
+          </div>
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">Reported At</span>
+            <span class="bug-detail-val">${escapeHtml(dateLabel)}</span>
+          </div>
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">Tool &amp; App Version</span>
+            <span class="bug-detail-val">${escapeHtml(r.tool)} · ${escapeHtml(platformLabel(r.platform))}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>
+          </div>
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">Device &amp; OS</span>
+            <span class="bug-detail-val">${escapeHtml(deviceOsText)}</span>
+          </div>
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">CPU &amp; Architecture</span>
+            <span class="bug-detail-val mono">${escapeHtml(cpuText)}</span>
+          </div>
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">GPU &amp; Vulkan</span>
+            <span class="bug-detail-val mono">${escapeHtml(gpuText)}</span>
+          </div>
+          <div class="bug-detail-cell" style="grid-column: 1 / -1;">
+            <span class="bug-detail-key">Memory (RAM)</span>
+            <span class="bug-detail-val mono">${escapeHtml(ramText)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-actions" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">✉ Reply via Email</a>
