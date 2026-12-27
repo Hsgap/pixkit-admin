@@ -3145,11 +3145,16 @@
           platform: (val.platform || 'android').toLowerCase(),
           appVersion: val.appVersion || '',
           device: val.device || '',
+          browser: val.browser || '',
+          os: val.os || '',
+          viewport: val.viewport || '',
+          screenRes: val.screenRes || '',
           androidVersion: val.androidVersion || '',
           abi: val.abi || '',
           cpuName: val.cpuName || '',
           cpuCores: val.cpuCores || '',
           gpuName: val.gpuName || '',
+          gpuApi: val.gpuApi || '',
           vulkanSupported: val.vulkanSupported,
           totalRam: val.totalRam || '',
           freeRam: val.freeRam || '',
@@ -3288,16 +3293,19 @@
     const mailSubject = encodeURIComponent(`[Re: PixKit Bug] ${r.tool} — ${r.category}`);
     const mailBody = encodeURIComponent(`Hi,\n\nThanks for reporting the issue in ${r.tool}.\n\n> ${r.message}\n\n`);
 
+    const isWeb = r.platform === 'web';
     const cpuText = r.cpuName
-      ? `${r.cpuName}${r.cpuCores ? ` (${r.cpuCores} cores)` : ''}${r.abi ? ` · ${r.abi}` : ''}`
+      ? `${r.cpuCores ? `${r.cpuCores} cores · ` : ''}${r.cpuName}${r.abi && r.abi !== r.cpuName ? ` · ${r.abi}` : ''}`
       : (r.abi || 'Not provided');
     const gpuText = r.gpuName
-      ? `${r.gpuName}${r.vulkanSupported === true ? ' · Vulkan Ready' : (r.vulkanSupported === false ? ' · CPU Fallback' : '')}`
+      ? `${r.gpuName}${r.gpuApi ? ` · ${r.gpuApi}` : (r.vulkanSupported === true ? (isWeb ? ' · WebGPU Ready' : ' · Vulkan Ready') : (r.vulkanSupported === false ? (isWeb ? ' · WebGL' : ' · CPU Fallback') : ''))}`
       : 'Not provided';
-    const ramText = (r.freeRam || r.totalRam)
-      ? `${r.freeRam || '?'} free / ${r.totalRam || '?'} total`
-      : 'Not provided';
-    const deviceOsText = [r.device, r.androidVersion ? `Android ${r.androidVersion}` : ''].filter(Boolean).join(' · ') || 'Not provided';
+    const ramText = isWeb
+      ? (r.totalRam || 'Browser hidden')
+      : ((r.freeRam || r.totalRam) ? `${r.freeRam || '?'} free / ${r.totalRam || '?'} total` : 'Not provided');
+    const deviceOsText = isWeb
+      ? [r.browser, r.os, r.viewport ? `Viewport ${r.viewport}` : ''].filter(Boolean).join(' · ') || r.device || 'Not provided'
+      : ([r.device, r.androidVersion ? `Android ${r.androidVersion}` : ''].filter(Boolean).join(' · ') || 'Not provided');
 
     const screenshotSection = r.screenshot && r.screenshot.startsWith('data:image/')
       ? `<div class="bug-section">
@@ -3341,7 +3349,7 @@
             <span class="bug-detail-val">${escapeHtml(r.tool)} · ${escapeHtml(platformLabel(r.platform))}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>
           </div>
           <div class="bug-detail-cell">
-            <span class="bug-detail-key">Device &amp; OS</span>
+            <span class="bug-detail-key">${isWeb ? 'Browser, OS &amp; Viewport' : 'Device &amp; OS'}</span>
             <span class="bug-detail-val">${escapeHtml(deviceOsText)}</span>
           </div>
           <div class="bug-detail-cell">
@@ -3349,7 +3357,7 @@
             <span class="bug-detail-val mono">${escapeHtml(cpuText)}</span>
           </div>
           <div class="bug-detail-cell">
-            <span class="bug-detail-key">GPU &amp; Vulkan</span>
+            <span class="bug-detail-key">${isWeb ? 'GPU / WebGL &amp; WebGPU' : 'GPU &amp; Vulkan'}</span>
             <span class="bug-detail-val mono">${escapeHtml(gpuText)}</span>
           </div>
           <div class="bug-detail-cell" style="grid-column: 1 / -1;">
