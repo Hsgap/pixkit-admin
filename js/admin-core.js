@@ -3390,6 +3390,19 @@
     if (img) img.src = '';
   };
 
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const lightbox = document.getElementById('bugImageLightbox');
+    if (lightbox && lightbox.style.display === 'flex') {
+      window.closeBugScreenshot();
+      return;
+    }
+    const detail = document.getElementById('bugDetailModal');
+    if (detail && detail.style.display === 'flex') {
+      window.closeBugDetailModal();
+    }
+  });
+
   // =========================================================================
   // Initialize on load
   // =========================================================================
