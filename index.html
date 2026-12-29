@@ -37,7 +37,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=3.3">
-  <link rel="stylesheet" href="css/admin-polish.css?v=2.2">
+  <link rel="stylesheet" href="css/admin-polish.css?v=2.3">
 </head>
 <body>
 
@@ -76,7 +76,7 @@
 
       <div style="width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;flex-direction:column;align-items:center;gap:8px;">
         <button type="button" onclick="signInAdminWithGoogle()" style="width:100%;height:42px;border-radius:10px;border:1px solid var(--admin-border);background:var(--admin-stage);color:var(--admin-ink);font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
-          <span>🔐</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>Sign in with Google (Cloud Write Auth)</span>
         </button>
         <div id="adminAuthStatus" style="font-size:11px;color:var(--admin-muted);">Sign in with your admin Google account to authorize cloud writes.</div>
@@ -254,7 +254,7 @@
             <div class="platform-card">
               <div class="platform-card-header">
                 <div class="platform-info">
-                  <span class="platform-icon">&#127760;</span>
+                  <span class="platform-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                   <div>
                     <h4>Web Studio</h4>
                     <span style="font-size: 11px; color: var(--admin-muted);">pixkit/ (Live Desktop &amp; Mobile Web)</span>
@@ -275,7 +275,7 @@
             <div class="platform-card">
               <div class="platform-card-header">
                 <div class="platform-info">
-                  <span class="platform-icon">&#128241;</span>
+                  <span class="platform-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
                   <div>
                     <h4>Mobile App</h4>
                     <span style="font-size: 11px; color: var(--admin-muted);">pixkit-mobile/ (Android APK &amp; iOS)</span>
@@ -296,7 +296,7 @@
             <div class="platform-card">
               <div class="platform-card-header">
                 <div class="platform-info">
-                  <span class="platform-icon">&#128187;</span>
+                  <span class="platform-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
                   <div>
                     <h4>Desktop App (PC)</h4>
                     <span style="font-size: 11px; color: var(--admin-muted);">pixkit-pc/ (macOS &amp; Windows)</span>
@@ -317,7 +317,7 @@
 
           <!-- Maintenance Message Composer + Live Preview -->
           <div class="flags-category-box">
-            <h3>&#9998; Maintenance Message Customizer (What Users See)</h3>
+            <h3>Maintenance Message Customizer (What Users See)</h3>
             <div class="maint-split-grid">
               <div style="display: flex; flex-direction: column; gap: 14px;">
                 <div>
@@ -356,19 +356,19 @@
           <div class="flags-platform-selector-bar">
             <div class="flags-platforms-group">
               <button type="button" class="platform-pill-btn active" id="btn-flags-plat-web" onclick="setFlagsPlatform('web')">
-                <span style="font-size: 16px;">🌐</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 <span>Web Studio</span>
                 <span class="platform-pill-badge" id="badge-flags-count-web">24/24 Active</span>
               </button>
 
               <button type="button" class="platform-pill-btn" id="btn-flags-plat-mobile" onclick="setFlagsPlatform('mobile')">
-                <span style="font-size: 16px;">📱</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                 <span>Mobile App</span>
                 <span class="platform-pill-badge" id="badge-flags-count-mobile">24/24 Active</span>
               </button>
 
               <button type="button" class="platform-pill-btn" id="btn-flags-plat-pc" onclick="setFlagsPlatform('pc')">
-                <span style="font-size: 16px;">💻</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 <span>Desktop App</span>
                 <span class="platform-pill-badge" id="badge-flags-count-pc">25/25 Active</span>
               </button>
@@ -431,19 +431,19 @@
           <div class="flags-platform-selector-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div class="flags-platforms-group" id="taPlatformTabs" style="flex-wrap:wrap;">
               <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPlatform('web', this)">
-                <span style="font-size:15px;">🌐</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 <span>Web Studio</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('all', this)">
-                <span style="font-size:15px;">✨</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                 <span>All Platforms</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('mobile', this)">
-                <span style="font-size:15px;">📱</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                 <span>Mobile App</span>
               </button>
               <button type="button" class="platform-pill-btn" onclick="setAnalyticsPlatform('pc', this)">
-                <span style="font-size:15px;">💻</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 <span>Desktop App</span>
               </button>
             </div>
@@ -662,16 +662,16 @@
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
               <span style="font-size: 11.5px; font-weight: 800; color: var(--admin-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px;">Quick Presets:</span>
               <button type="button" class="broadcast-preset-btn" onclick="applyBroadcastPreset('feature')">
-                <span>✨ Feature Launch</span>
+                <span>Feature Launch</span>
               </button>
               <button type="button" class="broadcast-preset-btn" onclick="applyBroadcastPreset('maintenance')">
-                <span>🛠️ Scheduled Maintenance</span>
+                <span>Scheduled Maintenance</span>
               </button>
               <button type="button" class="broadcast-preset-btn" onclick="applyBroadcastPreset('community')">
-                <span>📢 Community Notice</span>
+                <span>Community Notice</span>
               </button>
               <button type="button" class="broadcast-preset-btn" onclick="applyBroadcastPreset('urgent')">
-                <span>🚨 Urgent Advisory</span>
+                <span>Urgent Advisory</span>
               </button>
             </div>
           </div>
@@ -686,20 +686,20 @@
                 <div>
                   <label style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--admin-muted); display: block; margin-bottom: 6px;">Alert Theme / Color Style</label>
                   <select id="broadcastType" class="table-search-input" style="width: 100%; cursor: pointer;" onchange="updateBroadcastPreviewAndState()">
-                    <option value="announcement">🟢 Feature Announcement (Electric Lime)</option>
-                    <option value="info">🔵 General Info &amp; Updates (Sky Blue)</option>
-                    <option value="warning">🟠 Maintenance Notice (Amber Orange)</option>
-                    <option value="urgent">🔴 Critical / Urgent Advisory (Coral Red)</option>
-                    <option value="purple">🟣 Supporter &amp; Community Spotlight (Purple)</option>
+                    <option value="announcement">Feature Announcement (Lime)</option>
+                    <option value="info">General Info &amp; Updates (Blue)</option>
+                    <option value="warning">Maintenance Notice (Amber)</option>
+                    <option value="urgent">Critical / Urgent Advisory (Red)</option>
+                    <option value="purple">Supporter &amp; Community Spotlight (Purple)</option>
                   </select>
                 </div>
                 <div>
                   <label style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--admin-muted); display: block; margin-bottom: 6px;">Target Audience / Platform</label>
                   <select id="broadcastPlatform" class="table-search-input" style="width: 100%; cursor: pointer;" onchange="updateBroadcastPreviewAndState()">
-                    <option value="all">🌐 All Connected Platforms (Web, Mobile &amp; Desktop)</option>
-                    <option value="web">🌐 Web Studio Visitors Only (pixkit.site)</option>
-                    <option value="mobile">📱 Mobile App Users Only (Android / iOS)</option>
-                    <option value="pc">💻 Desktop App Users Only (macOS &amp; Windows)</option>
+                    <option value="all">All Connected Platforms (Web, Mobile &amp; Desktop)</option>
+                    <option value="web">Web Studio Visitors Only (pixkit.site)</option>
+                    <option value="mobile">Mobile App Users Only (Android / iOS)</option>
+                    <option value="pc">Desktop App Users Only (macOS &amp; Windows)</option>
                   </select>
                 </div>
               </div>
@@ -749,8 +749,8 @@
               <!-- Actions Strip: Push Live / Reset Draft -->
               <div style="display:flex; justify-content:flex-end; gap:12px; margin-top: 8px;">
                 <button type="button" class="table-btn danger" onclick="resetBroadcastToDraft()" title="Clear and deactivate broadcast">Turn Off &amp; Reset</button>
-                <button type="button" class="table-btn" onclick="pushBroadcastLiveNow()" style="background: var(--admin-lime); color: var(--admin-lime-text); border-color: var(--admin-lime-border); font-weight: 800; padding: 10px 24px; font-size: 13.5px;" id="btnPushBroadcastLive">
-                  🚀 Push Live Broadcast Now
+                <button type="button" class="table-btn" onclick="pushBroadcastLiveNow()" style="background: var(--admin-lime); color: var(--admin-lime-text); border-color: var(--admin-lime-border); font-weight: 700; padding: 9px 18px; font-size: 13px;" id="btnPushBroadcastLive">
+                  Push Live Broadcast Now
                 </button>
               </div>
             </div>
@@ -931,8 +931,8 @@
           </div>
 
           <!-- Section 1: Real-time Cloud Infrastructure -->
-          <div class="flags-category-box" style="margin-bottom: 20px;">
-            <h3>☁️ Real-Time Cloud Infrastructure</h3>
+          <div class="flags-category-box" style="margin-bottom: 16px;">
+            <h3>Real-Time Cloud Infrastructure</h3>
             <p style="font-size: 13px; color: var(--admin-muted); margin-bottom: 14px;">
               All admin actions (kill switches, feature flags, broadcast alerts, and version policies) stream in real-time worldwide via Firebase Realtime Database.
             </p>
@@ -951,8 +951,8 @@
           </div>
 
           <!-- Section 2: 1-Line Drop-in Client SDK -->
-          <div class="flags-category-box" style="margin-bottom: 20px;">
-            <h3>🔗 1-Line Drop-in Client SDK</h3>
+          <div class="flags-category-box" style="margin-bottom: 16px;">
+            <h3>1-Line Drop-in Client SDK</h3>
             <p style="font-size: 13px; color: var(--admin-muted); margin-bottom: 14px;">
               Add this script tag into the <code>&lt;head&gt;</code> of any client app (<code>pixkit.site</code>, <code>pixkit-mobile</code>, or Desktop builds) to instantly connect it to this fleet command center:
             </p>
@@ -965,15 +965,15 @@
     platform: window.Capacitor ? 'mobile' : 'web'
   });
 &lt;/script&gt;</pre>
-              <button type="button" class="table-btn" onclick="copySdkSnippet()" style="position: absolute; top: 12px; right: 12px; padding: 6px 14px; font-size: 11.5px; font-weight: 800;" id="btnCopySdk">
-                📋 Copy Snippet
+              <button type="button" class="table-btn" onclick="copySdkSnippet()" style="position: absolute; top: 12px; right: 12px; padding: 6px 12px; font-size: 11.5px; font-weight: 700;" id="btnCopySdk">
+                Copy Snippet
               </button>
             </div>
           </div>
 
           <!-- Section 3: Security PIN Change -->
           <div class="flags-category-box">
-            <h3>🔒 Security PIN &amp; Session Access</h3>
+            <h3>Security PIN &amp; Session Access</h3>
             <p style="font-size: 13px; color: var(--admin-muted); margin-bottom: 14px;">
               Update the 4-digit master PIN required to unlock this dashboard when a session is locked.
             </p>
@@ -981,7 +981,7 @@
               <input type="password" id="newPinInput" maxlength="4" class="table-search-input" style="width: 140px; text-align: center; font-size: 18px; letter-spacing: 4px;" placeholder="****">
               <button type="button" class="save-sync-btn" onclick="saveNewPin()">Save New PIN</button>
               <button type="button" class="table-btn danger" onclick="resetDefaultPin()" title="Restore original PIN">Reset Default (7492)</button>
-              <button type="button" class="table-btn" onclick="lockAdminSession()" style="margin-left: auto;">🔒 Lock Session Now</button>
+              <button type="button" class="table-btn" onclick="lockAdminSession()" style="margin-left: auto;">Lock Session Now</button>
             </div>
             <p style="font-size: 12px; color: var(--admin-muted); margin: 0;">
               Tip: Default master PIN is <code style="color: var(--admin-lime); font-family: var(--font-mono);">7492</code>. Stored locally on this authorized device.
@@ -1273,7 +1273,7 @@
       <div class="admin-modal-header" style="gap:10px;">
         <h3 id="bugDetailTitle" style="margin:0;">Bug Report</h3>
         <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
-          <button type="button" id="bugExpandModalBtn" class="table-btn" onclick="toggleBugModalExpand()">⛶ Expand</button>
+          <button type="button" id="bugExpandModalBtn" class="table-btn" onclick="toggleBugModalExpand()">Expand</button>
           <button type="button" class="admin-modal-close-btn" onclick="closeBugDetailModal()" aria-label="Close">×</button>
         </div>
       </div>
@@ -1282,7 +1282,7 @@
   </div>
 
   <div id="bugImageLightbox" class="bug-lightbox" style="display:none;" onclick="closeBugScreenshot()">
-    <button type="button" class="bug-lightbox-close" onclick="closeBugScreenshot()" aria-label="Close screenshot">✕</button>
+    <button type="button" class="bug-lightbox-close" onclick="closeBugScreenshot()" aria-label="Close screenshot">×</button>
     <img id="bugImageLightboxImg" src="" alt="Bug screenshot preview" onclick="event.stopPropagation()">
   </div>
 

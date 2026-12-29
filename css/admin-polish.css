@@ -242,14 +242,14 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 .admin-container {
-  padding: 26px 30px 60px !important;
+  padding: 18px 24px 36px !important;
   max-width: 1360px !important;
 }
 
 .view-header {
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--admin-border);
-  margin-bottom: 22px !important;
+  margin-bottom: 16px !important;
 }
 
 .view-header h2 {
@@ -273,11 +273,17 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 /* Bento KPI Strip */
+.admin-bento-grid,
+.metrics-strip,
+.platform-cards-grid,
+.bug-platforms-grid {
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
 .admin-bento-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 20px;
 }
 
 @media (max-width: 1120px) {
@@ -290,12 +296,12 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 .admin-bento-card {
   background: var(--admin-card);
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
-  padding: 16px 18px;
+  border-radius: 10px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+  gap: 6px;
+  transition: border-color 0.16s, box-shadow 0.16s;
 }
 
 .admin-bento-card:hover {
@@ -385,9 +391,44 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 
 /* Polished Cards & Split Maintenance Preview */
 .hero-kill-card, .platform-card, .flags-category-box, .metric-card, .admin-table-wrap, .supporters-sync-bar, .broadcast-preview-card, .bug-platform-card {
-  border-radius: 12px !important;
+  border-radius: 10px !important;
   border: 1px solid var(--admin-border) !important;
   box-shadow: var(--shadow-subtle) !important;
+}
+
+.hero-kill-card,
+.flags-category-box,
+.platform-card,
+.metric-card {
+  padding: 16px 18px !important;
+  margin-bottom: 14px !important;
+}
+
+.platform-card,
+.metric-card {
+  margin-bottom: 0 !important;
+}
+
+.flags-platform-selector-bar {
+  padding: 10px 12px !important;
+  margin-bottom: 14px !important;
+  border-radius: 10px !important;
+}
+
+.bug-list-header {
+  margin: 16px 0 10px !important;
+}
+
+.platform-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+  display: inline-grid;
+  place-items: center;
+  color: var(--admin-muted);
+  flex-shrink: 0;
 }
 
 .admin-data-table thead th,
@@ -396,6 +437,11 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   font-size: 11px !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.admin-data-table th,
+.admin-data-table td {
+  padding: 9px 14px !important;
 }
 
 .admin-data-table tbody td,

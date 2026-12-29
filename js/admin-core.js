@@ -223,7 +223,7 @@
     try {
       localStorage.setItem(PIN_STORAGE_KEY, newPin);
       if (input) input.value = '';
-      showToast('🔒 Master Security PIN updated successfully!', 'success');
+      showToast('Master Security PIN updated successfully.', 'success');
     } catch (e) {
       alert('Could not save PIN to storage: ' + e.message);
     }
@@ -246,7 +246,7 @@
     const snippet = `<script src="https://pixkit.site/js/pixkit-remote.js"><\/script>\n<script>\n  PixKitRemote.init({\n    platform: window.Capacitor ? 'mobile' : 'web'\n  });\n<\/script>`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(snippet).then(() => {
-        showToast('📋 SDK integration snippet copied to clipboard!', 'success');
+        showToast('SDK integration snippet copied to clipboard.', 'success');
       });
     } else {
       showToast('Copied!', 'info');
@@ -419,7 +419,7 @@
     {
       categoryKey: 'editTools',
       title: 'Image Edit Tools',
-      icon: '🎨',
+      icon: '',
       description: 'Standard client-side canvas manipulation, tone tuning, filters, and layer tools',
       tools: [
         { id: 'adjust', name: 'Lighting & Tone Calibration', desc: 'Brightness, Contrast, Saturation, & Vibrance controls' },
@@ -441,7 +441,7 @@
     {
       categoryKey: 'convertTools',
       title: 'Format Conversion Tools',
-      icon: '🔄',
+      icon: '',
       description: 'Zero-cloud image and document format conversion routines running directly in client',
       tools: [
         { id: 'formatConverter', name: 'Target Format & Quality', desc: 'Batch PNG, JPG, WebP, AVIF, BMP converter' },
@@ -456,7 +456,7 @@
     {
       categoryKey: 'pdfTools',
       title: 'PDF Document Tools',
-      icon: '📄',
+      icon: '',
       description: 'Client-side PDF-Lib document assembly, extraction, page manipulation, and compression',
       tools: [
         { id: 'convertPdf', name: 'Convert to PDF Document', desc: 'Universal document/image to PDF compiler' },
@@ -472,7 +472,7 @@
     {
       categoryKey: 'community',
       title: 'Community & Ecosystem Features',
-      icon: '🤝',
+      icon: '',
       description: 'Ecosystem modals, contribution banners, user leaderboard, and local edit history',
       tools: [
         { id: 'leaderboard', name: 'Public Leaderboard', desc: 'Show contributor hall of fame & top supporters modal (Web Studio only)', platforms: ['web'] },
@@ -672,7 +672,7 @@
             </div>
             ${canInspect ? `
               <div class="flag-row-footer">
-                <span class="vi-inspect-pill ${blockedCount > 0 ? 'has-blocked' : ''}">${blockedCount > 0 ? `🚫 ${blockedCount} Blocked` : 'Inspect UI'}</span>
+                <span class="vi-inspect-pill ${blockedCount > 0 ? 'has-blocked' : ''}">${blockedCount > 0 ? `${blockedCount} Blocked` : 'Inspect UI'}</span>
               </div>
             ` : ''}
           </div>
@@ -683,12 +683,11 @@
         <div class="flags-category-box">
           <div class="category-header-row">
             <h3>
-              <span>${cat.icon}</span>
               <span>${escapeHtml(cat.title)}</span>
             </h3>
             <span class="category-count-badge" id="cat-badge-${cat.categoryKey}">${catActiveCount}/${catTotalCount} Active</span>
           </div>
-          <p style="font-size: 12.5px; color: var(--admin-muted); margin-bottom: 16px;">${escapeHtml(cat.description)}</p>
+          <p style="font-size: 12.5px; color: var(--admin-muted); margin-bottom: 14px;">${escapeHtml(cat.description)}</p>
           <div class="flags-items-list">
             ${toolsHtml}
           </div>
@@ -698,8 +697,7 @@
 
     if (renderedCategoriesCount === 0 && query) {
       container.innerHTML = `
-        <div class="flags-category-box" style="text-align: center; padding: 48px 24px;">
-          <div style="font-size: 32px; margin-bottom: 12px;">🔍</div>
+        <div class="flags-category-box" style="text-align: center; padding: 36px 24px;">
           <h3 style="justify-content: center; margin-bottom: 6px;">No tools found matching "${escapeHtml(query)}"</h3>
           <p style="color: var(--admin-muted); font-size: 13px;">Try searching for "PDF", "crop", "resize", "filters", or "converter".</p>
         </div>
@@ -1521,32 +1519,32 @@
     tbody.innerHTML = visibleList.map(item => {
       let statusPill = '';
       if (item.disabled) {
-        statusPill = `<span class="version-tag-pill pill-force" style="font-size: 11px; padding: 3px 8px;">🔴 Disabled (Killed)</span>`;
+        statusPill = `<span class="version-tag-pill pill-force" style="font-size: 11px; padding: 3px 8px;">Disabled (Killed)</span>`;
       } else if (item.status === 'latest') {
-        statusPill = `<span class="version-tag-pill pill-recommended" style="font-size: 11px; padding: 3px 8px;">🟢 Latest Release</span>`;
+        statusPill = `<span class="version-tag-pill pill-recommended" style="font-size: 11px; padding: 3px 8px;">Latest Release</span>`;
       } else if (item.status === 'active') {
-        statusPill = `<span class="version-tag-pill pill-clean" style="font-size: 11px; padding: 3px 8px;">🟡 Active</span>`;
+        statusPill = `<span class="version-tag-pill pill-clean" style="font-size: 11px; padding: 3px 8px;">Active</span>`;
       } else if (item.status === 'legacy') {
-        statusPill = `<span class="version-tag-pill" style="font-size: 11px; padding: 3px 8px; background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3);">📦 Legacy (Offline)</span>`;
+        statusPill = `<span class="version-tag-pill" style="font-size: 11px; padding: 3px 8px; background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3);">Legacy (Offline)</span>`;
       } else {
-        statusPill = `<span class="version-tag-pill" style="font-size: 11px; padding: 3px 8px; background: rgba(255,255,255,0.06); color: var(--admin-muted);">⚪ Deprecated</span>`;
+        statusPill = `<span class="version-tag-pill" style="font-size: 11px; padding: 3px 8px; background: rgba(255,255,255,0.06); color: var(--admin-muted);">Deprecated</span>`;
       }
 
       const updatePrompt = item.updatePrompt || {};
       const updateBadge = updatePrompt.enabled
-        ? `<span style="color: var(--admin-lime); font-size: 12px; font-weight: 700;">🔔 Active (${updatePrompt.type === 'force' ? 'Mandatory' : 'Soft'})</span>`
-        : `<span style="color: var(--admin-muted); font-size: 12px;">🔕 Off</span>`;
+        ? `<span style="color: var(--admin-lime); font-size: 12px; font-weight: 700;">Active (${updatePrompt.type === 'force' ? 'Mandatory' : 'Soft'})</span>`
+        : `<span style="color: var(--admin-muted); font-size: 12px;">Off</span>`;
 
       const killBadge = item.disabled
-        ? `<span style="color: #ef4444; font-weight: 800; font-size: 12px;">🚨 Locked</span>`
-        : `<span style="color: var(--admin-emerald); font-weight: 700; font-size: 12px;">✓ Allowed</span>`;
+        ? `<span style="color: #ef4444; font-weight: 700; font-size: 12px;">Locked</span>`
+        : `<span style="color: var(--admin-emerald); font-weight: 700; font-size: 12px;">Allowed</span>`;
 
       return `
         <tr>
           <td>
             <div style="display: flex; align-items: center; gap: 8px;">
               <strong style="color: var(--admin-ink); font-size: 14px;">v${escapeHtml(item.versionName)}</strong>
-              ${item.status === 'latest' ? '<span style="font-size: 9.5px; background: rgba(215,243,106,0.15); color: var(--admin-lime); border: 1px solid rgba(215,243,106,0.3); border-radius: 999px; padding: 1px 6px; font-weight: 800;">LATEST</span>' : ''}
+              ${item.status === 'latest' ? '<span style="font-size: 9.5px; background: var(--admin-lime-dim); color: var(--admin-accent); border: 1px solid var(--admin-lime-border); border-radius: 4px; padding: 1px 6px; font-weight: 700;">LATEST</span>' : ''}
             </div>
           </td>
           <td><span style="font-family: monospace; color: var(--admin-muted); font-size: 12px;">Build ${item.versionCode || 1}</span></td>
@@ -1556,12 +1554,12 @@
           <td>${killBadge}</td>
           <td style="text-align: right;">
             <div style="display: flex; gap: 6px; justify-content: flex-end;">
-              <button type="button" class="table-btn" onclick="openManageVersionModal('${escapeHtml(item.versionName)}')" style="font-size: 12px; padding: 5px 12px; font-weight: 700;" title="Configure kill-switch, update prompt, and feature flags">
-                ⚙️ Manage
+              <button type="button" class="table-btn" onclick="openManageVersionModal('${escapeHtml(item.versionName)}')" style="font-size: 12px; padding: 5px 12px; font-weight: 600;" title="Configure kill-switch, update prompt, and feature flags">
+                Manage
               </button>
               ${item.status !== 'latest' ? `
                 <button type="button" class="table-btn danger" onclick="deleteVersionRelease('${escapeHtml(item.versionName)}')" style="font-size: 12px; padding: 5px 8px;" title="Delete this version entry">
-                  🗑
+                  Delete
                 </button>
               ` : ''}
             </div>
@@ -3406,9 +3404,9 @@
       <div class="admin-modal-actions" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">✉ Reply via Email</a>
+          <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
           <button type="button" class="table-btn ${isDone ? 'bug-reopen-btn' : 'bug-done-btn'}" onclick="toggleBugReportStatus('${escapeHtml(r.id)}', '${isDone ? 'open' : 'done'}')">
-            ${isDone ? '↺ Mark Pending (Not Done)' : '✓ Mark Done'}
+            ${isDone ? 'Mark Pending' : 'Mark Done'}
           </button>
         </div>
       </div>
@@ -3430,7 +3428,7 @@
     const box = document.getElementById('bugDetailModalBox');
     const btn = document.getElementById('bugExpandModalBtn');
     if (box) box.classList.remove('bug-modal-expanded');
-    if (btn) btn.textContent = '⛶ Expand';
+    if (btn) btn.textContent = 'Expand';
     const modal = document.getElementById('bugDetailModal');
     if (modal) modal.style.display = 'none';
   };
@@ -3440,7 +3438,7 @@
     const box = document.getElementById('bugDetailModalBox');
     const btn = document.getElementById('bugExpandModalBtn');
     if (box) box.classList.toggle('bug-modal-expanded', bugModalExpanded);
-    if (btn) btn.textContent = bugModalExpanded ? '🗗 Collapse' : '⛶ Expand';
+    if (btn) btn.textContent = bugModalExpanded ? 'Collapse' : 'Expand';
   };
 
   window.toggleBugReportStatus = async function (id, nextStatus) {
