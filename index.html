@@ -37,7 +37,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=3.3">
-  <link rel="stylesheet" href="css/admin-polish.css?v=2.1">
+  <link rel="stylesheet" href="css/admin-polish.css?v=2.2">
 </head>
 <body>
 
@@ -200,16 +200,16 @@
           <!-- Summary Strip -->
           <div class="admin-bento-grid">
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Web Tools</span><span>🌐</span></div>
+              <div class="bento-label"><span>Web Tools</span></div>
               <div class="bento-value" id="bentoWebToolsCount">—</div>
               <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoWebToolsBar" style="width:100%;"></div></div>
               <div class="bento-sub">pixkit.site</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Mobile Tools</span><span>📱</span></div>
+              <div class="bento-label"><span>Mobile Tools</span></div>
               <div class="bento-value" id="bentoMobileToolsCount">—</div>
               <div class="bento-bar-track"><div class="bento-bar-fill" id="bentoMobileToolsBar" style="width:100%;"></div></div>
-              <div class="bento-sub">com.pixkit.studio · v1.0.6</div>
+              <div class="bento-sub">com.pixkit.studio · v1.0.10</div>
             </div>
             <div class="admin-bento-card">
               <div class="bento-label"><span>Cloud Sync</span><span class="bento-pulse-dot"></span></div>
@@ -217,7 +217,7 @@
               <div class="bento-sub" id="bentoLastUpdated">Last synced: —</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Quick Actions</span><span>⚡</span></div>
+              <div class="bento-label"><span>Quick Actions</span></div>
               <div class="quick-preset-pills">
                 <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('all_live')">All Online</button>
                 <button type="button" class="quick-preset-btn" onclick="applyAdminPreset('pause_beta')">Pause Beta</button>
@@ -405,23 +405,23 @@
           <!-- Summary Bento Grid -->
           <div class="admin-bento-grid">
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Total Impressions</span><span>👁️</span></div>
+              <div class="bento-label"><span>Total Impressions</span></div>
               <div class="bento-value" id="taTotalImpressions">0</div>
               <div class="bento-sub">Tool workspace opens</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Total Completions</span><span>✅</span></div>
+              <div class="bento-label"><span>Total Completions</span></div>
               <div class="bento-value" id="taTotalCompletions">0</div>
               <div class="bento-sub">Processed &amp; downloaded</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Completion Rate</span><span>📈</span></div>
+              <div class="bento-label"><span>Completion Rate</span></div>
               <div class="bento-value" id="taCompletionRate">0%</div>
               <div class="bento-bar-track"><div class="bento-bar-fill" id="taCompletionBar" style="width:0%;"></div></div>
               <div class="bento-sub">Completions ÷ Impressions</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Most Used Tool</span><span>🏆</span></div>
+              <div class="bento-label"><span>Most Used Tool</span></div>
               <div class="bento-value" id="taTopTool" style="font-size:18px;line-height:1.25;">—</div>
               <div class="bento-sub" id="taTopToolSub">No activity recorded yet</div>
             </div>
@@ -777,17 +777,17 @@
           <!-- Combined (or Platform-scoped) Stats -->
           <div class="admin-bento-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Total Reports</span><span>🐞</span></div>
+              <div class="bento-label"><span>Total Reports</span></div>
               <div class="bento-value" id="bugTotalCount">0</div>
               <div class="bento-sub" id="bugTotalSub">All platforms combined</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Pending / Open</span><span>⏳</span></div>
+              <div class="bento-label"><span>Pending / Open</span><span class="status-dot-sm amber"></span></div>
               <div class="bento-value" id="bugOpenCount" style="color: var(--admin-amber);">0</div>
               <div class="bento-sub" id="bugOpenSub">Needs attention or fix</div>
             </div>
             <div class="admin-bento-card">
-              <div class="bento-label"><span>Done / Resolved</span><span>✅</span></div>
+              <div class="bento-label"><span>Done / Resolved</span><span class="status-dot-sm emerald"></span></div>
               <div class="bento-value" id="bugDoneCount" style="color: var(--admin-emerald);">0</div>
               <div class="bento-sub" id="bugDoneSub">Marked completed</div>
             </div>
@@ -797,8 +797,8 @@
           <div id="bugPlatformCards" class="bug-platforms-grid">
             <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('android')">
               <div class="bug-platform-head">
-                <span class="bug-platform-icon">📱</span>
-                <span class="bug-platform-arrow">Open →</span>
+                <span class="bug-platform-icon-svg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+                <span class="bug-platform-arrow">Inspect →</span>
               </div>
               <div class="bug-platform-title">Mobile App</div>
               <div class="bug-platform-sub">Android &amp; iOS in-tool reports</div>
@@ -810,8 +810,8 @@
 
             <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('web')">
               <div class="bug-platform-head">
-                <span class="bug-platform-icon">🌐</span>
-                <span class="bug-platform-arrow">Open →</span>
+                <span class="bug-platform-icon-svg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="bug-platform-arrow">Inspect →</span>
               </div>
               <div class="bug-platform-title">Web Studio</div>
               <div class="bug-platform-sub">pixkit.site browser tool reports</div>
@@ -823,8 +823,8 @@
 
             <button type="button" class="admin-bento-card bug-platform-card" onclick="openBugPlatform('desktop')">
               <div class="bug-platform-head">
-                <span class="bug-platform-icon">💻</span>
-                <span class="bug-platform-arrow">Open →</span>
+                <span class="bug-platform-icon-svg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="bug-platform-arrow">Inspect →</span>
               </div>
               <div class="bug-platform-title">Desktop App (PC)</div>
               <div class="bug-platform-sub">macOS &amp; Windows tool reports</div>
@@ -840,10 +840,10 @@
           </div>
 
           <div class="flags-platform-selector-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-            <div class="flags-platforms-group" id="bugStatusPills" style="flex-wrap:wrap;">
-              <button type="button" class="platform-pill-btn active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
-              <button type="button" class="platform-pill-btn" data-status="open" onclick="setBugStatusFilter('open', this)">Pending</button>
-              <button type="button" class="platform-pill-btn" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
+            <div class="admin-segmented-control" id="bugStatusPills">
+              <button type="button" class="seg-btn active" data-status="all" onclick="setBugStatusFilter('all', this)">All</button>
+              <button type="button" class="seg-btn" data-status="open" onclick="setBugStatusFilter('open', this)">Pending</button>
+              <button type="button" class="seg-btn" data-status="done" onclick="setBugStatusFilter('done', this)">Done</button>
             </div>
             <div class="bug-filter-controls">
               <select id="bugToolFilter" class="table-search-input bug-select" onchange="renderBugReports()">

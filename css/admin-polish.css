@@ -186,11 +186,14 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 .admin-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
   background: var(--admin-topbar-bg) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid var(--admin-border) !important;
-  padding: 12px 28px !important;
+  padding: 11px 28px !important;
 }
 
 .admin-breadcrumb {
@@ -296,9 +299,7 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 .admin-bento-card:hover {
-  transform: translateY(-1px);
   border-color: var(--admin-border-focus);
-  box-shadow: var(--shadow-card);
 }
 
 .bento-label {
@@ -420,11 +421,174 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   box-shadow: 0 0 12px rgba(124, 156, 255, 0.55) !important;
 }
 
+.platform-pill-btn,
+.timeframe-pill-btn,
+.quick-preset-btn,
+.flags-batch-btn,
+.table-btn {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
 .platform-pill-btn.active,
 .timeframe-pill-btn.active {
-  background: var(--admin-lime-dim) !important;
+  background: var(--admin-card-hover) !important;
   color: var(--admin-ink) !important;
-  border-color: var(--admin-lime-border) !important;
+  border-color: var(--admin-border-focus) !important;
+  box-shadow: none !important;
+}
+
+/* Segmented Control (All / Pending / Done) */
+.admin-segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--admin-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.seg-btn:hover {
+  color: var(--admin-ink);
+}
+
+.seg-btn.active {
+  background: var(--admin-card-hover);
+  color: var(--admin-ink);
+  box-shadow: inset 0 0 0 1px var(--admin-border-focus);
+}
+
+.status-dot-sm {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot-sm.amber { background: var(--admin-amber); }
+.status-dot-sm.emerald { background: var(--admin-emerald); }
+
+.bug-platform-icon-svg {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+  display: inline-grid;
+  place-items: center;
+  color: var(--admin-muted);
+}
+
+.bug-status-badge,
+.bug-cat-badge,
+.bug-platform-tag {
+  border-radius: 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  box-shadow: none !important;
+}
+
+.bug-platform-tag {
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px !important;
+}
+
+.bug-table-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.bug-table-row:hover {
+  background: var(--admin-card-hover) !important;
+}
+
+.bug-table-row.is-done {
+  opacity: 0.78;
+}
+
+.bug-cell-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bug-cell-primary strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-ink);
+}
+
+.bug-cell-cat {
+  font-size: 11px;
+  color: var(--admin-muted);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--admin-stage);
+  border: 1px solid var(--admin-border);
+}
+
+.bug-cell-shot {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--admin-lime-dim);
+}
+
+.bug-cell-snippet {
+  font-size: 12px;
+  color: var(--admin-muted);
+  margin-top: 3px;
+  max-width: 420px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bug-cell-email {
+  font-size: 12.5px;
+  color: var(--admin-ink);
+}
+
+.bug-cell-device {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--admin-muted);
+  margin-top: 2px;
+}
+
+.bug-cell-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--admin-muted);
+  white-space: nowrap;
+}
+
+.bug-cell-view {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  white-space: nowrap;
 }
 
 .maint-split-grid {

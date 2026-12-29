@@ -3236,7 +3236,7 @@
 
   window.setBugStatusFilter = function (status, btn) {
     bugStatusFilter = status;
-    document.querySelectorAll('#bugStatusPills .platform-pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#bugStatusPills .seg-btn, #bugStatusPills .platform-pill-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     window.renderBugReports();
   };
@@ -3268,36 +3268,55 @@
       return;
     }
 
-    listEl.innerHTML = filtered.map(r => {
-      const isDone = r.status === 'done';
-      const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
-      const hasShot = r.screenshot && r.screenshot.startsWith('data:image/');
-      const snippet = (r.message || '').replace(/\s+/g, ' ').trim();
-      const who = r.name ? `${r.name} (${r.email})` : r.email;
+    listEl.innerHTML = `
+      <div class="admin-table-wrap" style="padding:0;overflow:hidden;">
+        <div style="overflow-x:auto;">
+          <table class="admin-data-table bug-admin-table">
+            <thead>
+              <tr>
+                <th>Tool &amp; Issue</th>
+                <th>Reporter &amp; Device</th>
+                ${!bugActivePlatform ? '<th>Platform</th>' : ''}
+                <th>Status</th>
+                <th>Date</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(r => {
+                const isDone = r.status === 'done';
+                const dateLabel = r.date || (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
+                const hasShot = r.screenshot && r.screenshot.startsWith('data:image/');
+                const snippet = (r.message || '').replace(/\s+/g, ' ').trim();
+                const who = r.name ? `${r.name} (${r.email})` : r.email;
+                const devMeta = [r.device, r.appVersion ? `v${r.appVersion}` : ''].filter(Boolean).join(' · ');
 
-      return `
-        <article class="admin-table-wrap bug-preview-row ${isDone ? 'is-done' : ''}" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
-          <div class="bug-preview-top">
-            <div class="bug-badges">
-              <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
-              <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
-              ${!bugActivePlatform ? `<span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>` : ''}
-              <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Pending'}</span>
-            </div>
-            <div style="font-size:12px;color:var(--admin-muted);display:flex;align-items:center;gap:8px;">
-              ${hasShot ? '<span>📎 Screenshot</span>' : ''}
-              <span>${escapeHtml(dateLabel)}</span>
-              <span style="font-weight:800;color:var(--admin-ink);">View →</span>
-            </div>
-          </div>
-          <div class="bug-preview-meta">
-            <span class="bug-preview-email">${escapeHtml(who)}</span>
-            ${r.device ? `<span class="bug-device-chip">${escapeHtml(r.device)}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>` : ''}
-          </div>
-          ${snippet ? `<div class="bug-preview-snippet">${escapeHtml(snippet)}</div>` : ''}
-        </article>
-      `;
-    }).join('');
+                return `
+                  <tr class="bug-table-row ${isDone ? 'is-done' : ''}" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
+                    <td>
+                      <div class="bug-cell-primary">
+                        <strong>${escapeHtml(r.tool)}</strong>
+                        <span class="bug-cell-cat">${escapeHtml(r.category)}</span>
+                        ${hasShot ? '<span class="bug-cell-shot">IMG</span>' : ''}
+                      </div>
+                      ${snippet ? `<div class="bug-cell-snippet">${escapeHtml(snippet)}</div>` : ''}
+                    </td>
+                    <td>
+                      <div class="bug-cell-email">${escapeHtml(who)}</div>
+                      ${devMeta ? `<div class="bug-cell-device">${escapeHtml(devMeta)}</div>` : ''}
+                    </td>
+                    ${!bugActivePlatform ? `<td><span class="bug-platform-tag">${escapeHtml(platformLabel(r.platform))}</span></td>` : ''}
+                    <td><span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'Done' : 'Pending'}</span></td>
+                    <td class="bug-cell-date">${escapeHtml(dateLabel)}</td>
+                    <td style="text-align:right;"><span class="bug-cell-view">Inspect →</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
   };
 
   function renderBugDetailModalContent(r) {
