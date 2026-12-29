@@ -335,11 +335,121 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 
 .bento-bar-track {
   width: 100%;
-  height: 5px;
+  height: 3px;
   border-radius: 999px;
   background: var(--admin-stage);
   overflow: hidden;
   margin-top: 2px;
+}
+
+.overview-kpi-link {
+  cursor: pointer;
+}
+
+.overview-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .overview-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.overview-panel {
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.overview-panel-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--admin-ink);
+}
+
+.overview-panel-head p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--admin-muted);
+}
+
+.overview-panel-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--admin-stage);
+}
+
+.overview-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--admin-border);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.overview-list-row:last-child {
+  border-bottom: 0;
+}
+
+.overview-list-row:hover {
+  background: var(--admin-card-hover);
+}
+
+.overview-row-main {
+  min-width: 0;
+}
+
+.overview-row-main strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--admin-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-row-main span {
+  display: block;
+  font-size: 11px;
+  color: var(--admin-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-rate-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--admin-muted);
 }
 
 .bento-bar-fill {

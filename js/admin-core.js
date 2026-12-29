@@ -258,7 +258,7 @@
   // =========================================================================
 
   const TAB_TITLES = {
-    'fleet': 'Status & Maintenance',
+    'fleet': 'Overview',
     'flags': 'Tool Controls',
     'tool-analytics': 'Tool Analytics',
     'leaderboard': 'Supporters',
@@ -2860,7 +2860,83 @@
     }
   };
 
+  function renderOverviewDashboard() {
+    const openBugsEl = document.getElementById('overviewOpenBugsCount');
+    const openBugsSubEl = document.getElementById('overviewOpenBugsSub');
+    if (openBugsEl) {
+      const openCount = bugReportsCache.filter(r => r.status !== 'done').length;
+      openBugsEl.textContent = String(openCount);
+      openBugsEl.style.color = openCount > 0 ? 'var(--admin-amber)' : 'var(--admin-emerald)';
+      if (openBugsSubEl) {
+        openBugsSubEl.textContent = `${bugReportsCache.length} total · Click to inspect`;
+      }
+    }
+
+    const recentBugsEl = document.getElementById('overviewRecentBugsList');
+    if (recentBugsEl) {
+      const recent = bugReportsCache.slice(0, 4);
+      if (!recent.length) {
+        recentBugsEl.innerHTML = '<div class="overview-empty">No bug reports recorded.</div>';
+      } else {
+        recentBugsEl.innerHTML = recent.map(r => {
+          const isDone = r.status === 'done';
+          return `
+            <div class="overview-list-row" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
+              <div class="overview-row-main">
+                <strong>${escapeHtml(r.tool)}</strong>
+                <span>${escapeHtml(r.email || r.name || 'User')} · ${escapeHtml(platformLabel(r.platform))}</span>
+              </div>
+              <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'Done' : 'Pending'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    const topToolsEl = document.getElementById('overviewTopToolsList');
+    if (topToolsEl) {
+      const toolTotals = {};
+      ['web', 'mobile', 'pc'].forEach(p => {
+        const platMap = (toolAnalyticsData && toolAnalyticsData[p]) || {};
+        Object.keys(platMap).forEach(toolKey => {
+          const entry = platMap[toolKey] || {};
+          if (!toolTotals[toolKey]) {
+            toolTotals[toolKey] = {
+              name: entry.name || toolKey,
+              impressions: 0,
+              completions: 0
+            };
+          }
+          toolTotals[toolKey].impressions += Number(entry.impressions || 0);
+          toolTotals[toolKey].completions += Number(entry.completions || 0);
+        });
+      });
+      const sorted = Object.values(toolTotals)
+        .filter(t => t.impressions > 0 || t.completions > 0)
+        .sort((a, b) => (b.completions - a.completions) || (b.impressions - a.impressions))
+        .slice(0, 4);
+
+      if (!sorted.length) {
+        topToolsEl.innerHTML = '<div class="overview-empty">No tool activity recorded yet.</div>';
+      } else {
+        topToolsEl.innerHTML = sorted.map(t => {
+          const rate = t.impressions > 0 ? Math.min(100, Math.round((t.completions / t.impressions) * 100)) : 0;
+          return `
+            <div class="overview-list-row" onclick="switchTab('tool-analytics', document.querySelector('[onclick*=\\'tool-analytics\\']'))">
+              <div class="overview-row-main">
+                <strong>${escapeHtml(t.name)}</strong>
+                <span>${t.impressions.toLocaleString()} opens · ${t.completions.toLocaleString()} completed</span>
+              </div>
+              <span class="overview-rate-mono">${rate}%</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  }
+
   function renderToolAnalytics() {
+    renderOverviewDashboard();
     const tbody = document.getElementById('taTableBody');
     if (!tbody) return;
 
@@ -3240,6 +3316,7 @@
   };
 
   window.renderBugReports = function () {
+    if (typeof renderOverviewDashboard === 'function') renderOverviewDashboard();
     const listEl = document.getElementById('bugReportsList');
     if (!listEl) return;
 
