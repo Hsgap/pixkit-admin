@@ -1,5 +1,9 @@
 /* PixKit Admin — Antigravity Dark Command Center Aesthetic */
 :root {
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
   color-scheme: light;
   --admin-bg: #f6f7f9;
   --admin-surface: #ffffff;
@@ -48,13 +52,14 @@
 }
 
 body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
   letter-spacing: -0.005em;
 }
 
 h1, h2, h3, h4, .brand-title, .view-header h2 {
-  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif !important;
-  letter-spacing: -0.025em !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
 }
 
 /* Google Play Console-Inspired Collapsible Pill Sidebar + PixKit Tokens */
@@ -245,13 +250,13 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 .view-header h2 {
-  font-size: 22px !important;
+  font-size: 20px !important;
   font-weight: 700 !important;
   margin-bottom: 4px !important;
 }
 
 .view-header p {
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   color: var(--admin-muted) !important;
 }
 
