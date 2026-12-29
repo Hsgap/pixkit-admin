@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PixKit Admin</title>
+  <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self';">
@@ -16,15 +17,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://pixkit.site/apple-touch-icon.png">
   
   <script>
-    // Immediate Theme Sync to prevent Flash of Unstyled Theme (FOUT)
+    // Immediate Theme Sync to prevent Flash of Unstyled Theme (FOUT) — defaults to Antigravity Dark
     try {
-      const savedTheme = localStorage.getItem('pixkit_admin_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const savedTheme = localStorage.getItem('pixkit_admin_theme') || 'dark';
       if (savedTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
-    } catch (_) {}
+    } catch (_) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +37,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=3.3">
-  <link rel="stylesheet" href="css/admin-polish.css?v=1.0">
+  <link rel="stylesheet" href="css/admin-polish.css?v=2.0">
 </head>
 <body>
 
@@ -67,12 +70,12 @@
         <button class="numpad-btn" onclick="handleNumpadPress('DEL')" style="font-size: 15px; color: var(--admin-muted);">&#9003;</button>
       </div>
 
-      <div style="font-size: 11.5px; color: var(--admin-muted); opacity: 0.8;">
-        Default access PIN: <strong style="color: var(--admin-lime);">7492</strong>
+      <div style="font-size: 11.5px; color: var(--admin-muted); opacity: 0.85;">
+        Default access PIN: <strong style="color: var(--admin-accent, #7c9cff); font-family: var(--font-mono);">7492</strong>
       </div>
 
-      <div style="width:100%;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;gap:8px;">
-        <button type="button" onclick="signInAdminWithGoogle()" style="width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:inherit;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      <div style="width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button type="button" onclick="signInAdminWithGoogle()" style="width:100%;height:42px;border-radius:10px;border:1px solid var(--admin-border);background:var(--admin-stage);color:var(--admin-ink);font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
           <span>🔐</span>
           <span>Sign in with Google (Cloud Write Auth)</span>
         </button>
@@ -161,7 +164,12 @@
       <header class="admin-topbar">
         <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
           <button type="button" class="sidebar-collapse-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" title="Toggle Sidebar Rail">☰</button>
-          <span style="font-size: 13px; color: var(--admin-muted);">Managing <strong style="color:var(--admin-ink);">Web Studio &amp; Mobile App</strong></span>
+          <div class="admin-breadcrumb">
+            <span class="crumb-root">pixkit-admin</span>
+            <span class="crumb-sep">/</span>
+            <strong id="adminTopbarSection">Status &amp; Maintenance</strong>
+          </div>
+          <span class="topbar-env-pill"><span class="bento-pulse-dot"></span> Live Fleet</span>
         </div>
 
         <div class="topbar-right">

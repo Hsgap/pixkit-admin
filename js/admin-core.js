@@ -122,9 +122,9 @@
     }
   });
 
-  // Apply saved theme immediately on script execution
+  // Apply saved theme immediately on script execution (defaults to Antigravity Dark)
   try {
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
     applyAdminTheme(savedTheme);
   } catch (_) {}
 
@@ -257,6 +257,19 @@
   // 2. Tab Navigation
   // =========================================================================
 
+  const TAB_TITLES = {
+    'fleet': 'Status & Maintenance',
+    'flags': 'Tool Controls',
+    'tool-analytics': 'Tool Analytics',
+    'leaderboard': 'Supporters',
+    'broadcast': 'Announcements',
+    'versions': 'App Versions',
+    'bug-reports': 'Bug Reports',
+    'settings': 'Settings & Security',
+    'mobile-sim': 'Mobile Preview',
+    'visual-inspector': 'Visual Control Inspector'
+  };
+
   window.switchTab = function (tabId, btn) {
     document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -264,6 +277,10 @@
     const target = document.getElementById('tab-' + tabId);
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
+    const crumbEl = document.getElementById('adminTopbarSection');
+    if (crumbEl) {
+      crumbEl.textContent = TAB_TITLES[tabId] || (btn && btn.querySelector('span') ? btn.querySelector('span').textContent : tabId);
+    }
     if (tabId === 'tool-analytics' && typeof window.loadToolAnalytics === 'function') {
       window.loadToolAnalytics();
     }
