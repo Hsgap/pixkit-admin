@@ -825,11 +825,36 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
 }
 
 /* Interactive Visual UI Feature-Flag Inspector */
+.table-search-input {
+  min-width: 0 !important;
+  border-radius: 7px !important;
+  padding: 8px 12px !important;
+}
+
+.flags-search-input {
+  min-width: 230px !important;
+  border-radius: 7px !important;
+  padding: 7px 12px !important;
+}
+
+.broadcast-preset-btn {
+  border-radius: 6px !important;
+}
+
+.category-count-badge,
+.platform-pill-badge {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  border-radius: 4px !important;
+}
+
 .flag-row {
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  padding: 12px 14px !important;
+  border-radius: 8px !important;
 }
 .flag-row-top {
   display: flex;
@@ -844,15 +869,15 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 8px;
-  border-top: 1px dashed var(--admin-border);
+  padding-top: 2px;
+  border-top: 0;
   margin-top: auto;
 }
 .flag-row-inspectable { cursor: pointer; }
 .vi-inspect-pill {
-  display: inline-flex; align-items: center; gap: 5px; margin-left: 0; padding: 3px 10px;
-  border-radius: 999px; font-size: 11px; font-weight: 700;
-  background: var(--admin-lime-dim); color: var(--admin-ink); border: 1px solid var(--admin-lime-border);
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 0; padding: 2px 8px;
+  border-radius: 5px; font-size: 11px; font-weight: 600;
+  background: var(--admin-stage); color: var(--admin-muted); border: 1px solid var(--admin-border);
 }
 .vi-inspect-pill.has-blocked {
   background: var(--admin-red-dim); color: var(--admin-red); border-color: var(--admin-red-border);

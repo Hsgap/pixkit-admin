@@ -1014,9 +1014,9 @@
 
     if (statusIndicator) {
       if (isLive) {
-        statusIndicator.innerHTML = '<span style="color: var(--admin-emerald); font-weight:800;">● Active &amp; Streaming Worldwide</span>';
+        statusIndicator.innerHTML = '<span style="color: var(--admin-emerald); font-weight:700; display:inline-flex; align-items:center; gap:6px;"><span class="status-dot-sm emerald"></span> Active &amp; Streaming Worldwide</span>';
       } else {
-        statusIndicator.innerHTML = '<span style="color: var(--admin-amber); font-weight:800;">○ Inactive (Draft Mode)</span>';
+        statusIndicator.innerHTML = '<span style="color: var(--admin-amber); font-weight:700; display:inline-flex; align-items:center; gap:6px;"><span class="status-dot-sm amber"></span> Inactive (Draft Mode)</span>';
       }
     }
     if (statusSubtext) {
@@ -2808,7 +2808,7 @@
   window.setAnalyticsPeriod = function (period, btn) {
     currentAnalyticsPeriod = period || 'all';
     currentAnalyticsBucket = '';
-    document.querySelectorAll('#taPeriodTabs .platform-pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#taPeriodTabs .seg-btn, #taPeriodTabs .platform-pill-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderToolAnalytics();
   };

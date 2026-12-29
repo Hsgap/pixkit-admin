@@ -37,7 +37,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=3.3">
-  <link rel="stylesheet" href="css/admin-polish.css?v=2.4">
+  <link rel="stylesheet" href="css/admin-polish.css?v=2.5">
 </head>
 <body>
 
@@ -475,13 +475,15 @@
               </button>
             </div>
 
-            <div class="flags-platforms-group" id="taPeriodTabs" style="flex-wrap:wrap;align-items:center;margin-left:auto;">
-              <button type="button" class="platform-pill-btn active" onclick="setAnalyticsPeriod('all', this)">All Time</button>
-              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('daily', this)">Daily</button>
-              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('weekly', this)">Weekly</button>
-              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('monthly', this)">Monthly</button>
-              <button type="button" class="platform-pill-btn" onclick="setAnalyticsPeriod('yearly', this)">Annual</button>
-              <select id="taBucketSelect" class="flags-search-input" style="min-width:128px;width:auto;height:36px;padding:0 12px;border-radius:10px;display:none;" onchange="setAnalyticsBucket(this.value)"></select>
+            <div style="display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;">
+              <div class="admin-segmented-control" id="taPeriodTabs">
+                <button type="button" class="seg-btn active" onclick="setAnalyticsPeriod('all', this)">All Time</button>
+                <button type="button" class="seg-btn" onclick="setAnalyticsPeriod('daily', this)">Daily</button>
+                <button type="button" class="seg-btn" onclick="setAnalyticsPeriod('weekly', this)">Weekly</button>
+                <button type="button" class="seg-btn" onclick="setAnalyticsPeriod('monthly', this)">Monthly</button>
+                <button type="button" class="seg-btn" onclick="setAnalyticsPeriod('yearly', this)">Annual</button>
+              </div>
+              <select id="taBucketSelect" class="flags-search-input" style="min-width:128px;width:auto;height:34px;padding:0 10px;border-radius:7px;display:none;" onchange="setAnalyticsBucket(this.value)"></select>
             </div>
           </div>
 
