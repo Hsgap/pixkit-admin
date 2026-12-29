@@ -471,6 +471,135 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   flex-shrink: 0;
 }
 
+/* Bug Detail Modal — Clean 2-Column Split & Diagnostics Table */
+.bug-detail-modal-box {
+  width: min(920px, 94vw) !important;
+  max-width: 920px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--admin-border) !important;
+  padding: 20px 22px !important;
+}
+
+.bug-detail-modal-box.bug-modal-expanded {
+  width: 96vw !important;
+  max-width: 1280px !important;
+}
+
+.bug-modal-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.bug-modal-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .bug-modal-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bug-modal-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bug-modal-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bug-screenshot-panel {
+  background: var(--admin-stage) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bug-screenshot-panel img {
+  max-height: 360px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.bug-diag-table {
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-stage);
+  overflow: hidden;
+}
+
+.bug-diag-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--admin-border);
+  align-items: baseline;
+}
+
+.bug-diag-row:last-child {
+  border-bottom: 0;
+}
+
+.bug-diag-key {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--admin-muted);
+}
+
+.bug-diag-val {
+  font-size: 12.5px;
+  color: var(--admin-ink);
+  word-break: break-word;
+}
+
+.bug-diag-val.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.bug-diag-val a {
+  color: var(--admin-accent);
+  text-decoration: none;
+}
+
+.bug-diag-val a:hover {
+  text-decoration: underline;
+}
+
+.bug-modal-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--admin-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .bento-bar-fill {
   height: 100%;
   border-radius: 999px;

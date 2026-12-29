@@ -3430,72 +3430,67 @@
       ? [r.browser, r.os, r.viewport ? `Viewport ${r.viewport}` : ''].filter(Boolean).join(' · ') || r.device || 'Not provided'
       : ([r.device, r.androidVersion ? `Android ${r.androidVersion}` : ''].filter(Boolean).join(' · ') || 'Not provided');
 
-    const screenshotSection = r.screenshot && r.screenshot.startsWith('data:image/')
-      ? `<div class="bug-section">
+    const hasScreenshot = Boolean(r.screenshot && r.screenshot.startsWith('data:image/'));
+    const screenshotSection = hasScreenshot
+      ? `<div class="bug-modal-right">
            <div class="bug-section-label">Attached Screenshot</div>
-           <div class="bug-screenshot-frame">
+           <div class="bug-screenshot-frame bug-screenshot-panel">
              <img src="${r.screenshot}" alt="Bug screenshot" onclick="openBugScreenshot(this.src)">
-             <span style="font-size:11.5px;color:var(--admin-muted);">Click image to zoom full-screen</span>
+             <span style="font-size:11px;color:var(--admin-muted);">Click image to zoom full-screen</span>
            </div>
          </div>`
       : '';
 
     titleEl.textContent = `${r.tool} — ${r.category}`;
     bodyEl.innerHTML = `
-      <div class="bug-section" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <div class="bug-modal-meta-bar">
         <code class="bug-id-chip">${escapeHtml(r.id)}</code>
-        <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
-        <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
-        <span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>
-        <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'Done' : 'Pending'}</span>
+        <span class="bug-platform-tag">${escapeHtml(platformLabel(r.platform))}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>
+        <span class="bug-cell-cat">${escapeHtml(r.category)}</span>
+        <span class="bug-status-badge ${isDone ? 'done' : 'open'}" style="margin-left:auto;">${isDone ? 'Done' : 'Pending'}</span>
       </div>
 
-      <div class="bug-section">
-        <div class="bug-section-label">User Issue Description</div>
-        <div class="bug-message-body">${escapeHtml(r.message)}</div>
-      </div>
+      <div class="${hasScreenshot ? 'bug-modal-split' : 'bug-modal-single'}">
+        <div class="bug-modal-left">
+          <div class="bug-section">
+            <div class="bug-section-label">Issue Description</div>
+            <div class="bug-message-body">${escapeHtml(r.message)}</div>
+          </div>
 
-      ${screenshotSection}
-
-      <div class="bug-section">
-        <div class="bug-section-label">Reporter &amp; Device Diagnostics</div>
-        <div class="bug-details-grid">
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">Report ID</span>
-            <span class="bug-detail-val mono">${escapeHtml(r.id)}</span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">Reporter Email</span>
-            <span class="bug-detail-val">${r.name ? `${escapeHtml(r.name)} · ` : ''}<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">Reported At</span>
-            <span class="bug-detail-val">${escapeHtml(dateLabel)}</span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">Tool &amp; App Version</span>
-            <span class="bug-detail-val">${escapeHtml(r.tool)} · ${escapeHtml(platformLabel(r.platform))}${r.appVersion ? ` · v${escapeHtml(r.appVersion)}` : ''}</span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">${isWeb ? 'Browser, OS &amp; Viewport' : 'Device &amp; OS'}</span>
-            <span class="bug-detail-val">${escapeHtml(deviceOsText)}</span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">CPU &amp; Architecture</span>
-            <span class="bug-detail-val mono">${escapeHtml(cpuText)}</span>
-          </div>
-          <div class="bug-detail-cell">
-            <span class="bug-detail-key">${isWeb ? 'GPU / WebGL &amp; WebGPU' : 'GPU &amp; Vulkan'}</span>
-            <span class="bug-detail-val mono">${escapeHtml(gpuText)}</span>
-          </div>
-          <div class="bug-detail-cell" style="grid-column: 1 / -1;">
-            <span class="bug-detail-key">Memory (RAM)</span>
-            <span class="bug-detail-val mono">${escapeHtml(ramText)}</span>
+          <div class="bug-section">
+            <div class="bug-section-label">Reporter &amp; Device Diagnostics</div>
+            <div class="bug-diag-table">
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">Reporter</span>
+                <span class="bug-diag-val">${r.name ? `${escapeHtml(r.name)} · ` : ''}<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
+              </div>
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">Reported At</span>
+                <span class="bug-diag-val mono">${escapeHtml(dateLabel)}</span>
+              </div>
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">${isWeb ? 'Browser &amp; OS' : 'Device &amp; OS'}</span>
+                <span class="bug-diag-val">${escapeHtml(deviceOsText)}</span>
+              </div>
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">CPU / Arch</span>
+                <span class="bug-diag-val mono">${escapeHtml(cpuText)}</span>
+              </div>
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">${isWeb ? 'GPU / WebGPU' : 'GPU / Vulkan'}</span>
+                <span class="bug-diag-val mono">${escapeHtml(gpuText)}</span>
+              </div>
+              <div class="bug-diag-row">
+                <span class="bug-diag-key">Memory (RAM)</span>
+                <span class="bug-diag-val mono">${escapeHtml(ramText)}</span>
+              </div>
+            </div>
           </div>
         </div>
+        ${screenshotSection}
       </div>
 
-      <div class="admin-modal-actions" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--admin-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div class="admin-modal-actions bug-modal-footer">
         <button type="button" class="table-btn danger" onclick="deleteBugReport('${escapeHtml(r.id)}')">Delete</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="table-btn" href="mailto:${escapeHtml(r.email)}?subject=${mailSubject}&body=${mailBody}">Reply via Email</a>
