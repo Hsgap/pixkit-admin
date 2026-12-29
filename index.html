@@ -37,7 +37,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="stylesheet" href="css/admin.css?v=3.3">
-  <link rel="stylesheet" href="css/admin-polish.css?v=2.5">
+  <link rel="stylesheet" href="css/admin-polish.css?v=2.6">
 </head>
 <body>
 
@@ -242,6 +242,7 @@
                 </div>
                 <button type="button" class="table-btn" onclick="switchTab('bug-reports', document.querySelector('[onclick*=\'bug-reports\']'))">View All →</button>
               </div>
+              <input type="text" id="overviewBugSearchInput" class="table-search-input overview-panel-search" placeholder="Search by Report ID, tool, email, or issue..." oninput="renderOverviewDashboard()">
               <div id="overviewRecentBugsList" class="overview-panel-list">
                 <div class="overview-empty">Loading recent reports...</div>
               </div>
@@ -878,7 +879,7 @@
               <select id="bugToolFilter" class="table-search-input bug-select" onchange="renderBugReports()">
                 <option value="all">All Tools</option>
               </select>
-              <input type="text" id="bugSearchInput" class="table-search-input" placeholder="Search email, tool, device, issue..." oninput="renderBugReports()">
+              <input type="text" id="bugSearchInput" class="table-search-input" placeholder="Search report ID, tool, email, device, issue..." oninput="renderBugReports()">
             </div>
           </div>
 

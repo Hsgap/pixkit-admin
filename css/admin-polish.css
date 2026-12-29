@@ -452,6 +452,25 @@ body.sidebar-collapsed .admin-sidebar .admin-lock-btn {
   color: var(--admin-muted);
 }
 
+.overview-panel-search {
+  width: 100%;
+  font-size: 12px !important;
+  padding: 7px 10px !important;
+}
+
+.bug-id-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--admin-muted);
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .bento-bar-fill {
   height: 100%;
   border-radius: 999px;

@@ -2874,16 +2874,26 @@
 
     const recentBugsEl = document.getElementById('overviewRecentBugsList');
     if (recentBugsEl) {
-      const recent = bugReportsCache.slice(0, 4);
-      if (!recent.length) {
-        recentBugsEl.innerHTML = '<div class="overview-empty">No bug reports recorded.</div>';
+      const q = (document.getElementById('overviewBugSearchInput')?.value || '').trim().toLowerCase();
+      const filteredRecent = q
+        ? bugReportsCache.filter(r => {
+            const hay = `${r.id || ''} ${r.tool || ''} ${r.category || ''} ${r.email || ''} ${r.name || ''} ${r.device || ''} ${r.message || ''} ${platformLabel(r.platform)} ${r.status || ''}`.toLowerCase();
+            return hay.includes(q);
+          }).slice(0, 6)
+        : bugReportsCache.slice(0, 4);
+
+      if (!filteredRecent.length) {
+        recentBugsEl.innerHTML = `<div class="overview-empty">${q ? 'No matching bug reports found.' : 'No bug reports recorded.'}</div>`;
       } else {
-        recentBugsEl.innerHTML = recent.map(r => {
+        recentBugsEl.innerHTML = filteredRecent.map(r => {
           const isDone = r.status === 'done';
           return `
             <div class="overview-list-row" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
               <div class="overview-row-main">
-                <strong>${escapeHtml(r.tool)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                  <strong>${escapeHtml(r.tool)}</strong>
+                  <code class="bug-id-chip">${escapeHtml(r.id)}</code>
+                </div>
                 <span>${escapeHtml(r.email || r.name || 'User')} · ${escapeHtml(platformLabel(r.platform))}</span>
               </div>
               <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'Done' : 'Pending'}</span>
@@ -3328,7 +3338,7 @@
       if (bugStatusFilter !== 'all' && r.status !== bugStatusFilter) return false;
       if (toolFilter !== 'all' && r.tool !== toolFilter) return false;
       if (query) {
-        const hay = `${r.tool} ${r.category} ${r.email} ${r.name} ${r.device} ${r.message} ${r.appVersion}`.toLowerCase();
+        const hay = `${r.id || ''} ${r.tool} ${r.category} ${r.email} ${r.name} ${r.device} ${r.message} ${r.appVersion} ${r.platform} ${platformLabel(r.platform)} ${r.status} ${r.date}`.toLowerCase();
         if (!hay.includes(query)) return false;
       }
       return true;
@@ -3349,6 +3359,7 @@
           <table class="admin-data-table bug-admin-table">
             <thead>
               <tr>
+                <th>Report ID</th>
                 <th>Tool &amp; Issue</th>
                 <th>Reporter &amp; Device</th>
                 ${!bugActivePlatform ? '<th>Platform</th>' : ''}
@@ -3368,6 +3379,7 @@
 
                 return `
                   <tr class="bug-table-row ${isDone ? 'is-done' : ''}" onclick="openBugDetailModal('${escapeHtml(r.id)}')">
+                    <td><code class="bug-id-chip">${escapeHtml(r.id)}</code></td>
                     <td>
                       <div class="bug-cell-primary">
                         <strong>${escapeHtml(r.tool)}</strong>
@@ -3431,10 +3443,11 @@
     titleEl.textContent = `${r.tool} — ${r.category}`;
     bodyEl.innerHTML = `
       <div class="bug-section" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <code class="bug-id-chip">${escapeHtml(r.id)}</code>
         <span class="bug-tool-badge">${escapeHtml(r.tool)}</span>
         <span class="bug-cat-badge">${escapeHtml(r.category)}</span>
         <span class="bug-platform-badge">${escapeHtml(platformLabel(r.platform))}</span>
-        <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? '✓ Done' : '● Pending'}</span>
+        <span class="bug-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'Done' : 'Pending'}</span>
       </div>
 
       <div class="bug-section">
@@ -3447,6 +3460,10 @@
       <div class="bug-section">
         <div class="bug-section-label">Reporter &amp; Device Diagnostics</div>
         <div class="bug-details-grid">
+          <div class="bug-detail-cell">
+            <span class="bug-detail-key">Report ID</span>
+            <span class="bug-detail-val mono">${escapeHtml(r.id)}</span>
+          </div>
           <div class="bug-detail-cell">
             <span class="bug-detail-key">Reporter Email</span>
             <span class="bug-detail-val">${r.name ? `${escapeHtml(r.name)} · ` : ''}<a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></span>
