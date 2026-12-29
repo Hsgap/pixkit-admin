@@ -125,11 +125,6 @@
           <span>Announcements</span>
         </button>
 
-        <button type="button" class="nav-link" onclick="switchTab('versions', this)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>App Versions</span>
-        </button>
-
         <button type="button" class="nav-link" onclick="switchTab('bug-reports', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
           <span>Bug Reports</span>
@@ -140,12 +135,6 @@
         <button type="button" class="nav-link" onclick="switchTab('settings', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Settings &amp; Security</span>
-        </button>
-
-        <span class="nav-section-title">Preview</span>
-        <button type="button" class="nav-link" onclick="switchTab('mobile-sim', this)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>Mobile Preview</span>
         </button>
       </nav>
 
@@ -859,69 +848,6 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 5: APP VERSION ENFORCEMENT -->
-        <!-- ================================================================= -->
-        <section class="tab-view" id="tab-versions">
-          <div class="view-header">
-            <h2>App Version Control &amp; Force Update</h2>
-            <p>Ensure Android &amp; iOS app users are on compatible versions to prevent crashes from outdated APIs.</p>
-          </div>
-
-          <!-- Status Hero Bar -->
-          <div class="flags-category-box" style="margin-bottom: 20px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
-              <div>
-                <h3 style="margin: 0 0 4px 0;" id="versionStatusHeader">Fleet Status: <span style="color: var(--admin-emerald);" id="versionStatusIndicator">● Live &amp; Protecting Fleet</span></h3>
-                <p style="font-size: 12.5px; color: var(--admin-muted); margin: 0;" id="versionStatusSubtext">Connected mobile clients are checked in real-time on launch.</p>
-              </div>
-              <div style="display:flex; align-items:center; gap: 12px; flex-wrap: wrap;">
-                <span class="version-tag-pill pill-recommended" id="heroLatestPill" style="font-size: 12px; padding: 4px 12px;">Latest: v1.0.2</span>
-                <span class="version-tag-pill pill-clean" id="heroTotalReleasesPill" style="font-size: 12px; padding: 4px 12px;">2 Official Releases</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================================================================= -->
-          <!-- OFFICIAL PLAY STORE RELEASES REGISTRY -->
-          <!-- ================================================================= -->
-          <div class="flags-category-box" style="margin-bottom: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;">
-              <div>
-                <h3 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: var(--admin-ink);">
-                  Official App Releases (Play Store Production Builds)
-                </h3>
-                <p style="font-size: 12.5px; color: var(--admin-muted); margin: 0;">
-                  Only official final builds published to Google Play are registered here. Scratch testing builds remain unlisted.
-                </p>
-              </div>
-              <button type="button" class="table-btn" onclick="openNewReleaseModal()" style="background: var(--admin-lime); color: var(--admin-lime-text); border-color: var(--admin-lime-border); font-weight: 800; padding: 9px 18px; font-size: 13px; display: flex; align-items: center; gap: 6px;">
-                <span>+ Register New Official Release</span>
-              </button>
-            </div>
-
-            <!-- Version Registry Table -->
-            <div class="admin-table-wrap" style="overflow-x: auto;">
-              <table class="admin-data-table" style="width: 100%;">
-                <thead>
-                  <tr>
-                    <th>Version</th>
-                    <th>Build Code</th>
-                    <th>Release Date</th>
-                    <th>Status</th>
-                    <th>Update Alert</th>
-                    <th>Kill Switch</th>
-                    <th style="text-align: right;">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="versionRegistryTableBody">
-                  <!-- Dynamically populated by admin-core.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================================= -->
         <!-- TAB 6: SDK & SECURITY -->
         <!-- ================================================================= -->
         <section class="tab-view" id="tab-settings">
@@ -986,32 +912,6 @@
             <p style="font-size: 12px; color: var(--admin-muted); margin: 0;">
               Tip: Default master PIN is <code style="color: var(--admin-lime); font-family: var(--font-mono);">7492</code>. Stored locally on this authorized device.
             </p>
-          </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- TAB: LIVE MOBILE APP SIMULATOR & WEB PREVIEW -->
-        <!-- ================================================================= -->
-        <section class="tab-view" id="tab-mobile-sim">
-          <div class="view-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
-            <div>
-              <h2>Live Mobile App Simulator &amp; Web View</h2>
-              <p>Test the full mobile client in real time before building or installing the native Android APK.</p>
-            </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
-              <a href="http://localhost:3000/mobile-preview" target="_blank" class="table-btn" style="text-decoration: none;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                <span>Open Dedicated Window</span>
-              </a>
-              <a href="http://localhost:3000/pixkit-release.apk" class="table-btn" download style="background: var(--admin-lime); color: var(--admin-lime-text); border-color: var(--admin-lime-border); font-weight: 800; text-decoration: none;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download v1.0.4 APK</span>
-              </a>
-            </div>
-          </div>
-
-          <div style="width: 100%; height: 860px; border-radius: 16px; overflow: hidden; border: 1px solid var(--admin-border); background: #000; margin-top: 18px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);">
-            <iframe src="http://localhost:3000/mobile-preview" style="width: 100%; height: 100%; border: none;" title="PixKit Mobile Embedded Preview"></iframe>
           </div>
         </section>
 
